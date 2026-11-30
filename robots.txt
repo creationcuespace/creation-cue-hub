@@ -6,6 +6,10 @@ Allow: /install
 Allow: /privacy
 Allow: /privacy.html
 Allow: /privacy_manager.html
+Allow: /privacy_manager
+Allow: /huawei
+Allow: /blog/posts.json
+Allow: /manager.json
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /batchUpdates

@@ -171,6 +171,47 @@ function main() {
     generatedCount++;
   }
 
+  // Pre-render static article cards inside blog.html for crawlers (no JS required)
+  const blogIndexPath = path.join(ROOT_DIR, 'blog.html');
+  if (fs.existsSync(blogIndexPath)) {
+    let blogIndexHtml = fs.readFileSync(blogIndexPath, 'utf8');
+    const sortedForIndex = [...published].sort((a, b) => {
+      if (a.pinned && !b.pinned) return -1;
+      if (!a.pinned && b.pinned) return 1;
+      return new Date(b.date) - new Date(a.date);
+    });
+    const staticCardsHtml = sortedForIndex.map(post => {
+      const thumbImg = post.thumbnail
+        ? `https://wsrv.nl/?url=${encodeURIComponent(post.thumbnail)}&w=640&h=360&fit=cover&output=webp&q=85`
+        : 'https://raw.githubusercontent.com/creationcuespace/creation-cue-hub/main/images/ccBanner1.webp';
+      const pinnedBadge = post.pinned ? '<span class="badge-pinned">Pinned</span>\n                  ' : '';
+      const readTime = post.readTime || '3 min Read';
+      return `<a class="article-card" href="/blog/${escapeHtml(post.slug)}">
+                <div class="article-thumb-container">
+                  <img class="article-thumb" src="${thumbImg}" alt="${escapeHtml(post.title)}" loading="lazy">
+                </div>
+                <div class="article-details">
+                  <div class="article-meta">
+                    ${pinnedBadge}<span>${escapeHtml(post.date || '')}</span>
+                    <span>•</span>
+                    <span>${escapeHtml(readTime)}</span>
+                  </div>
+                  <h2 class="article-title">${escapeHtml(post.title)}</h2>
+                  <p class="article-excerpt">${escapeHtml(post.excerpt || '')}</p>
+                  <div class="article-footer-cta">
+                    <span>Read Article →</span>
+                  </div>
+                </div>
+              </a>`;
+    }).join('\n              ');
+
+    blogIndexHtml = blogIndexHtml.replace(
+      /<!-- STATIC_BLOG_CARDS_START -->[\s\S]*?<!-- STATIC_BLOG_CARDS_END -->/,
+      `<!-- STATIC_BLOG_CARDS_START -->\n              ${staticCardsHtml}\n              <!-- STATIC_BLOG_CARDS_END -->`
+    );
+    fs.writeFileSync(blogIndexPath, blogIndexHtml, 'utf8');
+  }
+
   // Update sitemap.xml with clean static blog URLs
   const staticUrls = [
     { loc: 'https://creationcue.web.app/', changefreq: 'daily', priority: '1.0' },
@@ -178,7 +219,7 @@ function main() {
     { loc: 'https://creationcue.web.app/install', changefreq: 'monthly', priority: '0.6' },
     { loc: 'https://creationcue.web.app/huawei', changefreq: 'weekly', priority: '0.8' },
     { loc: 'https://creationcue.web.app/privacy', changefreq: 'monthly', priority: '0.3' },
-    { loc: 'https://creationcue.web.app/privacy_manager.html', changefreq: 'monthly', priority: '0.3' },
+    { loc: 'https://creationcue.web.app/privacy_manager', changefreq: 'monthly', priority: '0.3' },
     ...published.map(p => ({
       loc: `https://creationcue.web.app/blog/${p.slug}`,
       changefreq: 'weekly',
