@@ -496,6 +496,70 @@
             box-shadow: 0 1px 4px rgba(24, 119, 242, 0.35);
         }
 
+        .btn-coming-soon-quick {
+            width: 100%;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1.5px solid rgba(245, 158, 11, 0.45);
+            color: #fbbf24;
+            padding: 11px 14px;
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-coming-soon-quick:hover {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #f59e0b;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+            transform: translateY(-1px);
+        }
+        .btn-coming-soon-quick.active {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border-color: #fbbf24;
+            color: #000;
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+        }
+        .cs-submode-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+        }
+        .cs-submode-bar.show {
+            display: flex;
+        }
+        .cs-submode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .cs-submode-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .cs-submode-btn.active {
+            background: #f59e0b;
+            color: #000;
+        }
+
         .tab-btn.active::after {
             content: '';
             position: absolute;
@@ -1792,7 +1856,7 @@
                 <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='0' fill='url(%23grad)'/%3E%3Cpath d='M10 6L9 18M15 6L14 18M6 10H18M6 14H18' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" class="brand-logo" alt="Logo" style="height: 32px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); margin-right: 0;">
                 <div style="display: flex; flex-direction: column; line-height: 0.9; align-items: flex-start; margin-top: -2px; font-family: 'Teko', sans-serif;">
                     <span style="font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: none;">Creation<span style="color: var(--primary);">Cue</span>™</span>
-                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.5</span></span>
+                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.6</span></span>
                 </div>
             </a>
     </div>
@@ -1812,6 +1876,20 @@
                     <div class="search-select-container">
                         <input class="input-text" id="catalog-search" type="text" placeholder="🔍 Search face name (e.g. CUE177)..." autocomplete="off" style="width: 100%;">
                         <div class="catalog-dropdown" id="catalog-dropdown" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- 1-Click Coming Soon / Work in Progress Button -->
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <button type="button" class="btn-coming-soon-quick" id="btn-coming-soon-quick" onclick="triggerComingSoonQuick()">
+                        <span id="btn-coming-soon-quick-label">⏳ Coming Soon / In Progress Post</span>
+                    </button>
+                    <div class="cs-submode-bar" id="cs-submode-bar">
+                        <span style="font-size: 10.5px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.4px;">Teaser Style:</span>
+                        <div style="display: inline-flex; background: rgba(0,0,0,0.35); padding: 2px; border-radius: 6px; gap: 4px;">
+                            <button type="button" class="cs-submode-btn active" id="cs-sub-soon" onclick="setComingSoonSubmode('soon')">⏳ Coming Soon</button>
+                            <button type="button" class="cs-submode-btn" id="cs-sub-wip" onclick="setComingSoonSubmode('wip')">🛠️ In Progress</button>
+                        </div>
                     </div>
                 </div>
                 
@@ -1848,12 +1926,12 @@
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 4px;">
-                        <input type="checkbox" id="free-coupons-active" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;" onchange="if(this.checked && document.getElementById('coming-soon-active')) document.getElementById('coming-soon-active').checked=false; updateCommentsUI(); generateFastSocialDescriptions();">
+                        <input type="checkbox" id="free-coupons-active" style="width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer;" onchange="if(this.checked && document.getElementById('coming-soon-active')) document.getElementById('coming-soon-active').checked=false; syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
                         <label for="free-coupons-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Free Coupons Promo Active</label>
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
-                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked && document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; updateCommentsUI(); generateFastSocialDescriptions();">
+                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked && document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
                         <label for="coming-soon-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.5px;">⏳ Get Ready / Coming Soon Mode</label>
                     </div>
 
@@ -2305,6 +2383,7 @@
                                         <button type="button" class="fb-mode-btn" id="rtype-paid" onclick="setRedditPostType('paid')">💎 Paid</button>
                                         <button type="button" class="fb-mode-btn" id="rtype-sale" onclick="setRedditPostType('sale')">🏷️ Sale</button>
                                         <button type="button" class="fb-mode-btn" id="rtype-coupons" onclick="setRedditPostType('coupons')">🎫 Coupons</button>
+                                        <button type="button" class="fb-mode-btn" id="rtype-coming_soon" onclick="setRedditPostType('coming_soon')">⏳ Coming Soon</button>
                                     </div>
                                 </div>
 
@@ -2594,6 +2673,10 @@
                         if (document.getElementById('is-new-face')) {
                             document.getElementById('is-new-face').checked = !!isNewFace;
                         }
+                        if (document.getElementById('coming-soon-active')) {
+                            document.getElementById('coming-soon-active').checked = false;
+                        }
+                        syncComingSoonUI();
                         updateCommentsUI();
                         updateMockupImages(match.image_url);
                         generateFastSocialDescriptions();
@@ -2661,14 +2744,18 @@
                     dropdown.style.display = 'none';
 
                     // Auto-set Reddit post type based on free/paid status
+                    if (document.getElementById('coming-soon-active')) {
+                        document.getElementById('coming-soon-active').checked = false;
+                    }
                     currentRedditPostType = f.is_free ? 'free' : 'paid';
-                    ['free', 'paid', 'sale', 'coupons'].forEach(t => {
+                    ['free', 'paid', 'sale', 'coupons', 'coming_soon'].forEach(t => {
                         const btn = document.getElementById('rtype-' + t);
                         if (btn) btn.classList.toggle('active', t === currentRedditPostType);
                     });
-                    const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons' };
+                    const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons', coming_soon: 'Coming Soon' };
                     const mockFlair = document.getElementById('mock-reddit-flair');
                     if (mockFlair) mockFlair.textContent = flairMap[currentRedditPostType] || 'Free';
+                    syncComingSoonUI();
                     
                     // Trigger dynamic comments update
                     updateCommentsUI();
@@ -2702,6 +2789,7 @@
         let currentPreset = 'sleek';
         let currentSocialTab = 'tiktok';
         let currentFbMode = 'reel'; // 'reel' or 'post'
+        let currentCsSubmode = 'soon'; // 'soon' or 'wip'
         let currentRedditSub = 'GalaxyWatchFace';
         let currentRedditPostType = 'free'; // 'free', 'paid', 'sale', 'coupons'
         let currentRedditSalePrice = '€0.49';
@@ -2743,17 +2831,102 @@
         }
 
         function setRedditPostType(type) {
+            const comingSoonCb = document.getElementById('coming-soon-active');
+            const couponsCb = document.getElementById('free-coupons-active');
+            if (type === 'coming_soon') {
+                if (comingSoonCb) comingSoonCb.checked = true;
+                if (couponsCb) couponsCb.checked = false;
+                syncComingSoonUI();
+                updateCommentsUI();
+                generateFastSocialDescriptions();
+                return;
+            }
             currentRedditPostType = type;
-            ['free', 'paid', 'sale', 'coupons'].forEach(t => {
+            if (comingSoonCb && comingSoonCb.checked) {
+                comingSoonCb.checked = false;
+            }
+            ['free', 'paid', 'sale', 'coupons', 'coming_soon'].forEach(t => {
                 const btn = document.getElementById('rtype-' + t);
                 if (btn) btn.classList.toggle('active', t === type);
             });
-            const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons' };
+            const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons', coming_soon: 'Coming Soon' };
             const mockFlair = document.getElementById('mock-reddit-flair');
             if (mockFlair) mockFlair.textContent = flairMap[type] || 'Free';
+            syncComingSoonUI();
+            updateCommentsUI();
             if (document.getElementById('watch-name').value.trim()) {
                 generateFastSocialDescriptions();
             }
+        }
+
+        function syncComingSoonUI() {
+            const comingSoonCb = document.getElementById('coming-soon-active');
+            const active = !!(comingSoonCb && comingSoonCb.checked);
+            const quickBtn = document.getElementById('btn-coming-soon-quick');
+            const quickLabel = document.getElementById('btn-coming-soon-quick-label');
+            const subBar = document.getElementById('cs-submode-bar');
+
+            if (quickBtn) quickBtn.classList.toggle('active', active);
+            if (quickLabel) {
+                quickLabel.textContent = active
+                    ? '⏳ Coming Soon Mode: ON (Click to Exit)'
+                    : '⏳ Coming Soon / In Progress Post';
+            }
+            if (subBar) subBar.classList.toggle('show', active);
+
+            const rtypes = ['free', 'paid', 'sale', 'coupons', 'coming_soon'];
+            const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons', coming_soon: 'Coming Soon' };
+            const mockFlair = document.getElementById('mock-reddit-flair');
+            if (active) {
+                rtypes.forEach(t => {
+                    const btn = document.getElementById('rtype-' + t);
+                    if (btn) btn.classList.toggle('active', t === 'coming_soon');
+                });
+                if (mockFlair) mockFlair.textContent = currentCsSubmode === 'wip' ? 'WIP' : 'Coming Soon';
+            } else {
+                rtypes.forEach(t => {
+                    const btn = document.getElementById('rtype-' + t);
+                    if (btn) btn.classList.toggle('active', t === currentRedditPostType);
+                });
+                if (mockFlair) mockFlair.textContent = flairMap[currentRedditPostType] || 'Free';
+            }
+        }
+
+        function triggerComingSoonQuick() {
+            const comingSoonCb = document.getElementById('coming-soon-active');
+            const couponsCb = document.getElementById('free-coupons-active');
+            if (!comingSoonCb) return;
+
+            if (!comingSoonCb.checked) {
+                comingSoonCb.checked = true;
+                if (couponsCb) couponsCb.checked = false;
+                syncComingSoonUI();
+                updateCommentsUI();
+                generateFastSocialDescriptions();
+            } else {
+                comingSoonCb.checked = false;
+                syncComingSoonUI();
+                updateCommentsUI();
+                if (document.getElementById('watch-name').value.trim()) {
+                    generateFastSocialDescriptions();
+                } else {
+                    showToast("Coming Soon mode turned off");
+                }
+            }
+        }
+
+        function setComingSoonSubmode(mode) {
+            currentCsSubmode = mode;
+            const btnSoon = document.getElementById('cs-sub-soon');
+            const btnWip = document.getElementById('cs-sub-wip');
+            if (btnSoon) btnSoon.classList.toggle('active', mode === 'soon');
+            if (btnWip) btnWip.classList.toggle('active', mode === 'wip');
+
+            const comingSoonCb = document.getElementById('coming-soon-active');
+            if (comingSoonCb) comingSoonCb.checked = true;
+            syncComingSoonUI();
+            updateCommentsUI();
+            generateFastSocialDescriptions();
         }
 
         function copyRedditTitle(btn) {
@@ -2881,13 +3054,14 @@
             }
             setRedditSub(s.sub || 'GalaxyWatchFace');
             currentRedditPostType = s.type || (face.is_free ? 'free' : 'paid');
-            ['free', 'paid', 'sale', 'coupons'].forEach(t => {
+            ['free', 'paid', 'sale', 'coupons', 'coming_soon'].forEach(t => {
                 const btn = document.getElementById('rtype-' + t);
                 if (btn) btn.classList.toggle('active', t === currentRedditPostType);
             });
-            const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons' };
+            const flairMap = { free: 'Free', paid: 'Paid', sale: 'Sale', coupons: 'Coupons', coming_soon: 'Coming Soon' };
             const mockFlair = document.getElementById('mock-reddit-flair');
             if (mockFlair) mockFlair.textContent = flairMap[currentRedditPostType] || 'Free';
+            syncComingSoonUI();
 
             updateMockupImages(face.image_url);
             generateFastSocialDescriptions();
@@ -3139,6 +3313,17 @@
         }
 
         function copyPlayStoreLink(btn) {
+            const comingSoonActive = !!(document.getElementById('coming-soon-active') && document.getElementById('coming-soon-active').checked);
+            if (comingSoonActive) {
+                const devUrl = 'https://play.google.com/store/apps/dev?id=7609098870161748513';
+                navigator.clipboard.writeText(devUrl).then(() => {
+                    showToast("Play Store Developer Link copied!");
+                    markButtonCopied(btn || (window.event && window.event.currentTarget));
+                }).catch(() => {
+                    alert("Failed to copy. Please manually select and copy text.");
+                });
+                return;
+            }
             const linkInput = document.getElementById('watch-link');
             if (!linkInput) return;
             const text = linkInput.value.trim();
@@ -3185,11 +3370,12 @@
                 : `🔗 Link in our Page bio @CreationCue | Search "${name}" on Google Play ⌚`;
             
             if (comingSoonActive) {
-                bioComment = `⏳ Coming soon! 🔍 Explore all Creation Cue watch faces on the Google Play Store via the link in my bio!`;
-                linkComment = `⏳ Coming soon! 🔍 Explore all Creation Cue watch faces on the Google Play Store: ${generalDevLink}`;
+                const csPrefix = (currentCsSubmode === 'wip') ? '🛠️ Work in progress for Wear OS!' : '⏳ Coming soon to Wear OS!';
+                bioComment = `${csPrefix} 🔍 Browse our other watch faces on Google Play via the link in my bio!`;
+                linkComment = `${csPrefix} 🔍 Browse our other watch faces here: ${generalDevLink}`;
                 reelsComment = (currentFbMode === 'post')
-                    ? `⏳ Coming soon! 🔍 Explore all Creation Cue watch faces on the Google Play Store:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME`
-                    : `⏳ Coming soon! 🔍 Check the link in our Page bio @CreationCue for all watch faces!`;
+                    ? `${csPrefix}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME`
+                    : `${csPrefix} 🔍 Browse our other watch faces via the link in our Page bio @CreationCue!`;
             } else if (couponsActive) {
                 const cLink = couponsLink || 'https://...';
                 bioComment = `🎫 Free coupons link 👉 ${cLink} Grab yours now!`;
@@ -3442,9 +3628,13 @@
                 }
             }
             if (!hook) {
-                hook = comingSoonActive
-                    ? `A brand new Creation Cue watch face (${displayName}) is on the way. Stay tuned for the release!`
-                    : `Experience the stylish ${displayName} watch face on your smartwatch!`;
+                if (comingSoonActive) {
+                    hook = (currentCsSubmode === 'wip')
+                        ? (name ? `Here's an early sneak peek at ${name}, currently in progress for Wear OS smartwatches.` : `Here's an early sneak peek at a new Creation Cue watch face currently in progress for Wear OS smartwatches.`)
+                        : (name ? `A brand new Creation Cue watch face (${name}) is on the way for Wear OS. Stay tuned for the release!` : `A brand new Creation Cue watch face is on the way for Wear OS. Stay tuned for the release!`);
+                } else {
+                    hook = `Experience the stylish ${displayName} watch face on your smartwatch!`;
+                }
             }
 
             // Build standard posts based on the tone preset
@@ -3472,23 +3662,36 @@
 
             if (comingSoonActive) {
                 const titleLabel = name ? `${name} — ` : '';
+                const isWip = (currentCsSubmode === 'wip');
                 // TikTok Caption
-                tiktokText = `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon to Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Explore all our watch faces via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace #ComingSoon`;
+                tiktokText = isWip
+                    ? `🛠️ Work in progress... ${name ? name + ' for' : 'New watch face in development for'} Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace #WorkInProgress #ComingSoon`
+                    : `⏳ Coming soon... ${name ? name + ' for' : 'New watch face for'} Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace #ComingSoon`;
 
                 // Instagram Caption (No "Comment CUE" DM trigger)
-                instagramText = `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚✨\n\n${hook}\n\nStay tuned for the drop! 🔥👀\n\n🔍 Explore our full collection of watch faces via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear #ComingSoon`;
+                instagramText = isWip
+                    ? `🛠️ Work in progress! ${name ? 'Sneak peek at ' + name : 'Sneak peek at our upcoming watch face'} for Wear OS! ⌚✨\n\n${hook}\n\nStay tuned for the release! 🔥👀\n\n🔍 Browse our other watch faces on Google Play via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear #WorkInProgress #ComingSoon`
+                    : `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚✨\n\n${hook}\n\nStay tuned for the drop! 🔥👀\n\n🔍 Browse our other watch faces on Google Play via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear #ComingSoon`;
 
                 // Shorts Title
-                shortsTitleText = `⏳ Get Ready! ${titleLabel}Coming Soon to Wear OS! ⌚🔥 #wearos #watch #watchfacedesign #watchface`;
+                shortsTitleText = isWip
+                    ? `🛠️ Work in Progress! ${titleLabel}Upcoming Wear OS Watch Face! ⌚🔥 #wearos #watch #watchfacedesign #watchface`
+                    : `⏳ Coming Soon! ${titleLabel}New Watch Face for Wear OS! ⌚🔥 #wearos #watch #watchfacedesign #watchface`;
 
                 // Shorts Description
-                shortsText = `⏳ Get ready! ${name ? 'The new ' + name + ' watch face' : 'A brand new Creation Cue watch face'} is coming soon for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Explore all Creation Cue watch faces on the Google Play Store:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #ComingSoon`;
+                shortsText = isWip
+                    ? `🛠️ Sneak peek! ${name ? name + ' is' : 'A new Creation Cue watch face is'} currently in progress for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #WorkInProgress #ComingSoon`
+                    : `⏳ Get ready! ${name ? 'The new ' + name + ' watch face' : 'A brand new Creation Cue watch face'} is coming soon for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #ComingSoon`;
 
                 // Facebook Reel Caption (No URLs)
-                fbReelText = `🎥 ⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Explore all our watch faces via the link in our Page bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #ComingSoon`;
+                fbReelText = isWip
+                    ? `🎥 🛠️ Work in progress... ${name ? name + ' for' : 'Upcoming watch face for'} Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces via the link in our Page bio (or search "Creation Cue" on Google Play)!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #WorkInProgress #ComingSoon`
+                    : `🎥 ⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces via the link in our Page bio (or search "Creation Cue" on Google Play)!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #ComingSoon`;
 
                 // Facebook Standard Post Caption (Direct Clickable Links)
-                fbPostText = `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Explore all Creation Cue watch faces on the Google Play Store:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #ComingSoon`;
+                fbPostText = isWip
+                    ? `🛠️ Work in progress... ${name ? name + ' for' : 'Upcoming watch face for'} Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #WorkInProgress #ComingSoon`
+                    : `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #ComingSoon`;
             } else if (couponsActive) {
                 const cLink = couponsLink || 'https://...';
                 // TikTok Caption
@@ -3565,10 +3768,16 @@
             let redditComment = '';
 
             if (effectiveRedditType === 'coming_soon') {
-                const csName = name || 'New Creation Cue Watch Face';
-                redditTitle = `[Coming Soon] ${csName} – ${faceTypeLabel} for Wear OS`;
-                redditBody = `${csName} is coming soon to Google Play for Wear OS.\n\n${redditHook}${redditExtras}\n\n(Store link is in the first comment below)`;
-                redditComment = `⏳ Coming soon! Explore all Creation Cue watch faces on Google Play:\n${generalDevLink}\n\n`;
+                if (currentCsSubmode === 'wip') {
+                    redditTitle = `[WIP] ${name ? name + ' – ' : ''}Working on a new ${faceTypeLabel} for Wear OS`;
+                    redditBody = `Sharing an early look at ${name || 'a new watch face'} currently in progress for Wear OS.\n\n${redditHook}${redditExtras}\n\n(Link to browse our other watch faces on Google Play is in the first comment below)`;
+                    redditComment = `🛠️ Currently in progress for Wear OS!\n\n🔍 Browse our other watch faces on Google Play:\n${generalDevLink}\n\n`;
+                } else {
+                    const csName = name || 'New Creation Cue Watch Face';
+                    redditTitle = `[Coming Soon] ${csName} – ${faceTypeLabel} for Wear OS`;
+                    redditBody = `${csName} is coming soon to Google Play for Wear OS.\n\n${redditHook}${redditExtras}\n\n(Link to browse our other watch faces on Google Play is in the first comment below)`;
+                    redditComment = `⏳ Coming soon to Wear OS!\n\n🔍 Browse our other watch faces on Google Play:\n${generalDevLink}\n\n`;
+                }
             } else if (effectiveRedditType === 'free') {
                 redditTitle = `[Free] ${displayName} – 100% Free ${faceTypeLabel} for Wear OS (No coupons needed)`;
                 redditBody = `${displayName} is 100% free on Google Play—no promo codes or coupon links needed, you can download it directly from the store.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
@@ -3636,7 +3845,7 @@
 
             updateResultsUI();
             syncMockups();
-            showToast(comingSoonActive ? "Coming Soon posts generated!" : (couponsActive ? "Free Coupon posts generated!" : "Posts generated instantly!"));
+            showToast(comingSoonActive ? (currentCsSubmode === 'wip' ? "Work in Progress posts generated!" : "Coming Soon posts generated!") : (couponsActive ? "Free Coupon posts generated!" : "Posts generated instantly!"));
         }
 
         function updateResultsUI() {
