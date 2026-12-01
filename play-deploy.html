@@ -2470,12 +2470,11 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
         // Live Package ID generator
         function updatePackageId() {
             const num = document.getElementById('package-num').value.trim();
+            const pkgText = num ? `com.creation.cue${num}watchface` : 'com.creation.cue___watchface';
             const display = document.getElementById('out-package-id');
-            if (num) {
-                display.textContent = `com.creation.cue${num}watchface`;
-            } else {
-                display.textContent = 'com.creation.cue___watchface';
-            }
+            if (display) display.textContent = pkgText;
+            const staticDisplay = document.getElementById('out-package-id-static');
+            if (staticDisplay) staticDisplay.textContent = pkgText;
             const compCue = document.getElementById('companion-cue-name');
             if (compCue) compCue.textContent = num ? `CUE${num}` : 'CUE---';
             const pubCue = document.getElementById('publish-cue-name');
