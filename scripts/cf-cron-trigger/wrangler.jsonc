@@ -3,6 +3,8 @@
   "account_id": "c5f5d25945826af7aad8e61cb38bd393",
   "main": "worker.js",
   "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "preview_urls": false,
   "triggers": {
     "crons": [
       "5 3 * * *",

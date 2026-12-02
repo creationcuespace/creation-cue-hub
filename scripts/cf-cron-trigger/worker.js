@@ -4,12 +4,6 @@ const CRON_WORKFLOW_MAP = {
   "17 3 * * *": "play-versions-update.yml",
 };
 
-const ALLOWED_WORKFLOWS = new Set([
-  "play-versions-update.yml",
-  "auto_clean_badges.yml",
-  "email-drafter.yml",
-]);
-
 const REPO_OWNER = "creationcuespace";
 const REPO_NAME = "creation-cue-hub";
 
@@ -46,35 +40,7 @@ export default {
     ctx.waitUntil(dispatchWorkflow(workflowFile, env.GITHUB_TOKEN, event.cron || "scheduled"));
   },
 
-  async fetch(request, env) {
-    const url = new URL(request.url);
-
-    if (request.method === "GET" && url.pathname === "/") {
-      return Response.json({
-        ok: true,
-        service: "creationcue-nightly-trigger",
-        schedule_utc: {
-          "03:05": "auto_clean_badges.yml",
-          "03:10": "email-drafter.yml",
-          "03:17": "play-versions-update.yml",
-        },
-      });
-    }
-
-    if (request.method === "POST" && url.pathname === "/trigger") {
-      if (!env.GITHUB_TOKEN || request.headers.get("Authorization") !== `Bearer ${env.GITHUB_TOKEN}`) {
-        return Response.json({ ok: false, error: "Unauthorized" }, { status: 401 });
-      }
-
-      const requested = url.searchParams.get("workflow") || "play-versions-update.yml";
-      if (!ALLOWED_WORKFLOWS.has(requested)) {
-        return Response.json({ ok: false, error: "Workflow not allowed" }, { status: 400 });
-      }
-
-      await dispatchWorkflow(requested, env.GITHUB_TOKEN, "manual");
-      return Response.json({ ok: true, dispatched: requested });
-    }
-
-    return Response.json({ ok: false, error: "Not found" }, { status: 404 });
+  async fetch() {
+    return new Response("Not found", { status: 404 });
   },
 };
