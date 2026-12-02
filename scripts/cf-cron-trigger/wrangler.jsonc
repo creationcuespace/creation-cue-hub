@@ -1,0 +1,21 @@
+{
+  "name": "creationcue-nightly-trigger",
+  "account_id": "c5f5d25945826af7aad8e61cb38bd393",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-02",
+  "triggers": {
+    "crons": [
+      "5 3 * * *",
+      "10 3 * * *",
+      "17 3 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
