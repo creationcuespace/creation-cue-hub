@@ -1422,23 +1422,11 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                     </div>
 
-                    <!-- Package ID -->
+                    <!-- 1. App Name -->
                     <div class="form-group">
-                        <label>Package ID</label>
-                        <div class="output-box-wrapper" style="padding: 12px 16px;">
-                            <span id="out-package-id-static" style="font-family: monospace; font-size: 14px; font-weight: 600; color: var(--primary);">com.creation.cue___watchface</span>
-                            <button class="copy-overlay-btn" onclick="copyText('out-package-id-static', 'Package ID')">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                Copy
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- App Title -->
-                    <div class="form-group">
-                        <label style="display: flex; align-items: center;">App Title <span class="field-check-badge" id="check-out-app-title" title="Filled">✓</span></label>
+                        <label style="display: flex; align-items: center;">1. App Name <span class="field-check-badge" id="check-out-app-title" title="Filled">✓</span></label>
                         <div class="output-box-wrapper">
-                            <button class="copy-overlay-btn" onclick="copyText('out-app-title', 'App Title')">
+                            <button class="copy-overlay-btn" onclick="copyText('out-app-title', 'App Name')">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 Copy
                             </button>
@@ -1453,9 +1441,21 @@
                         </div>
                     </div>
 
-                    <!-- Console Utilities -->
+                    <!-- 2. Package Name -->
                     <div class="form-group">
-                        <label style="display: flex; align-items: center;">Privacy Policy Link <span class="field-check-badge" id="check-out-policy-link" title="Filled">✓</span></label>
+                        <label>2. Package Name</label>
+                        <div class="output-box-wrapper" style="padding: 12px 16px;">
+                            <span id="out-package-id-static" style="font-family: monospace; font-size: 14px; font-weight: 600; color: var(--primary);">com.creation.cue___watchface</span>
+                            <button class="copy-overlay-btn" onclick="copyText('out-package-id-static', 'Package Name')">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. Privacy Policy Link -->
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center;">3. Privacy Policy Link <span class="field-check-badge" id="check-out-policy-link" title="Filled">✓</span></label>
                         <div class="output-box-wrapper" style="padding: 10px 12px;">
                             <button class="copy-overlay-btn" onclick="copyText('out-policy-link', 'Privacy Policy Link')">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1465,8 +1465,21 @@
                         </div>
                     </div>
 
+                    <!-- 4. Support Email -->
                     <div class="form-group">
-                        <label style="display: flex; align-items: center;">Health App Declaration <span class="field-check-badge" id="check-out-health-decl" title="Filled">✓</span></label>
+                        <label style="display: flex; align-items: center;">4. Support Email <span class="field-check-badge" id="check-out-support-email" title="Filled">✓</span></label>
+                        <div class="output-box-wrapper">
+                            <button class="copy-overlay-btn" onclick="copyText('out-support-email', 'Support Email')">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy
+                            </button>
+                            <input type="text" id="out-support-email" class="output-short-input" value="creationcuespace@gmail.com" oninput="saveDeployState()">
+                        </div>
+                    </div>
+
+                    <!-- 5. Health App Declaration -->
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center;">5. Health Declaration <span class="field-check-badge" id="check-out-health-decl" title="Filled">✓</span></label>
                         <div class="output-box-wrapper" style="padding: 10px 12px;">
                             <button class="copy-overlay-btn" onclick="copyText('out-health-decl', 'Health Declaration')">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -1476,14 +1489,59 @@
                         </div>
                     </div>
 
+                    <!-- 6. Website Link -->
                     <div class="form-group">
-                        <label style="display: flex; align-items: center;">Support Email <span class="field-check-badge" id="check-out-support-email" title="Filled">✓</span></label>
-                        <div class="output-box-wrapper">
-                            <button class="copy-overlay-btn" onclick="copyText('out-support-email', 'Support Email')">
+                        <label style="display: flex; align-items: center;">6. Website Link <span class="field-check-badge" id="check-out-website-link" title="Filled">✓</span></label>
+                        <div class="output-box-wrapper" style="padding: 10px 12px;">
+                            <button class="copy-overlay-btn" onclick="copyText('out-website-link', 'Website Link')">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 Copy
                             </button>
-                            <input type="text" id="out-support-email" class="output-short-input" value="creationcuespace@gmail.com" oninput="saveDeployState()">
+                            <input type="text" id="out-website-link" class="output-short-input" value="https://creationcue.web.app" oninput="saveDeployState()">
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Store Listing Card (Synced from Tab 1) -->
+                <div class="card zone-gen" style="margin-top: 0;">
+                    <div class="card-title">
+                        <div><span class="badge-tag badge-gen">Store Listing</span> Short & Long Description</div>
+                        <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Synced with Tab 1</span>
+                    </div>
+
+                    <!-- Short Store Description (Synced) -->
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label style="display: flex; align-items: center;">Short Description <span class="field-check-badge" id="check-console-short-desc" title="Filled">✓</span></label>
+                            <span id="console-short-counter" class="metric-badge badge-success">0 / 80</span>
+                        </div>
+                        <div class="output-box-wrapper" style="padding: 10px 12px;">
+                            <button class="copy-overlay-btn" onclick="copyText('console-short-desc', 'Short description')">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy
+                            </button>
+                            <input type="text" id="console-short-desc" class="output-short-input" placeholder="Short description from Tab 1..." oninput="onConsoleShortDescInput(this.value)">
+                        </div>
+                    </div>
+
+                    <!-- Long Store Description (Synced) -->
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <label style="display: flex; align-items: center;">Long Description <span class="field-check-badge" id="check-console-long-desc" title="Filled">✓</span></label>
+                                <div style="display: inline-flex; gap: 4px; background: rgba(255,255,255,0.04); padding: 2px; border-radius: 6px; border: 1px solid var(--border-color);">
+                                    <button type="button" id="btn-console-src-ai" onclick="setConsoleLongSource('ai')" style="border: none; cursor: pointer; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: rgba(255, 193, 7, 0.2); color: var(--primary); transition: all 0.15s ease;">AI Optimized</button>
+                                    <button type="button" id="btn-console-src-standard" onclick="setConsoleLongSource('standard')" style="border: none; cursor: pointer; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: transparent; color: var(--text-muted); transition: all 0.15s ease;">Standard</button>
+                                </div>
+                            </div>
+                            <span id="console-long-counter" style="font-size: 11px; color: var(--text-muted); font-weight: 500;">0 chars / 0 words</span>
+                        </div>
+                        <div class="output-box-wrapper">
+                            <button class="copy-overlay-btn" onclick="copyText('console-long-desc', 'Long description')">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy
+                            </button>
+                            <textarea id="console-long-desc" class="output-textarea" placeholder="Long description from Tab 1..." oninput="onConsoleLongDescInput(this.value)"></textarea>
                         </div>
                     </div>
                 </div>
@@ -1913,6 +1971,7 @@
                 policyLink: document.getElementById('out-policy-link') ? document.getElementById('out-policy-link').value : 'https://creationcue.web.app/privacy',
                 healthDecl: document.getElementById('out-health-decl') ? document.getElementById('out-health-decl').value : 'This Watch Face shows real-time activity data (BPM and Steps) sourced from Wear OS sensors.',
                 supportEmail: document.getElementById('out-support-email') ? document.getElementById('out-support-email').value : 'creationcuespace@gmail.com',
+                websiteLink: document.getElementById('out-website-link') ? document.getElementById('out-website-link').value : 'https://creationcue.web.app',
                 launchStrategy: document.getElementById('out-launch-strategy') ? document.getElementById('out-launch-strategy').value : '',
                 companionVersionCode: document.getElementById('companion-version-code') ? document.getElementById('companion-version-code').value : '2',
                 publishDescription: document.getElementById('publish-description') ? document.getElementById('publish-description').value : '',
@@ -2072,6 +2131,16 @@
                 if (outHealth && savedState.healthDecl !== undefined) {
                     outHealth.value = savedState.healthDecl;
                 }
+                const outWebsite = document.getElementById('out-website-link');
+                if (outWebsite) {
+                    outWebsite.value = (savedState.websiteLink !== undefined && savedState.websiteLink !== '')
+                        ? savedState.websiteLink
+                        : 'https://creationcue.web.app';
+                }
+
+                if (typeof syncConsoleStoreListing === 'function') {
+                    syncConsoleStoreListing('auto');
+                }
 
                 const pubDesc = document.getElementById('publish-description');
                 if (pubDesc) {
@@ -2151,6 +2220,9 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             { id: 'out-policy-link', isWrapper: true },
             { id: 'out-health-decl', isWrapper: true },
             { id: 'out-support-email', isWrapper: true },
+            { id: 'out-website-link', isWrapper: true },
+            { id: 'console-short-desc', isWrapper: true },
+            { id: 'console-long-desc', isWrapper: true },
             { id: 'companion-version-code' },
             { id: 'publish-description' },
             { id: 'publish-console-url' },
@@ -2231,6 +2303,99 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             }
         }
 
+        let consoleLongSource = 'ai';
+
+        function updateConsoleLongSourceButtons() {
+            const btnAi = document.getElementById('btn-console-src-ai');
+            const btnStd = document.getElementById('btn-console-src-standard');
+            if (btnAi) {
+                btnAi.style.background = consoleLongSource === 'ai' ? 'rgba(255, 193, 7, 0.2)' : 'transparent';
+                btnAi.style.color = consoleLongSource === 'ai' ? 'var(--primary)' : 'var(--text-muted)';
+            }
+            if (btnStd) {
+                btnStd.style.background = consoleLongSource === 'standard' ? 'rgba(255, 193, 7, 0.2)' : 'transparent';
+                btnStd.style.color = consoleLongSource === 'standard' ? 'var(--primary)' : 'var(--text-muted)';
+            }
+        }
+
+        function syncConsoleStoreListing(preferredSource) {
+            const outShort = document.getElementById('out-short-desc');
+            const outLong = document.getElementById('out-long-desc');
+            const outLongAi = document.getElementById('out-long-desc-ai');
+            const conShort = document.getElementById('console-short-desc');
+            const conShortCounter = document.getElementById('console-short-counter');
+            const conLong = document.getElementById('console-long-desc');
+            const conLongCounter = document.getElementById('console-long-counter');
+
+            if (conShort && outShort && document.activeElement !== conShort) {
+                conShort.value = outShort.value || '';
+            }
+            if (conShortCounter && outShort) {
+                const sLen = (outShort.value || '').length;
+                conShortCounter.textContent = `${sLen} / 80`;
+                conShortCounter.className = sLen > 80 ? 'metric-badge badge-danger' : (sLen > 70 ? 'metric-badge badge-warning' : 'metric-badge badge-success');
+            }
+
+            if (preferredSource === 'ai' || preferredSource === 'standard') {
+                consoleLongSource = preferredSource;
+            } else if (preferredSource === 'auto') {
+                const aiVal = outLongAi ? outLongAi.value.trim() : '';
+                const stdVal = outLong ? outLong.value.trim() : '';
+                if (aiVal) {
+                    consoleLongSource = 'ai';
+                } else if (stdVal) {
+                    consoleLongSource = 'standard';
+                }
+            }
+
+            updateConsoleLongSourceButtons();
+
+            const activeLongVal = consoleLongSource === 'ai'
+                ? (outLongAi ? outLongAi.value : '')
+                : (outLong ? outLong.value : '');
+
+            if (conLong && document.activeElement !== conLong) {
+                conLong.value = activeLongVal || '';
+            }
+            if (conLongCounter) {
+                const lText = conLong ? (conLong.value || '') : (activeLongVal || '');
+                const lLen = lText.length;
+                const lWords = lText.trim() === '' ? 0 : lText.trim().split(/\s+/).length;
+                conLongCounter.textContent = `${lLen} chars / ${lWords} words`;
+            }
+            if (typeof refreshFieldStates === 'function') refreshFieldStates();
+        }
+
+        function setConsoleLongSource(src) {
+            syncConsoleStoreListing(src);
+        }
+
+        function onConsoleShortDescInput(val) {
+            const outShort = document.getElementById('out-short-desc');
+            if (outShort) {
+                outShort.value = val;
+            }
+            if (typeof validateShortDescText === 'function') {
+                validateShortDescText(val);
+            }
+            if (typeof refreshFieldStates === 'function') refreshFieldStates();
+            saveDeployState();
+        }
+
+        function onConsoleLongDescInput(val) {
+            if (consoleLongSource === 'ai') {
+                const outLongAi = document.getElementById('out-long-desc-ai');
+                if (outLongAi) outLongAi.value = val;
+                if (typeof updateLongDescAIStats === 'function') updateLongDescAIStats(val);
+            } else {
+                const outLong = document.getElementById('out-long-desc');
+                if (outLong) outLong.value = val;
+                if (typeof updateLongDescStats === 'function') updateLongDescStats(val);
+            }
+            if (typeof refreshFieldStates === 'function') refreshFieldStates();
+            saveDeployState();
+        }
+
         function switchDeployTab(tabKey) {
             document.querySelectorAll('.deploy-tab-btn').forEach(btn => btn.classList.remove('active'));
             const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
@@ -2239,6 +2404,10 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
             const activePane = document.getElementById(`tab-pane-${tabKey}`);
             if (activePane) activePane.classList.add('active');
+
+            if (tabKey === 'console' && typeof syncConsoleStoreListing === 'function') {
+                syncConsoleStoreListing();
+            }
 
             try {
                 localStorage.setItem('cc_active_deploy_tab', tabKey);
@@ -2821,6 +2990,16 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
                 counterBadge.className = 'metric-badge badge-success';
             }
 
+            const conShort = document.getElementById('console-short-desc');
+            if (conShort && document.activeElement !== conShort) {
+                conShort.value = text;
+            }
+            const conShortCounter = document.getElementById('console-short-counter');
+            if (conShortCounter) {
+                conShortCounter.textContent = `${len} / 80`;
+                conShortCounter.className = counterBadge.className;
+            }
+
             // Check length rule
             const chkLen = document.getElementById('chk-len');
             if (len <= 80 && len > 0) {
@@ -3075,6 +3254,11 @@ INSTRUCTIONS:
             const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
             const counter = document.getElementById('long-desc-counter');
             counter.textContent = `${len} chars / ${wordCount} words`;
+            const outLongAi = document.getElementById('out-long-desc-ai');
+            const aiEmpty = !outLongAi || !outLongAi.value.trim();
+            if (typeof syncConsoleStoreListing === 'function') {
+                syncConsoleStoreListing((aiEmpty && text.trim()) ? 'standard' : undefined);
+            }
         }
 
         function updateLongDescAIStats(text) {
@@ -3082,6 +3266,9 @@ INSTRUCTIONS:
             const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
             const counter = document.getElementById('long-desc-ai-counter');
             if(counter) counter.textContent = `${len} chars / ${wordCount} words`;
+            if (typeof syncConsoleStoreListing === 'function') {
+                syncConsoleStoreListing(text.trim() ? 'ai' : undefined);
+            }
         }
 
         function generateTitle(type) {
