@@ -1212,7 +1212,10 @@
                     </div>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <a id="btn-top-start-helper" href="cuehelper://start" onclick="onStartLocalHelperClick()" title="Launch start_companion_server.bat on your PC" style="display: none; font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 12px; align-items: center; gap: 5px; background: rgba(241, 179, 28, 0.15); color: var(--primary); border: 1px solid rgba(241, 179, 28, 0.45); text-decoration: none; cursor: pointer; transition: all 0.2s ease;">
+                        <span>▶️ Start Helper</span>
+                    </a>
                     <span id="top-companion-status" onclick="checkCompanionServer(true)" title="Click to refresh local helper status" style="font-size: 11.5px; font-weight: 600; padding: 5px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.04); color: var(--text-muted); border: 1px solid var(--border-color); cursor: pointer;">
                         <span id="top-companion-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #888;"></span>
                         <span id="top-companion-label">Checking helper...</span>
@@ -1551,10 +1554,13 @@
                 <div class="card zone-config" style="margin-top: 0; border: 1px solid rgba(255, 193, 7, 0.35); box-shadow: 0 4px 16px rgba(0,0,0,0.2);">
                     <div class="card-title">
                         <div><span class="badge-tag" style="background: rgba(255, 193, 7, 0.15); color: var(--primary);">Companion</span> Phone App (.aab)</div>
-                        <span id="companion-server-badge" onclick="checkCompanionServer(true)" title="Click to refresh local helper status" style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); cursor: pointer;">
-                            <span id="companion-server-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #888;"></span>
-                            <span id="companion-server-label">Checking helper...</span>
-                        </span>
+                        <div style="display: inline-flex; align-items: center; gap: 6px;">
+                            <a id="btn-card-start-helper" href="cuehelper://start" onclick="onStartLocalHelperClick()" title="Launch start_companion_server.bat on your PC" style="display: none; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 12px; align-items: center; gap: 4px; background: rgba(241, 179, 28, 0.15); color: var(--primary); border: 1px solid rgba(241, 179, 28, 0.45); text-decoration: none; cursor: pointer;">▶️ Start</a>
+                            <span id="companion-server-badge" onclick="checkCompanionServer(true)" title="Click to refresh local helper status" style="font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.05); color: var(--text-muted); cursor: pointer;">
+                                <span id="companion-server-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #888;"></span>
+                                <span id="companion-server-label">Checking helper...</span>
+                            </span>
+                        </div>
                     </div>
 
                     <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
@@ -1822,8 +1828,11 @@
                 Because web browsers run in a secure sandbox, 1-click building requires the local companion helper on your PC to compile and sign your <code>.aab</code>.
             </p>
             <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 6px;">Option 1: Start Background Server (Recommended)</div>
-                <div style="font-size: 12px; color: #fff; margin-bottom: 8px;">Double-click <b>"Start Companion Server"</b> on your Desktop, or run:</div>
+                <div style="font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-bottom: 8px;">Option 1: Start Directly from Browser (1-Click)</div>
+                <a href="cuehelper://start" onclick="onStartLocalHelperClick()" class="btn" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-bottom: 10px;">
+                    <span>▶️ Start Helper Server Now</span>
+                </a>
+                <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Or double-click <b>"Start Companion Server"</b> on your Desktop:</div>
                 <div class="companion-code-box">D:\complicationBEST\creation.V6\start_companion_server.bat</div>
             </div>
             <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; margin-bottom: 16px;">
@@ -3400,6 +3409,30 @@ INSTRUCTIONS:
         // Companion App Builder Integration
         // =========================================================
         let isCompanionServerOnline = false;
+        let helperStartupPollTimer = null;
+
+        function onStartLocalHelperClick() {
+            const label = document.getElementById('companion-server-label');
+            const topLabel = document.getElementById('top-companion-label');
+            if (label) label.textContent = 'Starting...';
+            if (topLabel) topLabel.textContent = 'Starting helper...';
+            showToast('Launching Companion Server... Allow prompt if asked.');
+
+            if (helperStartupPollTimer) clearInterval(helperStartupPollTimer);
+            let attempts = 0;
+            helperStartupPollTimer = setInterval(() => {
+                attempts++;
+                checkCompanionServer(false);
+                if (isCompanionServerOnline || attempts >= 15) {
+                    clearInterval(helperStartupPollTimer);
+                    helperStartupPollTimer = null;
+                    if (isCompanionServerOnline) {
+                        closeCompanionModal();
+                        showToast('🟢 Companion Helper is Online!');
+                    }
+                }
+            }, 1200);
+        }
 
         function checkCompanionServer(manual = false) {
             const badge = document.getElementById('companion-server-badge');
@@ -3407,8 +3440,10 @@ INSTRUCTIONS:
             const label = document.getElementById('companion-server-label');
             const topDot = document.getElementById('top-companion-dot');
             const topLabel = document.getElementById('top-companion-label');
-            if (label && !isCompanionServerOnline) label.textContent = 'Checking...';
-            if (topLabel && !isCompanionServerOnline) topLabel.textContent = 'Checking...';
+            const btnTopStart = document.getElementById('btn-top-start-helper');
+            const btnCardStart = document.getElementById('btn-card-start-helper');
+            if (label && !isCompanionServerOnline && !helperStartupPollTimer) label.textContent = 'Checking...';
+            if (topLabel && !isCompanionServerOnline && !helperStartupPollTimer) topLabel.textContent = 'Checking...';
 
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 2000);
@@ -3424,6 +3459,8 @@ INSTRUCTIONS:
                         if (topDot) topDot.style.background = '#28a745';
                         if (topLabel) topLabel.textContent = 'Helper Online';
                         if (badge) badge.style.color = '#a3e9b2';
+                        if (btnTopStart) btnTopStart.style.display = 'none';
+                        if (btnCardStart) btnCardStart.style.display = 'none';
                         if (manual) showToast('Companion Helper is Online!');
                         updateCompanionIconStatus();
                     } else {
@@ -3434,10 +3471,12 @@ INSTRUCTIONS:
                     clearTimeout(timeoutId);
                     isCompanionServerOnline = false;
                     if (dot) dot.style.background = '#888';
-                    if (label) label.textContent = 'Helper Offline';
+                    if (label && !helperStartupPollTimer) label.textContent = 'Helper Offline';
                     if (topDot) topDot.style.background = '#888';
-                    if (topLabel) topLabel.textContent = 'Helper Offline';
+                    if (topLabel && !helperStartupPollTimer) topLabel.textContent = 'Helper Offline';
                     if (badge) badge.style.color = 'var(--text-muted)';
+                    if (btnTopStart) btnTopStart.style.display = 'inline-flex';
+                    if (btnCardStart) btnCardStart.style.display = 'inline-flex';
                     if (manual) {
                         openCompanionModal();
                     }
