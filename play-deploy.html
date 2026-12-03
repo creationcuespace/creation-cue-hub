@@ -1433,7 +1433,7 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 Copy
                             </button>
-                            <input type="text" id="out-app-title" class="output-short-input" placeholder="Hybrid Watch Face CUE..." oninput="saveDeployState()">
+                            <input type="text" id="out-app-title" class="output-short-input" placeholder="Hybrid Watch Face CUE..." oninput="saveDeployState(); if (typeof updatePublishFilters === 'function') updatePublishFilters();">
                             
                             <!-- Title Quick Options -->
                             <div style="display: flex; gap: 8px; margin-top: 12px;">
@@ -1648,23 +1648,10 @@
                         Once approved on Google Play, publish <b id="publish-cue-name" style="color: var(--primary);">CUE---</b> to <code>manager.json</code>, companion carousel, and <b>creationcue.web.app</b> in 1 click.
                     </div>
 
-                    <!-- Type Selector -->
-                    <div style="margin-bottom: 12px;">
-                        <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px;">Watch Face Type</label>
-                        <div style="display: flex; gap: 8px;">
-                            <label style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 12px;">
-                                <input type="radio" name="publish-face-type" value="digital" id="type-digital" checked onchange="updatePublishFilters()">
-                                <span>Digital</span>
-                            </label>
-                            <label style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 12px;">
-                                <input type="radio" name="publish-face-type" value="hybrid" id="type-hybrid" onchange="updatePublishFilters()">
-                                <span>Hybrid</span>
-                            </label>
-                            <label style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 12px;">
-                                <input type="radio" name="publish-face-type" value="analog" id="type-analog" onchange="updatePublishFilters()">
-                                <span>Analog</span>
-                            </label>
-                        </div>
+                    <!-- Auto-Detected Watch Face Type (from Tab 2 App Name) -->
+                    <div style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: 6px;">
+                        <span style="font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Watch Face Type <span style="font-weight: 400; text-transform: none;">(from App Name)</span></span>
+                        <span id="publish-detected-type-badge" style="font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 6px; background: rgba(241, 179, 28, 0.15); color: var(--primary); border: 1px solid rgba(241, 179, 28, 0.35); letter-spacing: 0.5px;">DIGITAL</span>
                     </div>
 
                     <!-- Filters / Badges to include -->
@@ -1711,6 +1698,17 @@
                         </div>
                     </div>
 
+                    <!-- Local Helper Launcher right before Publish button -->
+                    <div id="publish-helper-box" style="margin-bottom: 10px; padding: 9px 12px; border-radius: 8px; background: rgba(241, 179, 28, 0.08); border: 1px solid rgba(241, 179, 28, 0.3); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;">
+                            <span id="publish-companion-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #888; flex-shrink: 0;"></span>
+                            <span id="publish-companion-label" style="color: var(--text-secondary);">Checking local helper...</span>
+                        </div>
+                        <a id="btn-publish-start-helper" href="cuehelper://start" onclick="onStartLocalHelperClick()" class="btn btn-sm" style="display: none; padding: 6px 14px; font-size: 12px; height: auto; text-decoration: none; align-items: center; gap: 6px;">
+                            <span>▶️ Start Helper Server</span>
+                        </a>
+                    </div>
+
                     <button class="btn" id="btn-publish-catalog" onclick="triggerPublishCatalog()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #28a745, #218838); border-color: #28a745;">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         <span id="btn-publish-catalog-text">🚀 Publish to Website & Companion</span>
@@ -1740,9 +1738,8 @@
                         <div style="margin-top: 10px; line-height: 1.5; color: var(--text-color);">
                             <div style="font-weight: 700; color: #fff; margin-bottom: 6px;">Whenever Google Play approves a new watch face:</div>
                             <ol style="margin: 0 0 8px 16px; padding: 0;">
-                                <li style="margin-bottom: 4px;">Make sure your local helper is running — double-click <b>"Start Companion Server"</b> on your Desktop (or <code>D:\complicationBEST\creation.V6\start_companion_server.bat</code>).</li>
-                                <li style="margin-bottom: 4px;">Open <b>creationcue.web.app/play-deploy</b> (press <code>Ctrl + F5</code> to get latest update).</li>
-                                <li style="margin-bottom: 4px;">Check the type and filters above, then click <b>"🚀 Publish to Website & Companion"</b>.</li>
+                                <li style="margin-bottom: 4px;">Click <b>"▶️ Start Helper Server"</b> right above the publish button if the local helper is offline.</li>
+                                <li style="margin-bottom: 4px;">Check the filters & Play Console link above, then click <b>"🚀 Publish to Website & Companion"</b>.</li>
                                 <li>In ~15 seconds, your new watch face is live on both the website and inside the companion apps!</li>
                             </ol>
                             <div style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px; padding-top: 10px;">
@@ -2151,6 +2148,9 @@
                 if (typeof syncConsoleStoreListing === 'function') {
                     syncConsoleStoreListing('auto');
                 }
+                if (typeof updatePublishFilters === 'function') {
+                    updatePublishFilters();
+                }
 
                 const pubDesc = document.getElementById('publish-description');
                 if (pubDesc) {
@@ -2417,6 +2417,9 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
 
             if (tabKey === 'console' && typeof syncConsoleStoreListing === 'function') {
                 syncConsoleStoreListing();
+            }
+            if (tabKey === 'publish' && typeof updatePublishFilters === 'function') {
+                updatePublishFilters();
             }
 
             try {
@@ -3288,6 +3291,7 @@ INSTRUCTIONS:
             if (titleField) {
                 titleField.value = `${type} Watch Face CUE${num}`;
                 if (typeof refreshFieldStates === 'function') refreshFieldStates();
+                if (typeof updatePublishFilters === 'function') updatePublishFilters();
                 saveDeployState();
             }
         }
@@ -3414,8 +3418,10 @@ INSTRUCTIONS:
         function onStartLocalHelperClick() {
             const label = document.getElementById('companion-server-label');
             const topLabel = document.getElementById('top-companion-label');
+            const pubLabel = document.getElementById('publish-companion-label');
             if (label) label.textContent = 'Starting...';
             if (topLabel) topLabel.textContent = 'Starting helper...';
+            if (pubLabel) pubLabel.textContent = 'Starting local helper...';
             showToast('Launching Companion Server... Allow prompt if asked.');
 
             if (helperStartupPollTimer) clearInterval(helperStartupPollTimer);
@@ -3442,8 +3448,13 @@ INSTRUCTIONS:
             const topLabel = document.getElementById('top-companion-label');
             const btnTopStart = document.getElementById('btn-top-start-helper');
             const btnCardStart = document.getElementById('btn-card-start-helper');
+            const pubBox = document.getElementById('publish-helper-box');
+            const pubDot = document.getElementById('publish-companion-dot');
+            const pubLabel = document.getElementById('publish-companion-label');
+            const btnPubStart = document.getElementById('btn-publish-start-helper');
             if (label && !isCompanionServerOnline && !helperStartupPollTimer) label.textContent = 'Checking...';
             if (topLabel && !isCompanionServerOnline && !helperStartupPollTimer) topLabel.textContent = 'Checking...';
+            if (pubLabel && !isCompanionServerOnline && !helperStartupPollTimer) pubLabel.textContent = 'Checking local helper...';
 
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 2000);
@@ -3461,6 +3472,16 @@ INSTRUCTIONS:
                         if (badge) badge.style.color = '#a3e9b2';
                         if (btnTopStart) btnTopStart.style.display = 'none';
                         if (btnCardStart) btnCardStart.style.display = 'none';
+                        if (pubBox) {
+                            pubBox.style.background = 'rgba(40, 167, 69, 0.1)';
+                            pubBox.style.borderColor = 'rgba(40, 167, 69, 0.35)';
+                        }
+                        if (pubDot) pubDot.style.background = '#28a745';
+                        if (pubLabel) {
+                            pubLabel.textContent = 'Local Helper Online — Ready to Publish';
+                            pubLabel.style.color = '#a3e9b2';
+                        }
+                        if (btnPubStart) btnPubStart.style.display = 'none';
                         if (manual) showToast('Companion Helper is Online!');
                         updateCompanionIconStatus();
                     } else {
@@ -3477,6 +3498,16 @@ INSTRUCTIONS:
                     if (badge) badge.style.color = 'var(--text-muted)';
                     if (btnTopStart) btnTopStart.style.display = 'inline-flex';
                     if (btnCardStart) btnCardStart.style.display = 'inline-flex';
+                    if (pubBox) {
+                        pubBox.style.background = 'rgba(241, 179, 28, 0.08)';
+                        pubBox.style.borderColor = 'rgba(241, 179, 28, 0.3)';
+                    }
+                    if (pubDot) pubDot.style.background = '#888';
+                    if (pubLabel) {
+                        if (!helperStartupPollTimer) pubLabel.textContent = 'Local Helper Offline (Start before publishing)';
+                        pubLabel.style.color = 'var(--text-secondary)';
+                    }
+                    if (btnPubStart) btnPubStart.style.display = 'inline-flex';
                     if (manual) {
                         openCompanionModal();
                     }
@@ -3669,25 +3700,27 @@ INSTRUCTIONS:
             }
         }
 
+        function getDetectedFaceType() {
+            const titleInput = document.getElementById('out-app-title');
+            const titleLower = (titleInput && titleInput.value) ? titleInput.value.toLowerCase() : '';
+            if (titleLower.includes('hybrid')) return 'hybrid';
+            if (titleLower.includes('analog')) return 'analog';
+            if (titleLower.includes('digital')) return 'digital';
+            return 'digital';
+        }
+
         function updatePublishFilters() {
             const num = document.getElementById('package-num') ? document.getElementById('package-num').value.trim() : '';
             const publishCueName = document.getElementById('publish-cue-name');
             if (publishCueName) publishCueName.textContent = num ? `CUE${num}` : 'CUE---';
 
-            // Auto-detect type from app title if available
-            const titleInput = document.getElementById('out-app-title');
-            if (titleInput && titleInput.value) {
-                const titleLower = titleInput.value.toLowerCase();
-                if (titleLower.includes('hybrid')) {
-                    const r = document.getElementById('type-hybrid');
-                    if (r) r.checked = true;
-                } else if (titleLower.includes('analog')) {
-                    const r = document.getElementById('type-analog');
-                    if (r) r.checked = true;
-                } else if (titleLower.includes('digital')) {
-                    const r = document.getElementById('type-digital');
-                    if (r) r.checked = true;
-                }
+            // Auto-detect type directly from Tab 2 App Name
+            const detectedType = getDetectedFaceType();
+            const typeBadge = document.getElementById('publish-detected-type-badge');
+            if (typeBadge) {
+                const titleVal = document.getElementById('out-app-title') ? document.getElementById('out-app-title').value.trim() : '';
+                const hasExplicitType = /\b(hybrid|analog|digital)\b/i.test(titleVal);
+                typeBadge.textContent = hasExplicitType ? detectedType.toUpperCase() : `${detectedType.toUpperCase()} (Default)`;
             }
 
             // Auto-detect weather from checklist or description
@@ -3727,10 +3760,8 @@ INSTRUCTIONS:
             const successBox = document.getElementById('publish-success');
             const successDetail = document.getElementById('publish-success-detail');
 
-            // Collect publish parameters
-            let selectedType = 'digital';
-            const typeRadio = document.querySelector('input[name="publish-face-type"]:checked');
-            if (typeRadio) selectedType = typeRadio.value;
+            // Collect publish parameters (type auto-detected from Tab 2 App Name)
+            const selectedType = getDetectedFaceType();
 
             const isNew = document.getElementById('filter-chk-new') ? document.getElementById('filter-chk-new').checked : true;
             const hasWeather = document.getElementById('filter-chk-weather') ? document.getElementById('filter-chk-weather').checked : false;
