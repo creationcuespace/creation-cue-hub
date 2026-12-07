@@ -327,6 +327,7 @@
 
           <div class="form-group">
             <label class="form-label" for="purchased-face-search">Watch Face You Purchased</label>
+            <div id="bogo-eligible-banner" style="display: none; margin-bottom: 8px; padding: 8px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); font-size: 13px; color: #a7f3d0;"></div>
             <div class="face-picker" id="purchased-picker">
               <input type="text" id="purchased-face-search" class="input-text" placeholder="Type watch face name or number (e.g. CUE180)..." autocomplete="off">
               <input type="hidden" id="purchased-face" value="">
@@ -448,6 +449,13 @@
         var purchasedFacesList = eligiblePkgs.length > 0
           ? facesList.filter(function(f) { return eligiblePkgs.indexOf(f.pkg) !== -1; })
           : facesList;
+
+        var eligibleBanner = document.getElementById('bogo-eligible-banner');
+        if (eligibleBanner && eligiblePkgs.length > 0 && purchasedFacesList.length > 0) {
+          var names = purchasedFacesList.map(function(f) { return f.title || f.pkg; });
+          eligibleBanner.textContent = 'BOGO is currently active for: ' + names.join(', ');
+          eligibleBanner.style.display = 'block';
+        }
 
         setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected', purchasedFacesList);
         setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected', facesList);
