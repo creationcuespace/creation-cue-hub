@@ -8245,9 +8245,11 @@
         });
         modal.style.display = 'none';
         if (req.email) {
+          const emailBody = bodies[reasonKey] || bodies.custom;
+          if (navigator.clipboard) navigator.clipboard.writeText(emailBody);
           const subject = encodeURIComponent(`Creation Cue BOGO Request (${orderId})`);
-          const body = encodeURIComponent(bodies[reasonKey] || bodies.custom);
-          window.open(`mailto:${encodeURIComponent(req.email)}?subject=${subject}&body=${body}`, '_blank');
+          const body = encodeURIComponent(emailBody);
+          window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(req.email)}&su=${subject}&body=${body}`, '_blank');
         }
       };
 
