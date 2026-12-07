@@ -292,19 +292,21 @@
   <main class="bogo-container">
     <div class="bogo-card">
       <div id="form-view">
-        <span class="bogo-badge">Buy One Get One Free</span>
-        <h1>Claim Your Free Watch Face</h1>
-        <p class="subtitle" style="margin-top: 6px;">
-          Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
-        </p>
+        <div id="bogo-active-header">
+          <span class="bogo-badge">Buy One Get One Free</span>
+          <h1>Claim Your Free Watch Face</h1>
+          <p class="subtitle" style="margin-top: 6px;">
+            Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
+          </p>
 
-        <div class="rules-box" style="margin-top: 14px; margin-bottom: 14px;">
-          <strong>How to claim your free watch face:</strong>
-          <ul>
-            <li><strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</li>
-            <li><strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!</li>
-            <li><strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</li>
-          </ul>
+          <div class="rules-box" style="margin-top: 14px; margin-bottom: 14px;">
+            <strong>How to claim your free watch face:</strong>
+            <ul>
+              <li><strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</li>
+              <li><strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!</li>
+              <li><strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</li>
+            </ul>
+          </div>
         </div>
 
         <div id="error-msg" class="error-msg" style="margin-bottom: 14px;"></div>
@@ -412,6 +414,7 @@
         var bogoConfig = results[1];
 
         if (bogoConfig && bogoConfig.active === false) {
+          document.getElementById('bogo-active-header').style.display = 'none';
           document.getElementById('bogo-form').style.display = 'none';
           document.getElementById('bogo-paused-box').style.display = 'block';
           return;
