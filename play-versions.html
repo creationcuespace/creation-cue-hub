@@ -3981,6 +3981,25 @@
       </div>
       <button class="details-close-btn" onclick="closeBogoPanel()" title="Close">✕</button>
     </div>
+    <div id="bogo-config-bar" style="padding: 10px 16px; background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 700; color: #e2e8f0;">BOGO Promo:</span>
+          <span id="bogo-status-pill" style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">Active</span>
+        </div>
+        <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--muted);">
+          <input type="checkbox" id="bogo-active-toggle" onchange="toggleBogoActive(this.checked)" style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
+          <span>Enabled on /bogo</span>
+        </label>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <span style="font-size: 11px; color: var(--muted);">Eligible purchased faces:</span>
+        <select id="bogo-face-add" onchange="addBogoEligibleFace(this.value); this.value='';" style="background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; max-width: 190px;">
+          <option value="">+ Restrict to face...</option>
+        </select>
+        <div id="bogo-eligible-chips" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center;"></div>
+      </div>
+    </div>
     <div style="display: flex; gap: 8px; padding: 10px 16px; background: rgba(13, 20, 36, 0.95); border-bottom: 1px solid var(--border); align-items: center;">
       <button id="bogo-tab-pending" onclick="switchBogoTab('pending')" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(245, 197, 24, 0.45); background: rgba(245, 197, 24, 0.15); color: var(--yellow);">
         <span>⏳ Pending</span>
@@ -7836,9 +7855,94 @@
       if (hBadge) hBadge.textContent = historyCount;
     }
 
+    let bogoConfigState = { active: true, eligiblePurchasedPackages: [] };
+
+    function loadBogoConfig() {
+      if (typeof firebase === 'undefined' || !firebase.apps.length) return;
+      firebase.database().ref('bogo_config').once('value').then(snap => {
+        const val = snap.val();
+        if (val && typeof val === 'object') {
+          bogoConfigState = {
+            active: val.active !== false,
+            eligiblePurchasedPackages: Array.isArray(val.eligiblePurchasedPackages) ? val.eligiblePurchasedPackages : []
+          };
+        } else {
+          bogoConfigState = { active: true, eligiblePurchasedPackages: [] };
+        }
+        renderBogoConfigUI();
+      }).catch(err => console.warn('Failed to load bogo_config:', err));
+    }
+
+    function saveBogoConfig() {
+      if (typeof firebase === 'undefined' || !firebase.apps.length) return;
+      firebase.database().ref('bogo_config').set(bogoConfigState)
+        .catch(err => alert('Failed to save BOGO config: ' + err.message));
+    }
+
+    function toggleBogoActive(isActive) {
+      bogoConfigState.active = !!isActive;
+      renderBogoConfigUI();
+      saveBogoConfig();
+    }
+
+    function addBogoEligibleFace(pkg) {
+      if (!pkg || bogoConfigState.eligiblePurchasedPackages.includes(pkg)) return;
+      bogoConfigState.eligiblePurchasedPackages.push(pkg);
+      renderBogoConfigUI();
+      saveBogoConfig();
+    }
+
+    function removeBogoEligibleFace(pkg) {
+      bogoConfigState.eligiblePurchasedPackages = bogoConfigState.eligiblePurchasedPackages.filter(p => p !== pkg);
+      renderBogoConfigUI();
+      saveBogoConfig();
+    }
+
+    function renderBogoConfigUI() {
+      const toggle = document.getElementById('bogo-active-toggle');
+      const pill = document.getElementById('bogo-status-pill');
+      const select = document.getElementById('bogo-face-add');
+      const chips = document.getElementById('bogo-eligible-chips');
+      if (toggle) toggle.checked = bogoConfigState.active;
+      if (pill) {
+        if (bogoConfigState.active) {
+          pill.textContent = 'Active';
+          pill.style.background = 'rgba(16, 185, 129, 0.15)';
+          pill.style.color = '#34d399';
+          pill.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+        } else {
+          pill.textContent = 'Paused';
+          pill.style.background = 'rgba(239, 68, 68, 0.15)';
+          pill.style.color = '#f87171';
+          pill.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        }
+      }
+      if (select && select.options.length <= 1 && typeof allRowsData !== 'undefined' && Array.isArray(allRowsData)) {
+        const sorted = [...allRowsData].sort((a, b) => (a.title || a.pkg).localeCompare(b.title || b.pkg));
+        sorted.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.pkg;
+          opt.textContent = item.title || item.pkg;
+          select.appendChild(opt);
+        });
+      }
+      if (chips) {
+        if (!bogoConfigState.eligiblePurchasedPackages.length) {
+          chips.innerHTML = '<span style="font-size: 11px; color: #34d399; font-weight: 600;">All faces</span>';
+        } else {
+          chips.innerHTML = bogoConfigState.eligiblePurchasedPackages.map(pkg => {
+            const match = (typeof allRowsData !== 'undefined' && Array.isArray(allRowsData)) ? allRowsData.find(r => r.pkg === pkg) : null;
+            const label = match ? (match.title || pkg) : pkg;
+            return `<span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 2px 6px; font-size: 11px;">${escapeHtml(label)} <button type="button" onclick="removeBogoEligibleFace('${escapeHtml(pkg)}')" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; padding: 0; line-height: 1;">×</button></span>`;
+          }).join('');
+        }
+      }
+    }
+
     function openBogoPanel() {
       document.getElementById('bogo-backdrop').classList.add('open');
       document.getElementById('bogo-panel').classList.add('open');
+      loadBogoConfig();
       renderBogoPanel();
     }
 

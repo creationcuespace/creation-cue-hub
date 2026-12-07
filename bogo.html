@@ -309,6 +309,13 @@
 
         <div id="error-msg" class="error-msg" style="margin-bottom: 14px;"></div>
 
+        <div id="bogo-paused-box" style="display: none; text-align: center; padding: 28px 18px; border-radius: 12px; background: var(--surface, rgba(255,255,255,0.03)); border: 1px solid var(--border, rgba(255,255,255,0.1));">
+          <div style="font-size: 2rem; margin-bottom: 8px;">🎁</div>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.2rem;">No Active BOGO Promotion Right Now</h3>
+          <p style="margin: 0 0 18px 0; opacity: 0.8; font-size: 0.92rem; line-height: 1.5;">Our Buy One, Get One Free promotion is currently paused. Check back soon or follow our announcements for the next BOGO event!</p>
+          <a href="/" class="btn-primary" style="display: inline-block; text-decoration: none; padding: 10px 20px; border-radius: 8px;">Browse Watch Faces</a>
+        </div>
+
         <form id="bogo-form" style="display: flex; flex-direction: column; gap: 14px;">
           <div class="form-group">
             <label class="form-label" for="email">Your Email Address</label>
@@ -395,10 +402,21 @@
       document.getElementById('error-msg').style.display = 'none';
     }
 
-    // Load watch faces from manager.json
-    fetch('/manager.json')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
+    // Load watch faces from manager.json and bogo_config from Firebase
+    Promise.all([
+      fetch('/manager.json').then(function(res) { return res.json(); }),
+      db.ref('bogo_config').once('value').then(function(snap) { return snap.val(); }).catch(function() { return null; })
+    ])
+      .then(function(results) {
+        var data = results[0];
+        var bogoConfig = results[1];
+
+        if (bogoConfig && bogoConfig.active === false) {
+          document.getElementById('bogo-form').style.display = 'none';
+          document.getElementById('bogo-paused-box').style.display = 'block';
+          return;
+        }
+
         var items = Array.isArray(data) ? data : (Array.isArray(data.watch_faces) ? data.watch_faces : Object.values(data));
         facesList = items
           .map(function(item) {
@@ -419,14 +437,20 @@
           .filter(Boolean)
           .sort(function(a, b) { return a.title.localeCompare(b.title); });
 
-        setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected');
-        setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected');
+        var eligiblePkgs = (bogoConfig && Array.isArray(bogoConfig.eligiblePurchasedPackages)) ? bogoConfig.eligiblePurchasedPackages : [];
+        var purchasedFacesList = eligiblePkgs.length > 0
+          ? facesList.filter(function(f) { return eligiblePkgs.indexOf(f.pkg) !== -1; })
+          : facesList;
+
+        setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected', purchasedFacesList);
+        setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected', facesList);
       })
       .catch(function() {
         showError('Could not load watch face catalog. Please refresh the page.');
       });
 
-    function setupFacePicker(inputId, hiddenId, listId, selectedId) {
+    function setupFacePicker(inputId, hiddenId, listId, selectedId, customList) {
+      var listSource = customList || facesList;
       var input = document.getElementById(inputId);
       var hidden = document.getElementById(hiddenId);
       var list = document.getElementById(listId);
@@ -434,7 +458,7 @@
 
       function renderList(query) {
         var q = (query || '').trim().toLowerCase();
-        var matches = facesList.filter(function(f) {
+        var matches = listSource.filter(function(f) {
           return !q || f.title.toLowerCase().indexOf(q) !== -1 || f.pkg.toLowerCase().indexOf(q) !== -1;
         });
         list.innerHTML = '';

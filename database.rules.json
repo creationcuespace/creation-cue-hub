@@ -129,6 +129,10 @@
         ".read": "true",
         ".write": "!data.exists()"
       }
+    },
+    "bogo_config": {
+      ".read": "true",
+      ".write": "auth != null && (auth.token.email == 'sotsor@gmail.com' || auth.uid == 'D5ghoWWOojW4JcAlhZKtcj02E6U2' || auth.uid == 'JKq9NWxPshRbCEXjV2eTUVV6A992')"
     }
   }
 }
