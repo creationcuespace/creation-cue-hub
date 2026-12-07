@@ -206,6 +206,73 @@
     .btn:hover:not(:disabled) { background: #e5b615; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    .face-picker { position: relative; }
+    .face-picker-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid #333;
+      border-radius: 4px;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+    .face-picker-dropdown.open { display: block; }
+    .face-picker-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background 0.12s;
+    }
+    .face-picker-item:last-child { border-bottom: none; }
+    .face-picker-item:hover { background: rgba(252, 200, 32, 0.12); }
+    .face-picker-item img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #222;
+      flex-shrink: 0;
+    }
+    .face-picker-item span { font-size: 14px; color: #f5f5f5; }
+    .face-picker-empty { padding: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+    .face-picker-selected {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(252, 200, 32, 0.08);
+      border: 1px solid rgba(252, 200, 32, 0.35);
+      border-radius: 4px;
+    }
+    .face-picker-selected.visible { display: flex; }
+    .face-picker-selected img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #222;
+      flex-shrink: 0;
+    }
+    .face-picker-selected .face-title { font-size: 14px; font-weight: 600; color: var(--yellow); flex: 1; }
+    .face-picker-selected .face-clear {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+    .face-picker-selected .face-clear:hover { color: #fff; }
+
     .error-msg {
       background: rgba(232, 40, 30, 0.12);
       border: 1px solid var(--red);
@@ -279,10 +346,13 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="purchased-face">Watch Face You Purchased</label>
-            <select id="purchased-face" class="input-select" required>
-              <option value="">Loading watch faces...</option>
-            </select>
+            <label class="form-label" for="purchased-face-search">Watch Face You Purchased</label>
+            <div class="face-picker" id="purchased-picker">
+              <input type="text" id="purchased-face-search" class="input-text" placeholder="Type watch face name or number (e.g. CUE180)..." autocomplete="off">
+              <input type="hidden" id="purchased-face" value="">
+              <div class="face-picker-dropdown" id="purchased-face-list"></div>
+              <div class="face-picker-selected" id="purchased-face-selected"></div>
+            </div>
           </div>
 
           <div class="form-group">
@@ -292,10 +362,13 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="desired-face">Free Watch Face You Want</label>
-            <select id="desired-face" class="input-select" required>
-              <option value="">Loading watch faces...</option>
-            </select>
+            <label class="form-label" for="desired-face-search">Free Watch Face You Want</label>
+            <div class="face-picker" id="desired-picker">
+              <input type="text" id="desired-face-search" class="input-text" placeholder="Type watch face name or number (e.g. CUE175)..." autocomplete="off">
+              <input type="hidden" id="desired-face" value="">
+              <div class="face-picker-dropdown" id="desired-face-list"></div>
+              <div class="face-picker-selected" id="desired-face-selected"></div>
+            </div>
           </div>
 
           <button type="submit" id="submit-btn" class="btn">Submit BOGO Request</button>
@@ -358,32 +431,78 @@
             if (!pkg) return null;
             return {
               title: item.title || item.name,
-              pkg: pkg
+              pkg: pkg,
+              img: item.image_url || ''
             };
           })
           .filter(Boolean)
           .sort(function(a, b) { return a.title.localeCompare(b.title); });
 
-        var purchasedSel = document.getElementById('purchased-face');
-        var desiredSel = document.getElementById('desired-face');
-        purchasedSel.innerHTML = '<option value="">-- Select purchased watch face --</option>';
-        desiredSel.innerHTML = '<option value="">-- Select free watch face --</option>';
-
-        facesList.forEach(function(f) {
-          var opt1 = document.createElement('option');
-          opt1.value = f.pkg;
-          opt1.textContent = f.title;
-          purchasedSel.appendChild(opt1);
-
-          var opt2 = document.createElement('option');
-          opt2.value = f.pkg;
-          opt2.textContent = f.title;
-          desiredSel.appendChild(opt2);
-        });
+        setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected');
+        setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected');
       })
       .catch(function() {
         showError('Could not load watch face catalog. Please refresh the page.');
       });
+
+    function setupFacePicker(inputId, hiddenId, listId, selectedId) {
+      var input = document.getElementById(inputId);
+      var hidden = document.getElementById(hiddenId);
+      var list = document.getElementById(listId);
+      var selectedBox = document.getElementById(selectedId);
+
+      function renderList(query) {
+        var q = (query || '').trim().toLowerCase();
+        var matches = facesList.filter(function(f) {
+          return !q || f.title.toLowerCase().indexOf(q) !== -1 || f.pkg.toLowerCase().indexOf(q) !== -1;
+        });
+        list.innerHTML = '';
+        if (matches.length === 0) {
+          list.innerHTML = '<div class="face-picker-empty">No matching watch faces found</div>';
+          return;
+        }
+        matches.forEach(function(f) {
+          var row = document.createElement('div');
+          row.className = 'face-picker-item';
+          row.innerHTML = (f.img ? '<img src="' + f.img + '" alt="" loading="lazy">' : '') + '<span>' + f.title + '</span>';
+          row.addEventListener('click', function() {
+            hidden.value = f.pkg;
+            input.value = f.title;
+            list.classList.remove('open');
+            selectedBox.innerHTML = (f.img ? '<img src="' + f.img + '" alt="">' : '') +
+              '<span class="face-title">' + f.title + '</span>' +
+              '<button type="button" class="face-clear" title="Clear">&times;</button>';
+            selectedBox.classList.add('visible');
+            selectedBox.querySelector('.face-clear').addEventListener('click', function() {
+              hidden.value = '';
+              input.value = '';
+              selectedBox.classList.remove('visible');
+              selectedBox.innerHTML = '';
+              input.focus();
+            });
+          });
+          list.appendChild(row);
+        });
+      }
+
+      input.addEventListener('focus', function() {
+        renderList(input.value);
+        list.classList.add('open');
+      });
+
+      input.addEventListener('input', function() {
+        hidden.value = '';
+        selectedBox.classList.remove('visible');
+        renderList(input.value);
+        list.classList.add('open');
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!input.parentElement.contains(e.target)) {
+          list.classList.remove('open');
+        }
+      });
+    }
 
     document.getElementById('bogo-form').addEventListener('submit', function(e) {
       e.preventDefault();
