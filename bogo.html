@@ -245,15 +245,46 @@
       font-size: 13px;
     }
 
-    .success-box { display: none; text-align: center; padding: 16px 0; }
+    .success-box { display: none; flex-direction: column; align-items: center; text-align: center; padding: 16px 0; gap: 10px; }
     .success-box h2 {
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 24px;
       font-weight: 800;
       color: var(--green);
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
-    .success-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
+    .success-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; max-width: 460px; }
+    .order-id-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .order-prefix {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      padding: 11px 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      user-select: none;
+    }
+    .order-dash {
+      color: var(--text-muted);
+      font-weight: 700;
+      user-select: none;
+    }
+    .order-seg {
+      width: 68px;
+      text-align: center;
+      font-family: monospace;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 11px 6px;
+    }
+    .order-seg.seg-5 { width: 78px; }
   </style>
 </head>
 
@@ -296,9 +327,19 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="order-id">Google Play Order ID</label>
-            <input type="text" id="order-id" class="input-text" placeholder="GPA.1234-5678-9012-34567" required>
-            <span class="hint">Format: GPA.XXXX-XXXX-XXXX-XXXXX (found in your Google Play receipt email).</span>
+            <label class="form-label" for="order-seg-1">Google Play Order ID</label>
+            <div class="order-id-group">
+              <span class="order-prefix">GPA.</span>
+              <input type="text" id="order-seg-1" class="input-text order-seg" maxlength="4" inputmode="numeric" placeholder="0000" aria-label="Order ID part 1" required>
+              <span class="order-dash">-</span>
+              <input type="text" id="order-seg-2" class="input-text order-seg" maxlength="4" inputmode="numeric" placeholder="0000" aria-label="Order ID part 2" required>
+              <span class="order-dash">-</span>
+              <input type="text" id="order-seg-3" class="input-text order-seg" maxlength="4" inputmode="numeric" placeholder="0000" aria-label="Order ID part 3" required>
+              <span class="order-dash">-</span>
+              <input type="text" id="order-seg-4" class="input-text order-seg seg-5" maxlength="5" inputmode="numeric" placeholder="00000" aria-label="Order ID part 4" required>
+            </div>
+            <input type="hidden" id="order-id" value="">
+            <span class="hint">Type each group or paste your full <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> ID from your Google Play receipt.</span>
           </div>
 
           <div class="form-group">
@@ -443,6 +484,52 @@
         }
       });
     }
+
+    (function() {
+      var segs = [
+        document.getElementById('order-seg-1'),
+        document.getElementById('order-seg-2'),
+        document.getElementById('order-seg-3'),
+        document.getElementById('order-seg-4')
+      ];
+      var hiddenOrder = document.getElementById('order-id');
+
+      function syncOrderId() {
+        var v1 = segs[0].value.replace(/\D/g, '');
+        var v2 = segs[1].value.replace(/\D/g, '');
+        var v3 = segs[2].value.replace(/\D/g, '');
+        var v4 = segs[3].value.replace(/\D/g, '');
+        hiddenOrder.value = (v1 && v2 && v3 && v4) ? ('GPA.' + v1 + '-' + v2 + '-' + v3 + '-' + v4) : '';
+      }
+
+      segs.forEach(function(seg, idx) {
+        seg.addEventListener('input', function() {
+          seg.value = seg.value.replace(/\D/g, '').slice(0, seg.maxLength);
+          syncOrderId();
+          if (seg.value.length === seg.maxLength && idx < segs.length - 1) {
+            segs[idx + 1].focus();
+          }
+        });
+        seg.addEventListener('keydown', function(e) {
+          if (e.key === 'Backspace' && seg.value.length === 0 && idx > 0) {
+            segs[idx - 1].focus();
+          }
+        });
+        seg.addEventListener('paste', function(e) {
+          var text = (e.clipboardData || window.clipboardData).getData('text') || '';
+          var digits = text.replace(/\D/g, '');
+          if (digits.length >= 17) {
+            e.preventDefault();
+            segs[0].value = digits.slice(0, 4);
+            segs[1].value = digits.slice(4, 8);
+            segs[2].value = digits.slice(8, 12);
+            segs[3].value = digits.slice(12, 17);
+            syncOrderId();
+            segs[3].focus();
+          }
+        });
+      });
+    })();
 
     document.getElementById('bogo-form').addEventListener('submit', function(e) {
       e.preventDefault();

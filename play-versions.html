@@ -7753,10 +7753,41 @@
     let bogoRequestsCache = {};
     let currentBogoTab = 'pending';
     let bogoListenerAttached = false;
+    let bogoPromotionsCache = {};
+
+    function findBogoCouponMatch(desiredPkg, desiredTitle) {
+      const pkg = (desiredPkg || '').toLowerCase();
+      const title = (desiredTitle || '').toLowerCase();
+      let best = null;
+      Object.keys(bogoPromotionsCache).forEach(function (promoId) {
+        const p = bogoPromotionsCache[promoId] && bogoPromotionsCache[promoId].public;
+        if (!p) return;
+        const link = (p.storeLink || '').toLowerCase();
+        const name = (p.name || '').toLowerCase();
+        const matches = (pkg && link.indexOf(pkg) !== -1) || (title && name.indexOf(title) !== -1);
+        if (!matches) return;
+        const total = p.totalCoupons || 0;
+        const claimed = p.claimedCount || 0;
+        const remaining = Math.max(0, total - claimed);
+        if (!best || remaining > best.remaining) {
+          best = { promoId: promoId, name: p.name || promoId, remaining: remaining, claimedCount: claimed };
+        }
+      });
+      return best;
+    }
 
     function initBogoListener() {
       if (bogoListenerAttached || typeof firebase === 'undefined') return;
       bogoListenerAttached = true;
+      firebase.database().ref('promotions').on('value', function (snap) {
+        bogoPromotionsCache = snap.val() || {};
+        const panel = document.getElementById('bogo-panel');
+        if (panel && panel.classList.contains('open')) {
+          renderBogoPanel();
+        }
+      }, function (err) {
+        console.warn('BOGO promotions listener error:', err);
+      });
       firebase.database().ref('bogo_requests').on('value', function (snap) {
         bogoRequestsCache = snap.val() || {};
         updateBogoBadges();
@@ -7887,6 +7918,13 @@
             '</div>'
           : '';
 
+        const couponMatch = r.status === 'pending' ? findBogoCouponMatch(r.desiredPkg, r.desiredTitle) : null;
+        const couponHtml = r.status === 'pending'
+          ? (couponMatch && couponMatch.remaining > 0
+              ? '<div style="margin-top:4px; font-size:12px; color:#10b981; font-weight:600;">🎟️ ' + couponMatch.remaining + ' coupons available (' + couponMatch.name + ')</div>'
+              : '<div style="margin-top:4px; font-size:12px; color:#f87171; font-weight:600;">⚠️ No coupons available in manage-coupons</div>')
+          : '';
+
         html += '<div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:14px;">' +
           '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">' +
             '<strong style="font-size:14px; color:#fff;">' + (r.email || '') + '</strong>' +
@@ -7896,6 +7934,7 @@
             'Bought: <strong style="color:#fff;">' + (r.purchasedTitle || r.purchasedPkg || '') + '</strong><br>' +
             'Wants: <strong style="color:var(--yellow);">' + (r.desiredTitle || r.desiredPkg || '') + '</strong><br>' +
             'Order ID: <code style="background:rgba(0,0,0,0.4); padding:2px 6px; border-radius:4px; color:#93c5fd;">' + (r.orderId || '') + '</code>' +
+            couponHtml +
           '</div>' +
           actionsHtml +
         '</div>';
@@ -7914,13 +7953,7 @@
       window.open('https://play.google.com/console', '_blank');
     }
 
-    function approveBogoRequest(reqId) {
-      const r = bogoRequestsCache[reqId];
-      if (!r) return;
-      let code = prompt('Enter/paste the Google Play promo code for ' + (r.desiredTitle || r.desiredPkg) + ':');
-      if (!code || !code.trim()) return;
-      code = code.trim();
-
+    function finalizeBogoApproval(reqId, r, code) {
       firebase.database().ref('bogo_requests/' + reqId).update({
         status: 'approved',
         approvedAt: Date.now(),
@@ -7934,6 +7967,33 @@
           'Enjoy your new watch face!\nCreation Cue';
         window.location.href = 'mailto:' + encodeURIComponent(r.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
+    }
+
+    function approveBogoRequest(reqId) {
+      const r = bogoRequestsCache[reqId];
+      if (!r) return;
+
+      const match = findBogoCouponMatch(r.desiredPkg, r.desiredTitle);
+      if (match && match.remaining > 0) {
+        const idx = match.claimedCount;
+        firebase.database().ref('promotion_codes/' + match.promoId + '/' + idx).once('value').then(function (snap) {
+          const code = snap.val();
+          if (!code) {
+            const manual = prompt('Could not read code #' + idx + ' from ' + match.name + '. Enter promo code manually:');
+            if (manual && manual.trim()) finalizeBogoApproval(reqId, r, manual.trim());
+            return;
+          }
+          firebase.database().ref('promotions/' + match.promoId + '/public/claimedCount').transaction(function (c) {
+            return (c || 0) + 1;
+          });
+          finalizeBogoApproval(reqId, r, String(code).trim());
+        });
+        return;
+      }
+
+      let code = prompt('No unused coupons found in manage-coupons for ' + (r.desiredTitle || r.desiredPkg) + '.\nEnter/paste a Google Play promo code manually:');
+      if (!code || !code.trim()) return;
+      finalizeBogoApproval(reqId, r, code.trim());
     }
 
     function rejectBogoRequest(reqId) {
