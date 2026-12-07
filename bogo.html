@@ -323,6 +323,10 @@
             <label class="form-label" for="email">Your Email Address</label>
             <input type="email" id="email" class="input-text" placeholder="you@gmail.com" required>
             <span class="hint">We will send your free Google Play promo code here.</span>
+            <label style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: #475569; cursor: pointer;">
+              <input type="checkbox" id="bogo-subscribe" checked style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
+              <span>Notify me about new watch faces &amp; future BOGO promos</span>
+            </label>
           </div>
 
           <div class="form-group">
@@ -615,6 +619,21 @@
 
       if (purchasedPkg === desiredPkg) {
         return showError('Please choose a different watch face for your free BOGO reward.');
+      }
+
+      var subscribeChecked = document.getElementById('bogo-subscribe') && document.getElementById('bogo-subscribe').checked;
+      if (subscribeChecked && typeof firebase !== 'undefined' && firebase.database) {
+        var subKey = email.toLowerCase().replace(/\./g, ',').replace(/[#$\[\]\/]/g, '_');
+        var subRef = firebase.database().ref('newsletter_subscribers/' + subKey);
+        subRef.once('value').then(function(snap) {
+          if (!snap.exists()) {
+            subRef.set({
+              email: email.toLowerCase(),
+              source: 'bogo',
+              subscribedAt: new Date().toISOString()
+            });
+          }
+        }).catch(function() {});
       }
 
       var purchasedFace = facesList.find(function(f) { return f.pkg === purchasedPkg; });
