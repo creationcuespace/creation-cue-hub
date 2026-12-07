@@ -7960,10 +7960,13 @@
         sentCode: code
       }).then(function () {
         const subject = 'Your Free Creation Cue Watch Face Code (' + (r.desiredTitle || 'BOGO') + ')';
+        const storeUrl = r.desiredPkg ? ('https://play.google.com/store/apps/details?id=' + encodeURIComponent(r.desiredPkg)) : 'https://creationcue.web.app/';
         const body = 'Hi!\n\nThank you for purchasing ' + (r.purchasedTitle || r.purchasedPkg) + ' and supporting Creation Cue!\n\n' +
           'Here is your free BOGO promo code for ' + (r.desiredTitle || r.desiredPkg) + ':\n\n' +
           code + '\n\n' +
           'Redeem directly on Google Play:\nhttps://play.google.com/redeem?code=' + encodeURIComponent(code) + '\n\n' +
+          'If you enjoy the watch face, I would really appreciate it if you could leave a quick review on Google Play — it helps a lot!\n' +
+          storeUrl + '\n\n' +
           'Enjoy your new watch face!\nCreation Cue';
         window.location.href = 'mailto:' + encodeURIComponent(r.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       });
