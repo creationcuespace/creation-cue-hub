@@ -1,6 +1,25 @@
 {
-  "lastUpdated": "2026-12-06T11:53:26.561Z",
+  "lastUpdated": "2026-12-07T03:18:33.009Z",
   "reviews": [
+    {
+      "reviewId": "3f65ac3d-920c-4fc1-90e0-93193d885b78",
+      "packageName": "com.creationscue.crc080watchface",
+      "title": "Digital Watch Face CRC080",
+      "wfId": "crc080",
+      "authorName": "Kevin Arnold",
+      "starRating": 4,
+      "reviewerLanguage": "en",
+      "deviceMetadata": "kodiak (Pixel 11 Pro XL)",
+      "topics": [
+        "Battery",
+        "Loved it"
+      ],
+      "text": "\tI love this watch face, but I can't see any way to disable the battery percentage displayed on the bottom. it would be ideal to have that option because it would make the watch face even cleaner for those of us that don't want a persistent battery indicator.",
+      "hasDeveloperReply": false,
+      "developerReplyText": null,
+      "developerReplyTime": null,
+      "lastModified": "2026-12-06T22:43:07.000Z"
+    },
     {
       "reviewId": "1755c8da-5491-41d6-9bc2-d88a072cd9a3",
       "packageName": "com.creation.cueinduswatchface",
@@ -14,9 +33,9 @@
         "Loved it"
       ],
       "text": "\tperfecta",
-      "hasDeveloperReply": false,
-      "developerReplyText": null,
-      "developerReplyTime": null,
+      "hasDeveloperReply": true,
+      "developerReplyText": "Thank you.",
+      "developerReplyTime": "2026-12-06T13:54:45.000Z",
       "lastModified": "2026-12-06T00:06:05.000Z"
     },
     {
@@ -32,9 +51,9 @@
         "Hardware"
       ],
       "text": "\tdon t work for wear os 5.",
-      "hasDeveloperReply": false,
-      "developerReplyText": null,
-      "developerReplyTime": null,
+      "hasDeveloperReply": true,
+      "developerReplyText": "Hi Dan, CUE144 supports Wear OS 5 (built for Samsung Galaxy Watch models on Wear OS 5). Please select your watch—not just your phone—in the Play Store install dropdown, then apply it from your watch or Galaxy Wearable app. Still having trouble? Email us your watch model and we'll help!",
+      "developerReplyTime": "2026-12-06T13:54:37.000Z",
       "lastModified": "2026-12-05T17:26:58.000Z"
     },
     {
