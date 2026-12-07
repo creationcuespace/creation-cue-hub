@@ -5,205 +5,167 @@
   <script>if(location.hostname.includes("firebaseapp.com")){location.replace(location.href.replace(location.hostname,"creationcue.web.app"));}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <meta name="theme-color" content="#141414">
-  <title>BOGO Offer — Creation Cue</title>
+  <title>BOGO Offer — Creation Cue™</title>
+  <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/creationcuespace/creation-cue-hub@main/images/logo.png">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color">
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem("creationcue_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark-mode");
+          var metaTheme = document.getElementById("meta-theme-color");
+          if (metaTheme) metaTheme.setAttribute("content", "#0a0a0c");
+        }
+      } catch(e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/navbar.css">
+  <script src="js/navbar.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <style>
     :root {
-      --red: #e8281e;
-      --blue: #1a3a6b;
-      --yellow: #f5c518;
-      --black: #141414;
-      --dark: #1e1e1e;
-      --mid: #2a2a2a;
-      --border: #3a3a3a;
-      --text: #f0f0f0;
-      --muted: #888;
-      --green: #4caf50;
+      --bg: #ffffff;
+      --bg-alt: #f8f9fa;
+      --bg-card: #ffffff;
+      --text: #121214;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #121214;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.15);
+      --green: #10b981;
+      --red: #ef4444;
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+      --radius-sm: 8px;
+      --radius-md: 14px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    html.dark-mode {
+      --bg: #090a0c;
+      --bg-alt: #111216;
+      --bg-card: #15171c;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #232730;
+      --primary: #ffffff;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: var(--black);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-alt);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-bottom: 60px;
+      line-height: 1.5;
     }
 
-    .header {
-      width: 100%;
-      background: var(--dark);
-      border-bottom: 2px solid var(--yellow);
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    .bogo-container {
+      max-width: 600px;
+      margin: 40px auto 64px;
+      padding: 0 20px;
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .logo-mark {
-      display: flex;
-      gap: 3px;
-      align-items: center;
-    }
-
-    .logo-mark span {
-      display: block;
-      width: 7px;
-      height: 22px;
-      border-radius: 1px;
-    }
-
-    .logo-mark .r { background: var(--red); }
-    .logo-mark .b { background: var(--blue); }
-    .logo-mark .y { background: var(--yellow); }
-
-    .header-title {
-      font-family: 'Teko', sans-serif;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-
-    .header-title span { color: var(--yellow); }
-
-    .container {
-      width: 100%;
-      max-width: 580px;
-      padding: 28px 20px;
-    }
-
-    .card {
-      background: var(--dark);
+    .bogo-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(245, 197, 24, 0.12);
-      border: 1px solid var(--yellow);
-      color: var(--yellow);
-      font-size: 11px;
+    .bogo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 3px;
-      align-self: flex-start;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-family: 'Teko', sans-serif;
-      font-size: 36px;
-      line-height: 1.05;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #fff;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text);
     }
 
-    .subtitle {
-      font-size: 14px;
-      line-height: 1.5;
-      color: #bbb;
-    }
+    .subtitle { font-size: 14.5px; color: var(--text-muted); }
 
     .rules-box {
-      background: var(--mid);
-      border-left: 3px solid var(--yellow);
-      padding: 12px 14px;
-      border-radius: 4px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #ccc;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
     }
+    .rules-box strong { color: var(--text); }
+    .rules-box ul { margin: 6px 0 0 18px; display: flex; flex-direction: column; gap: 4px; }
 
-    .rules-box ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label {
-      font-size: 12px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text);
     }
 
     .input-text, .input-select {
-      background: var(--mid);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: "Inter", sans-serif;
       font-size: 14px;
       padding: 11px 14px;
       outline: none;
       width: 100%;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .input-text:focus, .input-select:focus {
-      border-color: var(--yellow);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    .hint {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .hint { font-size: 12px; color: var(--text-muted); }
 
     .btn {
-      background: var(--yellow);
-      color: var(--black);
+      background: var(--primary);
+      color: var(--bg);
       border: none;
-      border-radius: 4px;
-      font-family: 'Teko', sans-serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 20px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: opacity 0.15s, transform 0.1s;
       margin-top: 4px;
     }
-
-    .btn:hover:not(:disabled) { background: #e5b615; }
+    .btn:hover:not(:disabled) { opacity: 0.9; }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .face-picker { position: relative; }
@@ -215,11 +177,11 @@
       right: 0;
       max-height: 240px;
       overflow-y: auto;
-      background: #141414;
-      border: 1px solid #333;
-      border-radius: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       z-index: 50;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      box-shadow: var(--shadow-md);
     }
     .face-picker-dropdown.open { display: block; }
     .face-picker-item {
@@ -228,30 +190,30 @@
       gap: 10px;
       padding: 8px 12px;
       cursor: pointer;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid var(--border);
       transition: background 0.12s;
     }
     .face-picker-item:last-child { border-bottom: none; }
-    .face-picker-item:hover { background: rgba(252, 200, 32, 0.12); }
+    .face-picker-item:hover { background: var(--accent-glow); }
     .face-picker-item img {
       width: 36px;
       height: 36px;
       border-radius: 50%;
       object-fit: cover;
-      background: #222;
+      background: var(--bg-alt);
       flex-shrink: 0;
     }
-    .face-picker-item span { font-size: 14px; color: #f5f5f5; }
-    .face-picker-empty { padding: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+    .face-picker-item span { font-size: 14px; color: var(--text); font-weight: 500; }
+    .face-picker-empty { padding: 12px; font-size: 13px; color: var(--text-muted); text-align: center; }
     .face-picker-selected {
       display: none;
       align-items: center;
       gap: 10px;
       margin-top: 8px;
       padding: 8px 12px;
-      background: rgba(252, 200, 32, 0.08);
-      border: 1px solid rgba(252, 200, 32, 0.35);
-      border-radius: 4px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
     }
     .face-picker-selected.visible { display: flex; }
     .face-picker-selected img {
@@ -259,70 +221,48 @@
       height: 36px;
       border-radius: 50%;
       object-fit: cover;
-      background: #222;
+      background: var(--bg-alt);
       flex-shrink: 0;
     }
-    .face-picker-selected .face-title { font-size: 14px; font-weight: 600; color: var(--yellow); flex: 1; }
+    .face-picker-selected .face-title { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
     .face-picker-selected .face-clear {
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--text-muted);
+      font-size: 18px;
       cursor: pointer;
       padding: 0 4px;
     }
-    .face-picker-selected .face-clear:hover { color: #fff; }
+    .face-picker-selected .face-clear:hover { color: var(--text); }
 
     .error-msg {
-      background: rgba(232, 40, 30, 0.12);
-      border: 1px solid var(--red);
-      color: #ff8a84;
+      display: none;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: var(--red);
+      border-radius: var(--radius-sm);
       padding: 10px 14px;
-      border-radius: 4px;
       font-size: 13px;
-      display: none;
     }
 
-    .success-box {
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      text-align: center;
-      padding: 12px 0;
-    }
-
+    .success-box { display: none; text-align: center; padding: 16px 0; }
     .success-box h2 {
-      font-family: 'Teko', sans-serif;
-      font-size: 32px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
       color: var(--green);
-      letter-spacing: 1px;
+      margin-bottom: 10px;
     }
-
-    .success-box p {
-      font-size: 14px;
-      color: #ccc;
-      line-height: 1.5;
-    }
+    .success-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
   </style>
 </head>
 
 <body>
-  <header class="header">
-    <a href="/" class="header-left">
-      <div class="logo-mark">
-        <span class="r"></span>
-        <span class="b"></span>
-        <span class="y"></span>
-      </div>
-      <div class="header-title">Creation <span>Cue</span></div>
-    </a>
-  </header>
-
-  <main class="container">
-    <div class="card">
+  <main class="bogo-container">
+    <div class="bogo-card">
       <div id="form-view">
-        <span class="badge">Buy One Get One Free</span>
-        <h1 style="margin-top: 10px;">Claim Your Free Watch Face</h1>
+        <span class="bogo-badge">Buy One Get One Free</span>
+        <h1>Claim Your Free Watch Face</h1>
         <p class="subtitle" style="margin-top: 6px;">
           Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
         </p>
