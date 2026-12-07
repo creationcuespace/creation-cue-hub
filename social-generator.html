@@ -1931,8 +1931,17 @@
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
-                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked && document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
+                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked){ if(document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; if(document.getElementById('bogo-promo-active')) document.getElementById('bogo-promo-active').checked=false; if(document.getElementById('bogo-end-date-group')) document.getElementById('bogo-end-date-group').style.display='none'; } syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
                         <label for="coming-soon-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.5px;">⏳ Get Ready / Coming Soon Mode</label>
+                    </div>
+
+                    <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
+                        <input type="checkbox" id="bogo-promo-active" style="width: 18px; height: 18px; accent-color: #ec4899; cursor: pointer;" onchange="if(this.checked && document.getElementById('coming-soon-active')) document.getElementById('coming-soon-active').checked=false; if(document.getElementById('bogo-end-date-group')) document.getElementById('bogo-end-date-group').style.display=this.checked?'flex':'none'; syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
+                        <label for="bogo-promo-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: #ec4899; text-transform: uppercase; letter-spacing: 0.5px;">🎁 BOGO Promo Active</label>
+                    </div>
+                    <div class="form-group" id="bogo-end-date-group" style="display: none; margin-top: 2px;">
+                        <label for="bogo-end-date" style="font-size: 10px; color: var(--text-secondary);">BOGO End Date (Optional)</label>
+                        <input class="input-text" id="bogo-end-date" type="date" onchange="generateFastSocialDescriptions()" oninput="generateFastSocialDescriptions()">
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
@@ -3605,6 +3614,16 @@
             const feedbackNotice = feedbackInviteActive
                 ? `\n\n💬 Have a suggestion or request for the next update? Drop a comment below—I'd love to hear your thoughts!`
                 : '';
+            const bogoPromoCheckbox = document.getElementById('bogo-promo-active');
+            const bogoPromoActive = bogoPromoCheckbox ? bogoPromoCheckbox.checked : false;
+            const bogoEndDateRaw = document.getElementById('bogo-end-date') ? document.getElementById('bogo-end-date').value.trim() : '';
+            let bogoDateLabel = '';
+            if (bogoEndDateRaw) {
+                const parsedDate = new Date(bogoEndDateRaw + 'T00:00:00');
+                bogoDateLabel = !isNaN(parsedDate.getTime())
+                    ? ` (Valid until ${parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`
+                    : ` (Valid until ${bogoEndDateRaw})`;
+            }
             const generalDevLink = 'https://play.google.com/store/apps/dev?id=7609098870161748513';
 
             if (!name && !comingSoonActive) {
@@ -3612,6 +3631,9 @@
                 return;
             }
             const displayName = name || 'our newest watch face';
+            const bogoNotice = (bogoPromoActive && !comingSoonActive)
+                ? `\n\n🎁 BOGO Promo${bogoDateLabel}: Buy ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for FREE at https://creationcue.web.app/bogo!`
+                : '';
 
             // Extract a neat hook from description (e.g. the first two sentences or first 120 chars)
             let hook = "";
@@ -3713,22 +3735,22 @@
                 fbPostText = `🎫 FREE coupons available for a limited time! 🎟️\n\nUpgrade your smartwatch style today for FREE! Grab your free coupon for the sleek ${name} watch face on Wear OS smartwatches.\n\nClaim your free coupon here:\n🔗 ${cLink}\n\nPlay Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearableTech #freecoupons #freebie #coupon #promo`;
             } else {
                 // TikTok Caption
-                tiktokText = `✨ ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace`;
+                tiktokText = `✨ ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our bio!${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace`;
 
                 // Instagram Caption
-                instagramText = `📸 ${captionIntro} for Wear OS! ⌚✨\n\n${hook}\n\nUpgrade your wrist style today. \n\n🔗 Comment "CUE" to get the direct link sent to your DMs automatically! 📩${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear`;
+                instagramText = `📸 ${captionIntro} for Wear OS! ⌚✨\n\n${hook}\n\nUpgrade your wrist style today. \n\n🔗 Comment "CUE" to get the direct link sent to your DMs automatically! 📩${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear`;
 
                 // Shorts Title
                 shortsTitleText = `Get ${(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked) ? 'the new ' : ''}${name} on Wear OS! ⌚ #wearos #watch #watchfaceoftheday #watchfacedesign #watchface`;
 
                 // Shorts Description
-                shortsText = `Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
+                shortsText = `Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
 
                 // Facebook Reel Caption (No URLs)
-                fbReelText = `🎥 ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our Page bio (or search "${name}" on Google Play)!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
+                fbReelText = `🎥 ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our Page bio (or search "${name}" on Google Play)!${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
 
                 // Facebook Standard Post Caption (Direct Clickable Links)
-                fbPostText = `${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
+                fbPostText = `${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
             }
 
             // Build Reddit Post (calm, unhyped, zero battery mentions)
@@ -3757,7 +3779,10 @@
             const redditFeedbackNote = feedbackInviteActive
                 ? `\n\nIf you have any suggestions or requests for future updates, feel free to leave a comment.`
                 : '';
-            const redditExtras = `${redditWeatherNote}${redditRealNote}${redditFeedbackNote}`;
+            const redditBogoNote = (bogoPromoActive && !comingSoonActive)
+                ? `\n\n🎁 BOGO Promotion${bogoDateLabel}: Purchase ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for free at https://creationcue.web.app/bogo`
+                : '';
+            const redditExtras = `${redditBogoNote}${redditWeatherNote}${redditRealNote}${redditFeedbackNote}`;
 
             let effectiveRedditType = currentRedditPostType;
             if (comingSoonActive) effectiveRedditType = 'coming_soon';
