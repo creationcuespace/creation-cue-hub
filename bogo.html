@@ -413,7 +413,11 @@
         var data = results[0];
         var bogoConfig = results[1];
 
-        if (bogoConfig && bogoConfig.active === false) {
+        var now = new Date();
+        var todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        var isExpired = bogoConfig && bogoConfig.endDate && todayStr > bogoConfig.endDate;
+
+        if (bogoConfig && (bogoConfig.active === false || isExpired)) {
           document.getElementById('bogo-active-header').style.display = 'none';
           document.getElementById('bogo-form').style.display = 'none';
           document.getElementById('bogo-paused-box').style.display = 'block';

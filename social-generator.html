@@ -17,6 +17,7 @@
     
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
     <script src="/admin-bar.js?v=2.5"></script>
     
     <style>
@@ -1931,17 +1932,8 @@
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
-                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked){ if(document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; if(document.getElementById('bogo-promo-active')) document.getElementById('bogo-promo-active').checked=false; if(document.getElementById('bogo-end-date-group')) document.getElementById('bogo-end-date-group').style.display='none'; } syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
+                        <input type="checkbox" id="coming-soon-active" style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;" onchange="if(this.checked){ if(document.getElementById('free-coupons-active')) document.getElementById('free-coupons-active').checked=false; } syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
                         <label for="coming-soon-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: #f59e0b; text-transform: uppercase; letter-spacing: 0.5px;">⏳ Get Ready / Coming Soon Mode</label>
-                    </div>
-
-                    <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
-                        <input type="checkbox" id="bogo-promo-active" style="width: 18px; height: 18px; accent-color: #ec4899; cursor: pointer;" onchange="if(this.checked && document.getElementById('coming-soon-active')) document.getElementById('coming-soon-active').checked=false; if(document.getElementById('bogo-end-date-group')) document.getElementById('bogo-end-date-group').style.display=this.checked?'flex':'none'; syncComingSoonUI(); updateCommentsUI(); generateFastSocialDescriptions();">
-                        <label for="bogo-promo-active" style="cursor: pointer; margin-bottom: 0; font-size: 11px; font-weight: 700; color: #ec4899; text-transform: uppercase; letter-spacing: 0.5px;">🎁 BOGO Promo Active</label>
-                    </div>
-                    <div class="form-group" id="bogo-end-date-group" style="display: none; margin-top: 2px;">
-                        <label for="bogo-end-date" style="font-size: 10px; color: var(--text-secondary);">BOGO End Date (Optional)</label>
-                        <input class="input-text" id="bogo-end-date" type="date" onchange="generateFastSocialDescriptions()" oninput="generateFastSocialDescriptions()">
                     </div>
 
                     <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; cursor: pointer; user-select: none; margin-top: 2px;">
@@ -2512,6 +2504,15 @@
             firebase.initializeApp(firebaseConfig);
         }
         const auth = firebase.auth();
+        let bogoConfigFromRTDB = null;
+        if (typeof firebase.database === 'function') {
+            firebase.database().ref('bogo_config').on('value', (snap) => {
+                bogoConfigFromRTDB = snap.val() || null;
+                if (typeof generateFastSocialDescriptions === 'function') {
+                    generateFastSocialDescriptions();
+                }
+            });
+        }
         let currentUser = null;
 
         // Handle Auth redirect result on page load
@@ -3614,9 +3615,16 @@
             const feedbackNotice = feedbackInviteActive
                 ? `\n\n💬 Have a suggestion or request for the next update? Drop a comment below—I'd love to hear your thoughts!`
                 : '';
-            const bogoPromoCheckbox = document.getElementById('bogo-promo-active');
-            const bogoPromoActive = bogoPromoCheckbox ? bogoPromoCheckbox.checked : false;
-            const bogoEndDateRaw = document.getElementById('bogo-end-date') ? document.getElementById('bogo-end-date').value.trim() : '';
+            const todayStr = new Date().toISOString().split('T')[0];
+            const bogoEndDateRaw = (bogoConfigFromRTDB && bogoConfigFromRTDB.endDate) ? String(bogoConfigFromRTDB.endDate).trim() : '';
+            const isBogoExpired = !!(bogoEndDateRaw && todayStr > bogoEndDateRaw);
+            const eligiblePkgs = (bogoConfigFromRTDB && Array.isArray(bogoConfigFromRTDB.eligiblePurchasedPackages))
+                ? bogoConfigFromRTDB.eligiblePurchasedPackages
+                : [];
+            const pkgMatch = link.match(/[?&]id=([^&]+)/);
+            const selectedPkg = pkgMatch ? decodeURIComponent(pkgMatch[1]).trim() : '';
+            const isFaceEligible = eligiblePkgs.length === 0 || (selectedPkg && eligiblePkgs.includes(selectedPkg));
+            const bogoPromoActive = !!(bogoConfigFromRTDB && bogoConfigFromRTDB.active !== false && !isBogoExpired && isFaceEligible);
             let bogoDateLabel = '';
             if (bogoEndDateRaw) {
                 const parsedDate = new Date(bogoEndDateRaw + 'T00:00:00');
