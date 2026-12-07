@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <script>if(location.hostname.includes("firebaseapp.com")){location.replace(location.href.replace(location.hostname,"creationcue.web.app"));}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#141414">
+  <title>BOGO Offer — Creation Cue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      --red: #e8281e;
+      --blue: #1a3a6b;
+      --yellow: #f5c518;
+      --black: #141414;
+      --dark: #1e1e1e;
+      --mid: #2a2a2a;
+      --border: #3a3a3a;
+      --text: #f0f0f0;
+      --muted: #888;
+      --green: #4caf50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 60px;
+    }
+
+    .header {
+      width: 100%;
+      background: var(--dark);
+      border-bottom: 2px solid var(--yellow);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+    }
+
+    .logo-mark span {
+      display: block;
+      width: 7px;
+      height: 22px;
+      border-radius: 1px;
+    }
+
+    .logo-mark .r { background: var(--red); }
+    .logo-mark .b { background: var(--blue); }
+    .logo-mark .y { background: var(--yellow); }
+
+    .header-title {
+      font-family: 'Teko', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .header-title span { color: var(--yellow); }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      padding: 28px 20px;
+    }
+
+    .card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 197, 24, 0.12);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+      align-self: flex-start;
+    }
+
+    h1 {
+      font-family: 'Teko', sans-serif;
+      font-size: 36px;
+      line-height: 1.05;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #bbb;
+    }
+
+    .rules-box {
+      background: var(--mid);
+      border-left: 3px solid var(--yellow);
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    .rules-box ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .input-text, .input-select {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 11px 14px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.15s;
+    }
+
+    .input-text:focus, .input-select:focus {
+      border-color: var(--yellow);
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .btn {
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Teko', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: 4px;
+    }
+
+    .btn:hover:not(:disabled) { background: #e5b615; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .error-msg {
+      background: rgba(232, 40, 30, 0.12);
+      border: 1px solid var(--red);
+      color: #ff8a84;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .success-box {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .success-box h2 {
+      font-family: 'Teko', sans-serif;
+      font-size: 32px;
+      color: var(--green);
+      letter-spacing: 1px;
+    }
+
+    .success-box p {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <a href="/" class="header-left">
+      <div class="logo-mark">
+        <span class="r"></span>
+        <span class="b"></span>
+        <span class="y"></span>
+      </div>
+      <div class="header-title">Creation <span>Cue</span></div>
+    </a>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <div id="form-view">
+        <span class="badge">Buy One Get One Free</span>
+        <h1 style="margin-top: 10px;">Claim Your Free Watch Face</h1>
+        <p class="subtitle" style="margin-top: 6px;">
+          Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
+        </p>
+
+        <div class="rules-box" style="margin-top: 14px; margin-bottom: 14px;">
+          <strong>How it works:</strong>
+          <ul>
+            <li>Only valid for <strong>paid</strong> Google Play purchases (free promo code redemptions are not eligible).</li>
+            <li>Enter your Google Play Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) from your receipt email.</li>
+            <li>Requests are verified after a <strong>48-hour</strong> window to prevent refund abuse, then your promo code is emailed to you.</li>
+          </ul>
+        </div>
+
+        <div id="error-msg" class="error-msg" style="margin-bottom: 14px;"></div>
+
+        <form id="bogo-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="email">Your Email Address</label>
+            <input type="email" id="email" class="input-text" placeholder="you@gmail.com" required>
+            <span class="hint">We will send your free Google Play promo code here.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="purchased-face">Watch Face You Purchased</label>
+            <select id="purchased-face" class="input-select" required>
+              <option value="">Loading watch faces...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="order-id">Google Play Order ID</label>
+            <input type="text" id="order-id" class="input-text" placeholder="GPA.1234-5678-9012-34567" required>
+            <span class="hint">Format: GPA.XXXX-XXXX-XXXX-XXXXX (found in your Google Play receipt email).</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="desired-face">Free Watch Face You Want</label>
+            <select id="desired-face" class="input-select" required>
+              <option value="">Loading watch faces...</option>
+            </select>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn">Submit BOGO Request</button>
+        </form>
+      </div>
+
+      <div id="success-view" class="success-box">
+        <h2>Request Received!</h2>
+        <p>
+          Thank you for supporting <strong>Creation Cue</strong>! Your Order ID has been logged.
+        </p>
+        <p>
+          Our system verifies orders after a <strong>48-hour</strong> window. Once verified, your free promo code will be sent to <strong id="confirm-email"></strong>.
+        </p>
+        <a href="/" class="btn" style="text-decoration: none; display: inline-block; margin-top: 10px;">Back to Creation Cue</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyChVB2KnOSbOjC4DbFT9427n6F5CQIbY1A",
+      authDomain: "creation-cue-manage.firebaseapp.com",
+      databaseURL: "https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "creation-cue-manage",
+      storageBucket: "creation-cue-manage.firebasestorage.app",
+      messagingSenderId: "186324516022",
+      appId: "1:186324516022:web:ac18f988659a18e5ad3a17"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.database();
+
+    var facesList = [];
+
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('error-msg').style.display = 'none';
+    }
+
+    // Load watch faces from manager.json
+    fetch('/manager.json')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        var items = Array.isArray(data) ? data : Object.values(data);
+        facesList = items
+          .filter(function(item) { return item && (item.title || item.name) && item.packageName; })
+          .map(function(item) {
+            return {
+              title: item.title || item.name,
+              pkg: item.packageName
+            };
+          })
+          .sort(function(a, b) { return a.title.localeCompare(b.title); });
+
+        var purchasedSel = document.getElementById('purchased-face');
+        var desiredSel = document.getElementById('desired-face');
+        purchasedSel.innerHTML = '<option value="">-- Select purchased watch face --</option>';
+        desiredSel.innerHTML = '<option value="">-- Select free watch face --</option>';
+
+        facesList.forEach(function(f) {
+          var opt1 = document.createElement('option');
+          opt1.value = f.pkg;
+          opt1.textContent = f.title;
+          purchasedSel.appendChild(opt1);
+
+          var opt2 = document.createElement('option');
+          opt2.value = f.pkg;
+          opt2.textContent = f.title;
+          desiredSel.appendChild(opt2);
+        });
+      })
+      .catch(function() {
+        showError('Could not load watch face catalog. Please refresh the page.');
+      });
+
+    document.getElementById('bogo-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      hideError();
+
+      var email = document.getElementById('email').value.trim();
+      var purchasedPkg = document.getElementById('purchased-face').value;
+      var desiredPkg = document.getElementById('desired-face').value;
+      var orderId = document.getElementById('order-id').value.trim().toUpperCase();
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return showError('Please enter a valid email address.');
+      }
+
+      if (!/^GPA\.\d{4}-\d{4}-\d{4}-\d{5}$/.test(orderId)) {
+        return showError('Invalid Google Play Order ID. Format must be GPA.XXXX-XXXX-XXXX-XXXXX.');
+      }
+
+      if (!purchasedPkg || !desiredPkg) {
+        return showError('Please select both the purchased watch face and the free watch face.');
+      }
+
+      if (purchasedPkg === desiredPkg) {
+        return showError('Please choose a different watch face for your free BOGO reward.');
+      }
+
+      var purchasedFace = facesList.find(function(f) { return f.pkg === purchasedPkg; });
+      var desiredFace = facesList.find(function(f) { return f.pkg === desiredPkg; });
+
+      var btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying Order ID...';
+
+      var sanitizedOrderId = orderId.replace(/\./g, '_');
+
+      // Check if Order ID was already used
+      db.ref('bogo_used_orders/' + sanitizedOrderId).once('value')
+        .then(function(snap) {
+          if (snap.exists()) {
+            throw new Error('This Google Play Order ID has already been used for a BOGO claim.');
+          }
+
+          var now = Date.now();
+          return db.ref('bogo_used_orders/' + sanitizedOrderId).set({
+            submittedAt: now
+          }).then(function() {
+            return db.ref('bogo_requests').push({
+              email: email,
+              orderId: orderId,
+              purchasedPkg: purchasedPkg,
+              purchasedTitle: purchasedFace ? purchasedFace.title : purchasedPkg,
+              desiredPkg: desiredPkg,
+              desiredTitle: desiredFace ? desiredFace.title : desiredPkg,
+              submittedAt: now,
+              status: 'pending'
+            });
+          });
+        })
+        .then(function() {
+          document.getElementById('confirm-email').textContent = email;
+          document.getElementById('form-view').style.display = 'none';
+          document.getElementById('success-view').style.display = 'flex';
+        })
+        .catch(function(err) {
+          showError(err.message || 'An error occurred. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Submit BOGO Request';
+        });
+    });
+  </script>
+</body>
+</html>

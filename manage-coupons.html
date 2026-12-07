@@ -1058,6 +1058,16 @@ AAAA-BBBB-CCCC"></textarea>
 
       <!-- Right Column: Active Promotions -->
       <div class="col-right">
+        <!-- BOGO Requests Card -->
+        <div class="card" id="bogo-requests-card">
+          <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>BOGO Requests</span>
+            <button class="btn small ghost" onclick="loadBogoRequests()" style="font-size:12px; padding:4px 10px;">Refresh</button>
+          </div>
+          <div id="bogo-requests-list" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="empty-state">Loading BOGO requests...</div>
+          </div>
+        </div>
         <!-- DB Rules Helper Card -->
         <div class="card" id="rules-helper-card" style="display: none;">
           <div class="card-title" style="color:var(--red);">Security Rules Configuration Required</div>
@@ -1428,6 +1438,7 @@ AAAA-BBBB-CCCC"></textarea>
         db.ref('promotions').update(updates).then(function() {
           showToast("All " + count + " promotions set to Private!");
           if (typeof loadPromotions === 'function') loadPromotions();
+        if (typeof loadBogoRequests === "function") loadBogoRequests();
         if (typeof loadVipSupporters === "function") loadVipSupporters(); // Auth Hook
           if (btn) {
             btn.disabled = false;
@@ -3300,6 +3311,111 @@ AAAA-BBBB-CCCC"></textarea>
 
     // Initialize VIP module immediately
     loadVipSupporters();
+
+    // ==========================================
+    // BOGO REQUESTS MANAGEMENT (48h Cooldown)
+    // ==========================================
+    var bogoRequestsCache = {};
+
+    function loadBogoRequests() {
+      var listEl = document.getElementById('bogo-requests-list');
+      if (!listEl) return;
+      firebase.database().ref('bogo_requests').once('value').then(function(snap) {
+        bogoRequestsCache = snap.val() || {};
+        var keys = Object.keys(bogoRequestsCache);
+        if (keys.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">No BOGO requests yet.</div>';
+          return;
+        }
+        keys.sort(function(a, b) {
+          var ra = bogoRequestsCache[a], rb = bogoRequestsCache[b];
+          if (ra.status === 'pending' && rb.status !== 'pending') return -1;
+          if (ra.status !== 'pending' && rb.status === 'pending') return 1;
+          return (rb.submittedAt || 0) - (ra.submittedAt || 0);
+        });
+
+        var html = '';
+        var now = Date.now();
+        var COOLDOWN_MS = 48 * 3600 * 1000;
+
+        keys.forEach(function(id) {
+          var r = bogoRequestsCache[id];
+          if (r.status !== 'pending') return;
+          var elapsed = now - (r.submittedAt || 0);
+          var remainingMs = COOLDOWN_MS - elapsed;
+          var isReady = remainingMs <= 0;
+          var hoursLeft = Math.ceil(remainingMs / (3600 * 1000));
+
+          var statusBadge = isReady
+            ? '<span style="color:var(--green); font-weight:700; font-size:12px;">&#9989; Ready to Verify</span>'
+            : '<span style="color:var(--yellow); font-weight:600; font-size:12px;">&#9203; Cooldown (' + hoursLeft + 'h left)</span>';
+
+          html += '<div class="promo-block" style="padding:12px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
+              '<strong style="font-size:14px; color:#fff;">' + (r.email || '') + '</strong>' +
+              statusBadge +
+            '</div>' +
+            '<div style="font-size:12px; color:#ccc; line-height:1.5;">' +
+              'Bought: <strong>' + (r.purchasedTitle || r.purchasedPkg) + '</strong><br>' +
+              'Wants: <strong style="color:var(--yellow);">' + (r.desiredTitle || r.desiredPkg) + '</strong><br>' +
+              'Order ID: <code style="background:var(--black); padding:2px 6px; border-radius:3px;">' + (r.orderId || '') + '</code>' +
+            '</div>' +
+            '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">' +
+              '<button class="btn small ghost" onclick="checkBogoOrder(\'' + (r.orderId || '') + '\')">Check Order</button>' +
+              '<button class="btn small" ' + (isReady ? '' : 'disabled style="opacity:0.4; cursor:not-allowed;" ') + 'onclick="approveBogoRequest(\'' + id + '\')">Approve &amp; Send</button>' +
+              '<button class="btn small red" onclick="rejectBogoRequest(\'' + id + '\')">Reject</button>' +
+            '</div>' +
+          '</div>';
+        });
+
+        listEl.innerHTML = html || '<div class="empty-state">No pending BOGO requests.</div>';
+      }).catch(function(err) {
+        listEl.innerHTML = '<div class="empty-state" style="color:var(--red);">Error: ' + err.message + '</div>';
+      });
+    }
+
+    function checkBogoOrder(orderId) {
+      if (navigator.clipboard && orderId) {
+        navigator.clipboard.writeText(orderId);
+      }
+      if (typeof showToast === 'function') {
+        showToast('Copied ' + orderId + ' - paste in Play Console');
+      }
+      window.open('https://play.google.com/console', '_blank');
+    }
+
+    function approveBogoRequest(reqId) {
+      var r = bogoRequestsCache[reqId];
+      if (!r) return;
+      var code = prompt('Enter/paste the Google Play promo code for ' + (r.desiredTitle || r.desiredPkg) + ':');
+      if (!code || !code.trim()) return;
+      code = code.trim();
+
+      firebase.database().ref('bogo_requests/' + reqId).update({
+        status: 'approved',
+        approvedAt: Date.now(),
+        sentCode: code
+      }).then(function() {
+        loadBogoRequests();
+        var subject = 'Your Free Creation Cue Watch Face Code (' + (r.desiredTitle || 'BOGO') + ')';
+        var body = 'Hi!\n\nThank you for purchasing ' + (r.purchasedTitle || r.purchasedPkg) + ' and supporting Creation Cue!\n\n' +
+                   'Here is your free BOGO promo code for ' + (r.desiredTitle || r.desiredPkg) + ':\n\n' +
+                   code + '\n\n' +
+                   'Redeem directly on Google Play:\nhttps://play.google.com/redeem?code=' + encodeURIComponent(code) + '\n\n' +
+                   'Enjoy your new watch face!\nCreation Cue';
+        window.location.href = 'mailto:' + encodeURIComponent(r.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    }
+
+    function rejectBogoRequest(reqId) {
+      if (!confirm('Reject this BOGO request?')) return;
+      firebase.database().ref('bogo_requests/' + reqId).update({
+        status: 'rejected',
+        rejectedAt: Date.now()
+      }).then(function() {
+        loadBogoRequests();
+      });
+    }
   </script>
 
 </body>
