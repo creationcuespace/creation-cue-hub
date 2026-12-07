@@ -1742,6 +1742,55 @@
       visibility: visible;
     }
 
+    #bogo-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 100001;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #bogo-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #bogo-panel {
+      position: fixed;
+      top: 0;
+      right: -680px;
+      width: 640px;
+      max-width: 95vw;
+      height: 100vh;
+      background: var(--dark);
+      border-left: 1px solid var(--border);
+      z-index: 100002;
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+      transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #bogo-panel.open {
+      right: 0 !important;
+      visibility: visible !important;
+    }
+
+    #bogo-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
     #reviews-backdrop {
       position: fixed;
       top: 0;
@@ -3218,6 +3267,13 @@
         <span id="reviews-history-badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 6px; min-width: 16px; text-align: center; line-height: 14px;">0</span>
       </button>
 
+      <!-- BOGO Requests Button -->
+      <button class="header-btn" style="position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 12px; transition: all 0.2s;" onclick="openBogoPanel()" title="BOGO Promo Requests" id="bogo-header-btn">
+        <span style="font-size: 15px; line-height: 1;">🎁</span>
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.5px;">BOGO</span>
+        <span id="bogo-badge" class="pulse-badge" style="display: none; background: #10b981; color: #fff; font-size: 10px; font-weight: 700; border-radius: 10px; padding: 1px 6px; min-width: 16px; text-align: center; line-height: 14px;">0</span>
+      </button>
+
       <span style="font-size: 10px; font-weight: 700; color: var(--yellow); background: rgba(245,197,24,0.08); border: 1px solid rgba(245,197,24,0.3); border-radius: 20px; padding: 3px 8px; flex-shrink: 0; letter-spacing: 0.5px; opacity: 0.9;">v2.1</span>
       <!-- Release Notes -->
       <button class="header-btn" style="display: flex; align-items: center; justify-content: center; padding: 0 12px;" onclick="openReleaseNotesModal()" title="Companion Release Notes">
@@ -3911,6 +3967,35 @@
   </div>
 
   <!-- Reviews Panel (Hidden by default) -->
+  <!-- BOGO Requests Drawer -->
+  <div id="bogo-backdrop" onclick="closeBogoPanel()"></div>
+  <div id="bogo-panel">
+    <div class="mobile-handle"></div>
+    <div class="details-header" style="justify-content: space-between; border-bottom: 1px solid var(--border); padding: 14px 20px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(245, 197, 24, 0.15); border: 1px solid rgba(245, 197, 24, 0.4); display: flex; align-items: center; justify-content: center; font-size: 17px;">🎁</div>
+        <div>
+          <div style="font-family: 'Teko', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 1px; line-height: 1.1; color: #fff;">BOGO Requests</div>
+          <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">48-hour refund cooldown &amp; Play Console order check</div>
+        </div>
+      </div>
+      <button class="details-close-btn" onclick="closeBogoPanel()" title="Close">✕</button>
+    </div>
+    <div style="display: flex; gap: 8px; padding: 10px 16px; background: rgba(13, 20, 36, 0.95); border-bottom: 1px solid var(--border); align-items: center;">
+      <button id="bogo-tab-pending" onclick="switchBogoTab('pending')" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(245, 197, 24, 0.45); background: rgba(245, 197, 24, 0.15); color: var(--yellow);">
+        <span>⏳ Pending</span>
+        <span id="bogo-tab-badge-pending" style="background: var(--yellow); color: #000; font-size: 10px; padding: 1px 6px; border-radius: 10px;">0</span>
+      </button>
+      <button id="bogo-tab-history" onclick="switchBogoTab('history')" style="display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: var(--muted);">
+        <span>📜 History</span>
+        <span id="bogo-tab-badge-history" style="background: rgba(255,255,255,0.12); color: #ccc; font-size: 10px; padding: 1px 6px; border-radius: 10px;">0</span>
+      </button>
+    </div>
+    <div id="bogo-content">
+      <div style="color: var(--muted); text-align: center; padding: 32px;">Loading BOGO requests...</div>
+    </div>
+  </div>
+
   <div id="reviews-backdrop" onclick="closeReviewsPanel()"></div>
   <div id="reviews-panel">
       <div class="mobile-handle"></div>
@@ -4433,6 +4518,7 @@
         currentUser = user;
         document.getElementById('login-overlay').style.display = 'none';
         initDashboard();
+        initBogoListener();
       } else {
         document.getElementById('login-overlay').style.display = 'flex';
         document.getElementById('loading-overlay').style.display = 'none';
@@ -6622,6 +6708,7 @@
                   // Refresh versions-data.json after a 5s delay (allowing firebase release to finalize)
                   setTimeout(() => {
                     initDashboard();
+        initBogoListener();
                     setTimeout(() => { 
                       setCloudBtnState(btnId, '', originalText);
                       updateSelectionToolbar();
@@ -7662,6 +7749,201 @@
 
     // Reviews Panel Logic & Chronological History
     // ─────────────────────────────────────────────────────────────────────────
+    // --- BOGO Requests Drawer ---
+    let bogoRequestsCache = {};
+    let currentBogoTab = 'pending';
+    let bogoListenerAttached = false;
+
+    function initBogoListener() {
+      if (bogoListenerAttached || typeof firebase === 'undefined') return;
+      bogoListenerAttached = true;
+      firebase.database().ref('bogo_requests').on('value', function (snap) {
+        bogoRequestsCache = snap.val() || {};
+        updateBogoBadges();
+        const panel = document.getElementById('bogo-panel');
+        if (panel && panel.classList.contains('open')) {
+          renderBogoPanel();
+        }
+      }, function (err) {
+        console.warn('BOGO listener error:', err);
+      });
+    }
+
+    function updateBogoBadges() {
+      const keys = Object.keys(bogoRequestsCache);
+      let pendingCount = 0;
+      let readyCount = 0;
+      let historyCount = 0;
+      const now = Date.now();
+      const COOLDOWN_MS = 48 * 3600 * 1000;
+
+      keys.forEach(function (id) {
+        const r = bogoRequestsCache[id];
+        if (!r) return;
+        if (r.status === 'pending') {
+          pendingCount++;
+          if (now - (r.submittedAt || 0) >= COOLDOWN_MS) readyCount++;
+        } else {
+          historyCount++;
+        }
+      });
+
+      const badge = document.getElementById('bogo-badge');
+      if (badge) {
+        if (pendingCount > 0) {
+          badge.textContent = pendingCount;
+          badge.style.display = 'inline-block';
+          badge.style.background = readyCount > 0 ? '#10b981' : '#f59e0b';
+          badge.title = readyCount + ' ready to verify, ' + (pendingCount - readyCount) + ' in cooldown';
+        } else {
+          badge.style.display = 'none';
+        }
+      }
+      const pBadge = document.getElementById('bogo-tab-badge-pending');
+      const hBadge = document.getElementById('bogo-tab-badge-history');
+      if (pBadge) pBadge.textContent = pendingCount;
+      if (hBadge) hBadge.textContent = historyCount;
+    }
+
+    function openBogoPanel() {
+      document.getElementById('bogo-backdrop').classList.add('open');
+      document.getElementById('bogo-panel').classList.add('open');
+      renderBogoPanel();
+    }
+
+    function closeBogoPanel() {
+      document.getElementById('bogo-backdrop').classList.remove('open');
+      document.getElementById('bogo-panel').classList.remove('open');
+    }
+
+    function switchBogoTab(tab) {
+      currentBogoTab = tab;
+      const pBtn = document.getElementById('bogo-tab-pending');
+      const hBtn = document.getElementById('bogo-tab-history');
+      if (tab === 'pending') {
+        pBtn.style.borderColor = 'rgba(245, 197, 24, 0.45)';
+        pBtn.style.background = 'rgba(245, 197, 24, 0.15)';
+        pBtn.style.color = 'var(--yellow)';
+        hBtn.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+        hBtn.style.background = 'rgba(255, 255, 255, 0.04)';
+        hBtn.style.color = 'var(--muted)';
+      } else {
+        hBtn.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+        hBtn.style.background = 'rgba(56, 189, 248, 0.15)';
+        hBtn.style.color = '#38bdf8';
+        pBtn.style.borderColor = 'rgba(255, 255, 255, 0.12)';
+        pBtn.style.background = 'rgba(255, 255, 255, 0.04)';
+        pBtn.style.color = 'var(--muted)';
+      }
+      renderBogoPanel();
+    }
+
+    function renderBogoPanel() {
+      const container = document.getElementById('bogo-content');
+      if (!container) return;
+      const keys = Object.keys(bogoRequestsCache).filter(function (id) {
+        const r = bogoRequestsCache[id];
+        if (!r) return false;
+        return currentBogoTab === 'pending' ? r.status === 'pending' : r.status !== 'pending';
+      });
+
+      keys.sort(function (a, b) {
+        return (bogoRequestsCache[b].submittedAt || 0) - (bogoRequestsCache[a].submittedAt || 0);
+      });
+
+      if (keys.length === 0) {
+        container.innerHTML = '<div style="color: var(--muted); text-align: center; padding: 40px 16px;">No ' +
+          (currentBogoTab === 'pending' ? 'pending' : 'processed') + ' BOGO requests.</div>';
+        return;
+      }
+
+      const now = Date.now();
+      const COOLDOWN_MS = 48 * 3600 * 1000;
+      let html = '';
+
+      keys.forEach(function (id) {
+        const r = bogoRequestsCache[id];
+        const elapsed = now - (r.submittedAt || 0);
+        const remainingMs = COOLDOWN_MS - elapsed;
+        const isReady = remainingMs <= 0;
+        const hoursLeft = Math.ceil(remainingMs / (3600 * 1000));
+
+        let statusHtml = '';
+        if (r.status === 'pending') {
+          statusHtml = isReady
+            ? '<span style="color:#10b981; font-weight:700; font-size:12px;">✅ Ready to Verify</span>'
+            : '<span style="color:var(--yellow); font-weight:600; font-size:12px;">⏳ Cooldown (' + hoursLeft + 'h left)</span>';
+        } else if (r.status === 'approved') {
+          statusHtml = '<span style="color:#10b981; font-weight:700; font-size:12px;">✅ Approved' + (r.sentCode ? ' (' + r.sentCode + ')' : '') + '</span>';
+        } else {
+          statusHtml = '<span style="color:#ef4444; font-weight:700; font-size:12px;">✕ Rejected</span>';
+        }
+
+        const actionsHtml = r.status === 'pending'
+          ? '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">' +
+              '<button onclick="checkBogoOrder(\'' + (r.orderId || '') + '\')" style="padding:6px 12px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:#fff; font-size:12px; font-weight:600; cursor:pointer;">Check Order</button>' +
+              '<button ' + (isReady ? '' : 'disabled ') + 'onclick="approveBogoRequest(\'' + id + '\')" style="padding:6px 12px; border-radius:6px; border:none; background:var(--yellow); color:#000; font-size:12px; font-weight:700; cursor:' + (isReady ? 'pointer' : 'not-allowed') + '; opacity:' + (isReady ? '1' : '0.4') + ';">Approve &amp; Send</button>' +
+              '<button onclick="rejectBogoRequest(\'' + id + '\')" style="padding:6px 12px; border-radius:6px; border:1px solid rgba(239,68,68,0.4); background:rgba(239,68,68,0.12); color:#f87171; font-size:12px; font-weight:600; cursor:pointer;">Reject</button>' +
+            '</div>'
+          : '';
+
+        html += '<div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:14px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">' +
+            '<strong style="font-size:14px; color:#fff;">' + (r.email || '') + '</strong>' +
+            statusHtml +
+          '</div>' +
+          '<div style="font-size:12px; color:#cbd5e1; line-height:1.6;">' +
+            'Bought: <strong style="color:#fff;">' + (r.purchasedTitle || r.purchasedPkg || '') + '</strong><br>' +
+            'Wants: <strong style="color:var(--yellow);">' + (r.desiredTitle || r.desiredPkg || '') + '</strong><br>' +
+            'Order ID: <code style="background:rgba(0,0,0,0.4); padding:2px 6px; border-radius:4px; color:#93c5fd;">' + (r.orderId || '') + '</code>' +
+          '</div>' +
+          actionsHtml +
+        '</div>';
+      });
+
+      container.innerHTML = html;
+    }
+
+    function checkBogoOrder(orderId) {
+      if (navigator.clipboard && orderId) {
+        navigator.clipboard.writeText(orderId);
+      }
+      if (typeof showToast === 'function') {
+        showToast('Copied ' + orderId + ' — paste in Play Console');
+      }
+      window.open('https://play.google.com/console', '_blank');
+    }
+
+    function approveBogoRequest(reqId) {
+      const r = bogoRequestsCache[reqId];
+      if (!r) return;
+      let code = prompt('Enter/paste the Google Play promo code for ' + (r.desiredTitle || r.desiredPkg) + ':');
+      if (!code || !code.trim()) return;
+      code = code.trim();
+
+      firebase.database().ref('bogo_requests/' + reqId).update({
+        status: 'approved',
+        approvedAt: Date.now(),
+        sentCode: code
+      }).then(function () {
+        const subject = 'Your Free Creation Cue Watch Face Code (' + (r.desiredTitle || 'BOGO') + ')';
+        const body = 'Hi!\n\nThank you for purchasing ' + (r.purchasedTitle || r.purchasedPkg) + ' and supporting Creation Cue!\n\n' +
+          'Here is your free BOGO promo code for ' + (r.desiredTitle || r.desiredPkg) + ':\n\n' +
+          code + '\n\n' +
+          'Redeem directly on Google Play:\nhttps://play.google.com/redeem?code=' + encodeURIComponent(code) + '\n\n' +
+          'Enjoy your new watch face!\nCreation Cue';
+        window.location.href = 'mailto:' + encodeURIComponent(r.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    }
+
+    function rejectBogoRequest(reqId) {
+      if (!confirm('Reject this BOGO request?')) return;
+      firebase.database().ref('bogo_requests/' + reqId).update({
+        status: 'rejected',
+        rejectedAt: Date.now()
+      });
+    }
+
     function openReviewsPanel(tab = 'unreplied') {
       try {
         const panel = document.getElementById('reviews-panel');

@@ -345,15 +345,23 @@
     fetch('/manager.json')
       .then(function(res) { return res.json(); })
       .then(function(data) {
-        var items = Array.isArray(data) ? data : Object.values(data);
+        var items = Array.isArray(data) ? data : (Array.isArray(data.watch_faces) ? data.watch_faces : Object.values(data));
         facesList = items
-          .filter(function(item) { return item && (item.title || item.name) && item.packageName; })
           .map(function(item) {
+            if (!item || !(item.title || item.name) || item.is_coming_soon) return null;
+            var pkg = item.packageName;
+            if (!pkg && item.play_store_url) {
+              var m = item.play_store_url.match(/id=([^&]+)/);
+              if (m) pkg = m[1];
+            }
+            if (!pkg && item.id) pkg = item.id;
+            if (!pkg) return null;
             return {
               title: item.title || item.name,
-              pkg: item.packageName
+              pkg: pkg
             };
           })
+          .filter(Boolean)
           .sort(function(a, b) { return a.title.localeCompare(b.title); });
 
         var purchasedSel = document.getElementById('purchased-face');
