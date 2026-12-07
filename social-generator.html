@@ -3633,11 +3633,6 @@
                     : ` (Valid until ${bogoEndDateRaw})`;
             }
             const generalDevLink = 'https://play.google.com/store/apps/dev?id=7609098870161748513';
-
-            if (!name && !comingSoonActive) {
-                alert("Please enter a Watch Face Name first.");
-                return;
-            }
             const displayName = name || 'our newest watch face';
             const bogoNotice = (bogoPromoActive && !comingSoonActive)
                 ? `\n\n🎁 BOGO Promo${bogoDateLabel}: Buy ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for FREE at https://creationcue.web.app/bogo!`
