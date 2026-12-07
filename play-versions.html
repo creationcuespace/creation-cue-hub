@@ -3988,10 +3988,15 @@
           <span id="bogo-status-pill" style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);">Active</span>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <label style="display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted);">
+          <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted);">
             <span>End date:</span>
             <input type="date" id="bogo-end-date" onchange="setBogoEndDate(this.value)" style="background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; font-size: 11px; color-scheme: dark;">
-            <button type="button" id="bogo-end-date-clear" onclick="setBogoEndDate('')" title="Clear end date" style="display: none; background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; font-size: 13px; padding: 0 2px; line-height: 1;">×</button>
+            <span id="bogo-end-date-locked" style="display: none; align-items: center; gap: 6px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #e2e8f0; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600;">
+              <span id="bogo-end-date-text"></span>
+              <button type="button" onclick="unlockBogoEndDate()" title="Change end date" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #94a3b8; border-radius: 4px; cursor: pointer; font-size: 10px; padding: 1px 5px;">Change</button>
+              <button type="button" id="bogo-end-date-clear" onclick="setBogoEndDate('')" title="Clear end date" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; font-size: 13px; padding: 0 2px; line-height: 1;">×</button>
+            </span>
+            <span id="bogo-end-date-saved" style="display: none; color: #34d399; font-size: 11px; font-weight: 600;">✓ Saved</span>
           </label>
           <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; color: var(--muted);">
             <input type="checkbox" id="bogo-active-toggle" onchange="toggleBogoActive(this.checked)" style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
@@ -7906,6 +7911,22 @@
       bogoConfigState.endDate = (val || '').trim();
       renderBogoConfigUI();
       saveBogoConfig();
+      const savedEl = document.getElementById('bogo-end-date-saved');
+      if (savedEl) {
+        savedEl.style.display = 'inline';
+        clearTimeout(window._bogoSavedTimer);
+        window._bogoSavedTimer = setTimeout(() => { savedEl.style.display = 'none'; }, 2000);
+      }
+    }
+
+    function unlockBogoEndDate() {
+      const endDateInput = document.getElementById('bogo-end-date');
+      const locked = document.getElementById('bogo-end-date-locked');
+      if (locked) locked.style.display = 'none';
+      if (endDateInput) {
+        endDateInput.style.display = 'inline-block';
+        endDateInput.focus();
+      }
     }
 
     function addBogoEligibleFace(pkg) {
@@ -7939,12 +7960,20 @@
       const toggle = document.getElementById('bogo-active-toggle');
       const pill = document.getElementById('bogo-status-pill');
       const endDateInput = document.getElementById('bogo-end-date');
-      const endDateClear = document.getElementById('bogo-end-date-clear');
+      const endDateLocked = document.getElementById('bogo-end-date-locked');
+      const endDateText = document.getElementById('bogo-end-date-text');
       const select = document.getElementById('bogo-face-add');
       const chips = document.getElementById('bogo-eligible-chips');
       if (toggle) toggle.checked = bogoConfigState.active;
       if (endDateInput) endDateInput.value = bogoConfigState.endDate || '';
-      if (endDateClear) endDateClear.style.display = bogoConfigState.endDate ? 'inline-block' : 'none';
+      if (bogoConfigState.endDate) {
+        if (endDateInput) endDateInput.style.display = 'none';
+        if (endDateLocked) endDateLocked.style.display = 'inline-flex';
+        if (endDateText) endDateText.textContent = bogoConfigState.endDate;
+      } else {
+        if (endDateInput) endDateInput.style.display = 'inline-block';
+        if (endDateLocked) endDateLocked.style.display = 'none';
+      }
       if (pill) {
         if (!bogoConfigState.active) {
           pill.textContent = 'Paused';
