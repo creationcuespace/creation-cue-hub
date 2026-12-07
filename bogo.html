@@ -291,20 +291,27 @@
 <body>
   <main class="bogo-container">
     <div class="bogo-card">
+      <div id="bogo-lang-bar" style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+        <button type="button" class="bogo-lang-btn" data-lang="en" onclick="setBogoLang('en')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; cursor:pointer; color:#0f172a;">🇺🇸 EN</button>
+        <button type="button" class="bogo-lang-btn" data-lang="de" onclick="setBogoLang('de')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; cursor:pointer; color:#0f172a;">🇩🇪 DE</button>
+        <button type="button" class="bogo-lang-btn" data-lang="es" onclick="setBogoLang('es')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; cursor:pointer; color:#0f172a;">🇪🇸 ES</button>
+        <button type="button" class="bogo-lang-btn" data-lang="it" onclick="setBogoLang('it')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; cursor:pointer; color:#0f172a;">🇮🇹 IT</button>
+        <button type="button" class="bogo-lang-btn" data-lang="ko" onclick="setBogoLang('ko')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; cursor:pointer; color:#0f172a;">🇰🇷 KO</button>
+      </div>
       <div id="form-view">
         <div id="bogo-active-header">
-          <span class="bogo-badge">Buy One Get One Free</span>
-          <h1>Claim Your Free Watch Face</h1>
-          <p class="subtitle" style="margin-top: 6px;">
+          <span class="bogo-badge" data-i18n="badge">Buy One Get One Free</span>
+          <h1 data-i18n="title">Claim Your Free Watch Face</h1>
+          <p class="subtitle" style="margin-top: 6px;" data-i18n="subtitle">
             Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
           </p>
 
           <div class="rules-box" style="margin-top: 14px; margin-bottom: 14px;">
-            <strong>How to claim your free watch face:</strong>
+            <strong data-i18n="rulesTitle">How to claim your free watch face:</strong>
             <ul>
-              <li><strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</li>
-              <li><strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!</li>
-              <li><strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</li>
+              <li data-i18n-html="rule1"><strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</li>
+              <li data-i18n-html="rule2"><strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!</li>
+              <li data-i18n-html="rule3"><strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</li>
             </ul>
           </div>
         </div>
@@ -313,27 +320,27 @@
 
         <div id="bogo-paused-box" style="display: none; text-align: center; padding: 28px 18px; border-radius: 12px; background: var(--surface, rgba(255,255,255,0.03)); border: 1px solid var(--border, rgba(255,255,255,0.1));">
           <div style="font-size: 2rem; margin-bottom: 8px;">🎁</div>
-          <h3 style="margin: 0 0 8px 0; font-size: 1.2rem;">No Active BOGO Promotion Right Now</h3>
-          <p style="margin: 0 0 18px 0; opacity: 0.8; font-size: 0.92rem; line-height: 1.5;">Our Buy One, Get One Free promotion is currently paused. Check back soon or follow our announcements for the next BOGO event!</p>
-          <a href="/" class="btn-primary" style="display: inline-block; text-decoration: none; padding: 10px 20px; border-radius: 8px;">Browse Watch Faces</a>
+          <h3 style="margin: 0 0 8px 0; font-size: 1.2rem;" data-i18n="pausedTitle">No Active BOGO Promotion Right Now</h3>
+          <p style="margin: 0 0 18px 0; opacity: 0.8; font-size: 0.92rem; line-height: 1.5;" data-i18n="pausedDesc">Our Buy One, Get One Free promotion is currently paused. Check back soon or follow our announcements for the next BOGO event!</p>
+          <a href="/" class="btn-primary" style="display: inline-block; text-decoration: none; padding: 10px 20px; border-radius: 8px;" data-i18n="browseBtn">Browse Watch Faces</a>
         </div>
 
         <form id="bogo-form" style="display: flex; flex-direction: column; gap: 14px;">
           <div class="form-group">
-            <label class="form-label" for="email">Your Email Address</label>
+            <label class="form-label" for="email" data-i18n="emailLabel">Your Email Address</label>
             <input type="email" id="email" class="input-text" placeholder="you@gmail.com" required>
-            <span class="hint">We will send your free Google Play promo code here.</span>
+            <span class="hint" data-i18n="emailHint">We will send your free Google Play promo code here.</span>
             <label style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; color: #475569; cursor: pointer;">
               <input type="checkbox" id="bogo-subscribe" checked style="accent-color: #10b981; width: 15px; height: 15px; cursor: pointer;">
-              <span>Notify me about new watch faces &amp; future BOGO promos</span>
+              <span data-i18n="subscribeLabel">Notify me about new watch faces &amp; future BOGO promos</span>
             </label>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="purchased-face-search">Watch Face You Purchased</label>
+            <label class="form-label" for="purchased-face-search" data-i18n="purchasedLabel">Watch Face You Purchased</label>
             <div id="bogo-eligible-banner" style="display: none; margin-bottom: 8px; padding: 8px 12px; border-radius: 8px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(5, 150, 105, 0.45); font-size: 13px; font-weight: 600; color: #065f46;"></div>
             <div class="face-picker" id="purchased-picker">
-              <input type="text" id="purchased-face-search" class="input-text" placeholder="Type watch face name or number (e.g. CUE180)..." autocomplete="off">
+              <input type="text" id="purchased-face-search" class="input-text" data-i18n-placeholder="purchasedPlaceholder" placeholder="Type watch face name or number (e.g. CUE180)..." autocomplete="off">
               <input type="hidden" id="purchased-face" value="">
               <div class="face-picker-dropdown" id="purchased-face-list"></div>
               <div class="face-picker-selected" id="purchased-face-selected"></div>
@@ -341,7 +348,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="order-seg-1">Google Play Order ID</label>
+            <label class="form-label" for="order-seg-1" data-i18n="orderLabel">Google Play Order ID</label>
             <div class="order-id-group">
               <span class="order-prefix">GPA.</span>
               <input type="text" id="order-seg-1" class="input-text order-seg" maxlength="4" inputmode="numeric" placeholder="0000" aria-label="Order ID part 1" required>
@@ -353,29 +360,29 @@
               <input type="text" id="order-seg-4" class="input-text order-seg seg-5" maxlength="5" inputmode="numeric" placeholder="00000" aria-label="Order ID part 4" required>
             </div>
             <input type="hidden" id="order-id" value="">
-            <span class="hint">Type each group or paste your full <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> ID from your Google Play receipt.</span>
+            <span class="hint" data-i18n-html="orderHint">Type each group or paste your full <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> ID from your Google Play receipt.</span>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="desired-face-search">Free Watch Face You Want</label>
+            <label class="form-label" for="desired-face-search" data-i18n="desiredLabel">Free Watch Face You Want</label>
             <div class="face-picker" id="desired-picker">
-              <input type="text" id="desired-face-search" class="input-text" placeholder="Type watch face name or number (e.g. CUE175)..." autocomplete="off">
+              <input type="text" id="desired-face-search" class="input-text" data-i18n-placeholder="desiredPlaceholder" placeholder="Type watch face name or number (e.g. CUE175)..." autocomplete="off">
               <input type="hidden" id="desired-face" value="">
               <div class="face-picker-dropdown" id="desired-face-list"></div>
               <div class="face-picker-selected" id="desired-face-selected"></div>
             </div>
           </div>
 
-          <button type="submit" id="submit-btn" class="btn">Submit BOGO Request</button>
+          <button type="submit" id="submit-btn" class="btn" data-i18n="submitBtn">Submit BOGO Request</button>
         </form>
       </div>
 
       <div id="success-view" class="success-box">
-        <h2>Request Received!</h2>
-        <p>
+        <h2 data-i18n="successTitle">Request Received!</h2>
+        <p data-i18n-html="successP1">
           Thank you for supporting <strong>Creation Cue</strong>! Your Order ID has been logged.
         </p>
-        <p>
+        <p data-i18n-html="successP2">
           Our system verifies orders after a <strong>48-hour</strong> window. Once verified, your free promo code will be sent to <strong id="confirm-email"></strong>.
         </p>
         <a href="/" class="btn" style="text-decoration: none; display: inline-block; margin-top: 10px;">Back to Creation Cue</a>
@@ -457,7 +464,8 @@
         var eligibleBanner = document.getElementById('bogo-eligible-banner');
         if (eligibleBanner && eligiblePkgs.length > 0 && purchasedFacesList.length > 0) {
           var names = purchasedFacesList.map(function(f) { return f.title || f.pkg; });
-          eligibleBanner.textContent = 'BOGO is currently active for: ' + names.join(', ');
+          eligibleBanner.dataset.names = names.join(', ');
+          eligibleBanner.textContent = (window.BOGO_I18N && BOGO_I18N[window.currentBogoLang || 'en'] ? BOGO_I18N[window.currentBogoLang || 'en'].activeFor : 'BOGO is currently active for: ') + names.join(', ');
           eligibleBanner.style.display = 'block';
         }
 
@@ -679,6 +687,184 @@
           btn.textContent = 'Submit BOGO Request';
         });
     });
+
+    window.BOGO_I18N = {
+      en: {
+        badge: 'Buy One Get One Free',
+        title: 'Claim Your Free Watch Face',
+        subtitle: 'Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!',
+        rulesTitle: 'How to claim your free watch face:',
+        rule1: '<strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).',
+        rule2: '<strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!',
+        rule3: '<strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.',
+        pausedTitle: 'No Active BOGO Promotion Right Now',
+        pausedDesc: 'Our Buy One, Get One Free promotion is currently paused. Check back soon or follow our announcements for the next BOGO event!',
+        browseBtn: 'Browse Watch Faces',
+        emailLabel: 'Your Email Address',
+        emailHint: 'We will send your free Google Play promo code here.',
+        subscribeLabel: 'Notify me about new watch faces & future BOGO promos',
+        purchasedLabel: 'Watch Face You Purchased',
+        purchasedPlaceholder: 'Type watch face name or number (e.g. CUE180)...',
+        activeFor: 'BOGO is currently active for: ',
+        orderLabel: 'Google Play Order ID',
+        orderHint: 'Type each group or paste your full <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> ID from your Google Play receipt.',
+        desiredLabel: 'Free Watch Face You Want',
+        desiredPlaceholder: 'Type watch face name or number (e.g. CUE175)...',
+        submitBtn: 'Submit BOGO Request',
+        successTitle: 'Request Received!',
+        successP1: 'Thank you for supporting <strong>Creation Cue</strong>! Your Order ID has been logged.',
+        successP2: 'Our system verifies orders after a <strong>48-hour</strong> window. Once verified, your free promo code will be sent to <strong id="confirm-email"></strong>.'
+      },
+      de: {
+        badge: '1 kaufen, 1 gratis',
+        title: 'Kostenloses Zifferblatt anfordern',
+        subtitle: 'Hast du eines unserer Wear OS-Zifferblätter bei Google Play gekauft? Hinterlasse eine Bewertung im Play Store und erhalte ein weiteres Creation Cue-Zifferblatt kostenlos!',
+        rulesTitle: 'So erhältst du dein kostenloses Zifferblatt:',
+        rule1: '<strong>1.</strong> Kaufe ein kostenpflichtiges Creation Cue-Zifferblatt bei Google Play (kostenlose Promo-Codes sind ausgeschlossen).',
+        rule2: '<strong>2.</strong> Hinterlasse eine kurze, ehrliche Bewertung auf der Google Play-Seite — dein Feedback hilft uns sehr!',
+        rule3: '<strong>3.</strong> Gib unten deine Bestellnummer (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) ein. Nach einer <strong>48-Stunden</strong>-Prüfung senden wir dir deinen Gratis-Code per E-Mail.',
+        pausedTitle: 'Derzeit keine aktive BOGO-Aktion',
+        pausedDesc: 'Unsere „1 kaufen, 1 gratis“-Aktion ist momentan pausiert. Schau bald wieder vorbei!',
+        browseBtn: 'Zifferblätter ansehen',
+        emailLabel: 'Deine E-Mail-Adresse',
+        emailHint: 'Wir senden deinen kostenlosen Google Play Promo-Code an diese Adresse.',
+        subscribeLabel: 'Über neue Zifferblätter & zukünftige BOGO-Aktionen informieren',
+        purchasedLabel: 'Gekauftes Zifferblatt',
+        purchasedPlaceholder: 'Name oder Nummer eingeben (z. B. CUE180)...',
+        activeFor: 'BOGO gilt aktuell für: ',
+        orderLabel: 'Google Play Bestellnummer',
+        orderHint: 'Gib jede Gruppe ein oder füge deine vollständige <code>GPA.XXXX-XXXX-XXXX-XXXXX</code>-ID aus dem Google Play-Beleg ein.',
+        desiredLabel: 'Gewünschtes kostenloses Zifferblatt',
+        desiredPlaceholder: 'Name oder Nummer eingeben (z. B. CUE175)...',
+        submitBtn: 'BOGO-Anfrage absenden',
+        successTitle: 'Anfrage erhalten!',
+        successP1: 'Vielen Dank für deine Unterstützung von <strong>Creation Cue</strong>! Deine Bestellnummer wurde gespeichert.',
+        successP2: 'Unser System prüft Bestellungen nach <strong>48 Stunden</strong>. Danach wird dein Gratis-Code an <strong id="confirm-email"></strong> gesendet.'
+      },
+      es: {
+        badge: 'Compra 1 y llévate 1 gratis',
+        title: 'Reclama tu esfera gratis',
+        subtitle: '¿Compraste una de nuestras esferas Wear OS en Google Play? Deja una reseña en Play Store y llévate otra esfera de Creation Cue gratis.',
+        rulesTitle: 'Cómo reclamar tu esfera gratis:',
+        rule1: '<strong>1.</strong> Compra cualquier esfera de pago de Creation Cue en Google Play (no válido con códigos promocionales gratuitos).',
+        rule2: '<strong>2.</strong> Deja una reseña rápida y honesta en su página de Google Play — ¡tu opinión nos ayuda mucho!',
+        rule3: '<strong>3.</strong> Introduce tu ID de pedido (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) abajo. Tras un plazo de verificación de <strong>48 horas</strong>, te enviaremos tu código gratis por correo.',
+        pausedTitle: 'No hay promoción BOGO activa ahora',
+        pausedDesc: 'Nuestra promoción 2x1 está pausada en este momento. ¡Vuelve pronto para la próxima!',
+        browseBtn: 'Ver esferas',
+        emailLabel: 'Tu correo electrónico',
+        emailHint: 'Te enviaremos aquí tu código promocional gratuito de Google Play.',
+        subscribeLabel: 'Avísame sobre nuevas esferas y futuras promos BOGO',
+        purchasedLabel: 'Esfera que compraste',
+        purchasedPlaceholder: 'Escribe el nombre o número (ej. CUE180)...',
+        activeFor: 'BOGO activo actualmente para: ',
+        orderLabel: 'ID de pedido de Google Play',
+        orderHint: 'Escribe cada grupo o pega tu ID completo <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> de tu recibo de Google Play.',
+        desiredLabel: 'Esfera gratis que quieres',
+        desiredPlaceholder: 'Escribe el nombre o número (ej. CUE175)...',
+        submitBtn: 'Enviar solicitud BOGO',
+        successTitle: '¡Solicitud recibida!',
+        successP1: '¡Gracias por apoyar a <strong>Creation Cue</strong>! Tu ID de pedido ha sido registrado.',
+        successP2: 'Nuestro sistema verifica los pedidos tras <strong>48 horas</strong>. Una vez verificado, enviaremos tu código gratis a <strong id="confirm-email"></strong>.'
+      },
+      it: {
+        badge: 'Paghi 1, Prendi 2',
+        title: 'Richiedi il tuo quadrante gratis',
+        subtitle: 'Hai acquistato uno dei nostri quadranti Wear OS su Google Play? Lascia una recensione sul Play Store e richiedi un altro quadrante Creation Cue gratis!',
+        rulesTitle: 'Come richiedere il tuo quadrante gratuito:',
+        rule1: '<strong>1.</strong> Acquista un quadrante Creation Cue a pagamento su Google Play (i riscatti con codice gratuito non sono validi).',
+        rule2: '<strong>2.</strong> Lascia una breve recensione onesta sulla pagina Google Play — il tuo feedback ci aiuta molto!',
+        rule3: '<strong>3.</strong> Inserisci qui sotto il tuo ID ordine (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>). Dopo una verifica di <strong>48 ore</strong>, riceverai il codice gratis via email.',
+        pausedTitle: 'Nessuna promozione BOGO attiva al momento',
+        pausedDesc: 'La nostra promozione 2x1 è momentaneamente in pausa. Torna presto a trovarci!',
+        browseBtn: 'Sfoglia i quadranti',
+        emailLabel: 'Il tuo indirizzo email',
+        emailHint: 'Invieremo qui il tuo codice promozionale gratuito di Google Play.',
+        subscribeLabel: 'Avvisami sui nuovi quadranti e future promo BOGO',
+        purchasedLabel: 'Quadrante acquistato',
+        purchasedPlaceholder: 'Scrivi nome o numero (es. CUE180)...',
+        activeFor: 'BOGO attualmente attivo per: ',
+        orderLabel: 'ID ordine Google Play',
+        orderHint: 'Inserisci ogni gruppo o incolla il tuo ID completo <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> dalla ricevuta Google Play.',
+        desiredLabel: 'Quadrante gratuito desiderato',
+        desiredPlaceholder: 'Scrivi nome o numero (es. CUE175)...',
+        submitBtn: 'Invia richiesta BOGO',
+        successTitle: 'Richiesta ricevuta!',
+        successP1: 'Grazie per il supporto a <strong>Creation Cue</strong>! Il tuo ID ordine è stato registrato.',
+        successP2: 'Il nostro sistema verifica gli ordini dopo <strong>48 ore</strong>. Una volta verificato, il codice gratis sarà inviato a <strong id="confirm-email"></strong>.'
+      },
+      ko: {
+        badge: '1+1 무료 증정 (BOGO)',
+        title: '무료 워치페이스 받기',
+        subtitle: 'Google Play에서 Creation Cue Wear OS 워치페이스를 구매하셨나요? Play 스토어에 리뷰를 남기시면 다른 워치페이스 1개를 무료로 드립니다!',
+        rulesTitle: '무료 워치페이스 신청 방법:',
+        rule1: '<strong>1.</strong> Google Play에서 유료 Creation Cue 워치페이스를 구매하세요 (무료 프로모션 코드 사용 건은 제외).',
+        rule2: '<strong>2.</strong> Google Play 페이지에 간단한 솔직 리뷰를 남겨주세요 — 큰 힘이 됩니다!',
+        rule3: '<strong>3.</strong> 아래에 주문 번호(<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>)를 입력하세요. <strong>48시간</strong> 확인 후 무료 코드가 이메일로 발송됩니다.',
+        pausedTitle: '현재 진행 중인 BOGO 프로모션이 없습니다',
+        pausedDesc: '1+1 프로모션이 잠시 중단되었습니다. 다음 이벤트를 기대해 주세요!',
+        browseBtn: '워치페이스 둘러보기',
+        emailLabel: '이메일 주소',
+        emailHint: '무료 Google Play 프로모션 코드를 이 이메일로 보내드립니다.',
+        subscribeLabel: '새 워치페이스 및 향후 BOGO 이벤트 알림 받기',
+        purchasedLabel: '구매한 워치페이스',
+        purchasedPlaceholder: '워치페이스 이름 또는 번호 입력 (예: CUE180)...',
+        activeFor: '현재 BOGO 적용 워치페이스: ',
+        orderLabel: 'Google Play 주문 번호',
+        orderHint: 'Google Play 영수증의 <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> 번호를 입력하거나 붙여넣으세요.',
+        desiredLabel: '원하는 무료 워치페이스',
+        desiredPlaceholder: '워치페이스 이름 또는 번호 입력 (예: CUE175)...',
+        submitBtn: 'BOGO 신청하기',
+        successTitle: '신청이 접수되었습니다!',
+        successP1: '<strong>Creation Cue</strong>를 응원해 주셔서 감사합니다! 주문 번호가 등록되었습니다.',
+        successP2: '<strong>48시간</strong> 확인 절차를 거친 후 <strong id="confirm-email"></strong>(으)로 무료 코드가 발송됩니다.'
+      }
+    };
+
+    window.setBogoLang = function(lang) {
+      if (!window.BOGO_I18N[lang]) lang = 'en';
+      window.currentBogoLang = lang;
+      try { localStorage.setItem('bogo_lang', lang); } catch (e) {}
+      var t = window.BOGO_I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(function(el) {
+        var k = el.getAttribute('data-i18n-html');
+        if (t[k]) {
+          var confirmEl = document.getElementById('confirm-email');
+          var savedConfirm = confirmEl ? confirmEl.textContent : '';
+          el.innerHTML = t[k];
+          if (savedConfirm) {
+            var newConfirm = document.getElementById('confirm-email');
+            if (newConfirm) newConfirm.textContent = savedConfirm;
+          }
+        }
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el) {
+        var k = el.getAttribute('data-i18n-placeholder');
+        if (t[k]) el.placeholder = t[k];
+      });
+      var eligibleBanner = document.getElementById('bogo-eligible-banner');
+      if (eligibleBanner && eligibleBanner.dataset.names) {
+        eligibleBanner.textContent = t.activeFor + eligibleBanner.dataset.names;
+      }
+      document.querySelectorAll('.bogo-lang-btn').forEach(function(btn) {
+        var active = btn.getAttribute('data-lang') === lang;
+        btn.style.background = active ? '#0f172a' : '#fff';
+        btn.style.color = active ? '#fff' : '#0f172a';
+        btn.style.borderColor = active ? '#0f172a' : '#cbd5e1';
+      });
+    };
+
+    (function initBogoLang() {
+      var saved = null;
+      try { saved = localStorage.getItem('bogo_lang'); } catch (e) {}
+      var nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      var initial = (saved && window.BOGO_I18N[saved]) ? saved : (window.BOGO_I18N[nav] ? nav : 'en');
+      window.setBogoLang(initial);
+    })();
   </script>
 </body>
 </html>
