@@ -8201,11 +8201,66 @@
     }
 
     function rejectBogoRequest(reqId) {
-      if (!confirm('Reject this BOGO request?')) return;
-      firebase.database().ref('bogo_requests/' + reqId).update({
-        status: 'rejected',
-        rejectedAt: Date.now()
+      const req = (bogoRequestsData || {})[reqId] || {};
+      let modal = document.getElementById('bogo-reject-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'bogo-reject-modal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;';
+        modal.innerHTML =
+          '<div style="background:#1e293b;border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:20px;max-width:420px;width:100%;color:#f8fafc;">' +
+            '<h3 style="margin:0 0 12px;font-size:15px;">Reject BOGO Request</h3>' +
+            '<p style="margin:0 0 12px;font-size:12px;color:#94a3b8;">Select a reason to mark rejected and open a pre-filled email:</p>' +
+            '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">' +
+              '<button type="button" data-reason="not_found" style="text-align:left;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:13px;">Order ID not found</button>' +
+              '<button type="button" data-reason="refunded" style="text-align:left;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:13px;">Order refunded / canceled</button>' +
+              '<button type="button" data-reason="wrong_face" style="text-align:left;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:13px;">Wrong watch face purchased</button>' +
+              '<button type="button" data-reason="duplicate" style="text-align:left;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);color:#fff;cursor:pointer;font-size:13px;">Already claimed / duplicate</button>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
+              '<input type="text" id="bogo-reject-custom" placeholder="Or type custom reason..." style="flex:1;padding:7px 10px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.3);color:#fff;font-size:12px;">' +
+              '<button type="button" id="bogo-reject-custom-btn" style="padding:7px 12px;border-radius:6px;border:none;background:#ef4444;color:#fff;font-size:12px;font-weight:600;cursor:pointer;">Reject</button>' +
+            '</div>' +
+            '<button type="button" id="bogo-reject-cancel" style="width:100%;padding:7px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:#94a3b8;font-size:12px;cursor:pointer;">Cancel</button>' +
+          '</div>';
+        document.body.appendChild(modal);
+        modal.querySelector('#bogo-reject-cancel').onclick = () => { modal.style.display = 'none'; };
+      }
+
+      const sendReject = (reasonKey, customText) => {
+        const orderId = req.orderId || '';
+        const purchased = req.purchasedTitle || req.purchasedPkg || 'the watch face';
+        const bodies = {
+          not_found: `Hi,\n\nWe couldn't find Google Play Order ID ${orderId} in our orders.\nPlease double-check your Google Play receipt email or Play Store order history for a typo and submit your BOGO request again at https://creationcue.web.app/bogo.\n\nBest regards,\nCreation Cue`,
+          refunded: `Hi,\n\nYour Google Play Order ID (${orderId}) shows as refunded or canceled, so it isn't eligible for a free BOGO watch face.\n\nBest regards,\nCreation Cue`,
+          wrong_face: `Hi,\n\nYour Google Play Order ID (${orderId}) is for a different watch face that isn't included in the current BOGO promotion (eligible purchase: ${purchased}).\n\nBest regards,\nCreation Cue`,
+          duplicate: `Hi,\n\nGoogle Play Order ID (${orderId}) has already been used for a BOGO claim.\n\nBest regards,\nCreation Cue`,
+          custom: `Hi,\n\nRegarding your BOGO request (Order ID: ${orderId}):\n${customText}\n\nBest regards,\nCreation Cue`
+        };
+        const reasonLabel = customText || reasonKey;
+        firebase.database().ref('bogo_requests/' + reqId).update({
+          status: 'rejected',
+          rejectReason: reasonLabel,
+          rejectedAt: Date.now()
+        });
+        modal.style.display = 'none';
+        if (req.email) {
+          const subject = encodeURIComponent(`Creation Cue BOGO Request (${orderId})`);
+          const body = encodeURIComponent(bodies[reasonKey] || bodies.custom);
+          window.open(`mailto:${encodeURIComponent(req.email)}?subject=${subject}&body=${body}`, '_blank');
+        }
+      };
+
+      modal.querySelectorAll('button[data-reason]').forEach(btn => {
+        btn.onclick = () => sendReject(btn.dataset.reason, '');
       });
+      modal.querySelector('#bogo-reject-custom-btn').onclick = () => {
+        const txt = (modal.querySelector('#bogo-reject-custom').value || '').trim();
+        if (!txt) return;
+        sendReject('custom', txt);
+      };
+      modal.querySelector('#bogo-reject-custom').value = '';
+      modal.style.display = 'flex';
     }
 
     function openReviewsPanel(tab = 'unreplied') {
