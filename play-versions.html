@@ -3994,6 +3994,8 @@
       </div>
       <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
         <span style="font-size: 11px; color: var(--muted);">Eligible purchased faces:</span>
+        <input type="text" id="bogo-face-search" list="bogo-face-datalist" placeholder="Type face name..." onchange="onBogoFaceInput(this)" style="background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 11px; width: 150px;">
+        <datalist id="bogo-face-datalist"></datalist>
         <select id="bogo-face-add" onchange="addBogoEligibleFace(this.value); this.value='';" style="background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; max-width: 190px;">
           <option value="">+ Restrict to face...</option>
         </select>
@@ -7898,6 +7900,20 @@
       saveBogoConfig();
     }
 
+    function onBogoFaceInput(input) {
+      const val = (input.value || '').trim();
+      if (!val) return;
+      const dl = document.getElementById('bogo-face-datalist');
+      if (dl) {
+        const match = Array.from(dl.options).find(o => o.value === val || o.dataset.pkg === val);
+        if (match && match.dataset.pkg) {
+          addBogoEligibleFace(match.dataset.pkg);
+          input.value = '';
+          return;
+        }
+      }
+    }
+
     function renderBogoConfigUI() {
       const toggle = document.getElementById('bogo-active-toggle');
       const pill = document.getElementById('bogo-status-pill');
@@ -7927,6 +7943,7 @@
           if (!pkg) pkg = wf.id;
           return { pkg, title: wf.title || wf.name || pkg };
         }).filter(x => x.pkg).sort((a, b) => a.title.localeCompare(b.title));
+        const dl = document.getElementById('bogo-face-datalist');
         items.forEach(item => {
           const opt = document.createElement('option');
           opt.value = item.pkg;
@@ -7934,6 +7951,12 @@
           opt.style.background = '#0f172a';
           opt.style.color = '#e2e8f0';
           select.appendChild(opt);
+          if (dl) {
+            const dOpt = document.createElement('option');
+            dOpt.value = item.title;
+            dOpt.dataset.pkg = item.pkg;
+            dl.appendChild(dOpt);
+          }
         });
       }
       if (chips) {
