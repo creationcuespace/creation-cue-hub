@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30T10:00:33+03:00",
+  "lastUpdated": "2026-12-07T10:00:38+03:00",
   "taxpayer": {
     "name": "Σωτήριος Λιόντος του Κωνσταντίνου",
     "afm": "047155049",
@@ -346,8 +346,8 @@
     "status": "Οριστικό κλείσιμο Ο.Ε. & μετάβαση σε 100% Digital / Asset Cashflow"
   },
   "subsidiesMonitor": {
-    "lastCheck": "30/11/2026",
-    "nextCheck": "07/12/2026",
+    "lastCheck": "07/12/2026",
+    "nextCheck": "14/12/2026",
     "checkFrequency": "Εβδομαδιαίος Έλεγχος (Κάθε Δευτέρα στις 10:00 π.μ.)",
     "mobileNotificationChannel": {
       "service": "ntfy.sh",
@@ -377,9 +377,9 @@
         "targetItem": "Ηλεκτρικό Αυτοκίνητο (Leasing) & Αντικατάσταση Subaru",
         "description": "Επιδότηση μακροχρόνιας μίσθωσης (leasing) αμιγώς ηλεκτρικού επιβατικού οχήματος. Μειώνει άμεσα το μηνιαίο μίσθωμα. Σε συνδυασμό με την υπερέκπτωση δαπάνης 50% στο Ε3, αποτελεί την ιδανική λύση για αντικατάσταση του Subaru Impreza.",
         "link": "https://kinoumeilektrika3.gov.gr",
-        "daysRemaining": 31,
-        "expiryAlert": "ΕΠΙΚΕΙΜΕΝΗ ΛΗΞΗ: Απομένουν 31 ημέρες (31/12/2026)",
-        "urgency": "WARNING"
+        "daysRemaining": 24,
+        "expiryAlert": "ΚΡΙΣΙΜΗ ΠΡΟΘΕΣΜΙΑ: Λήγει σε 24 ημέρες (31/12/2026)!",
+        "urgency": "CRITICAL"
       },
       {
         "id": "espa-digital-sme",
@@ -394,8 +394,8 @@
         "targetItem": "Hardware (MacBook, Monitors) & AI Tools / Cloud",
         "description": "Κάλυψη δαπανών για hardware (MacBook, σταθμοί εργασίας, monitors), επαγγελματικό λογισμικό (Adobe, JetBrains, AI tools), cloud services & κυβερνοασφάλεια. Επιλέξιμος ο ΚΑΔ 62011100.",
         "link": "https://www.espa.gr",
-        "daysRemaining": 212,
-        "expiryAlert": "Ενεργό (212 ημέρες απομένουν)",
+        "daysRemaining": 205,
+        "expiryAlert": "Ενεργό (205 ημέρες απομένουν)",
         "urgency": "NORMAL"
       },
       {
@@ -411,9 +411,9 @@
         "targetItem": "Εκσυγχρονισμός Τοπικής Επιχείρησης Ιωαννίνων",
         "description": "Στοχευμένες περιφερειακές δράσεις για επιχειρήσεις με έδρα τα Ιωάννινα. Αφορά αναβάθμιση τεχνολογικού εξοπλισμού, marketing και διεθνή προώθηση. Σημείωση: Η τρέχουσα πρόσκληση ΠΗΠΕ-06 'Νέα Ευκαιρία' (λήξη 21/10/2026) απευθύνεται σε ανέργους/μισθωτούς (μη επιλέξιμος), ενώ αναμένεται η δράση εκσυγχρονισμού υφιστάμενων ΜμΕ.",
         "link": "https://espa-epirus.gr",
-        "daysRemaining": 31,
-        "expiryAlert": "ΕΠΙΚΕΙΜΕΝΗ ΛΗΞΗ: Απομένουν 31 ημέρες (31/12/2026)",
-        "urgency": "WARNING"
+        "daysRemaining": 24,
+        "expiryAlert": "ΚΡΙΣΙΜΗ ΠΡΟΘΕΣΜΙΑ: Λήγει σε 24 ημέρες (31/12/2026)!",
+        "urgency": "CRITICAL"
       },
       {
         "id": "innovation-export-fund",
@@ -428,8 +428,8 @@
         "targetItem": "Εξαγωγική Δραστηριότητα & Πνευματικά Δικαιώματα",
         "description": "Απευθύνεται σε ψηφιακές επιχειρήσεις με εξαγωγικό χαρακτήρα. Η Creation Cue τιμολογεί 100% B2B προς Google Play (Google Ireland), πληρώντας το βασικό κριτήριο εξωστρέφειας.",
         "link": "https://www.espa.gr",
-        "daysRemaining": 396,
-        "expiryAlert": "Ενεργό (396 ημέρες απομένουν)",
+        "daysRemaining": 389,
+        "expiryAlert": "Ενεργό (389 ημέρες απομένουν)",
         "urgency": "NORMAL"
       },
       {
@@ -445,9 +445,9 @@
         "targetItem": "Αντικατάσταση Subaru ή 2ου ΙΧ με αμιγώς ηλεκτρικό ως ιδιώτης",
         "description": "Εναλλακτική της επαγγελματικής μίσθωσης: Αγορά αμιγώς ηλεκτρικού επιβατικού οχήματος ως φυσικό πρόσωπο. Για οικογένειες με 2 προστατευόμενα τέκνα προβλέπεται επιπλέον ενίσχυση 1.000€ και 2.000€ για απόσυρση παλαιού οχήματος.",
         "link": "https://kinoumeilektrika3.gov.gr",
-        "daysRemaining": 31,
-        "expiryAlert": "ΕΠΙΚΕΙΜΕΝΗ ΛΗΞΗ: Απομένουν 31 ημέρες (31/12/2026)",
-        "urgency": "WARNING"
+        "daysRemaining": 24,
+        "expiryAlert": "ΚΡΙΣΙΜΗ ΠΡΟΘΕΣΜΙΑ: Λήγει σε 24 ημέρες (31/12/2026)!",
+        "urgency": "CRITICAL"
       },
       {
         "id": "dypa-social-tourism-aggeliki",
@@ -462,8 +462,8 @@
         "targetItem": "Οικογενειακές Διακοπές 4 Ατόμων (Αγγελική, Σωτήριος, 2 παιδιά)",
         "description": "Η σύζυγος ως μισθωτή με εισφορές υπέρ πρώην Οργανισμού Εργατικής Εστίας είναι άμεση δικαιούχος του προγράμματος για όλη την 4μελή οικογένεια (συμπεριλαμβανομένου του Σωτηρίου και των δίδυμων τέκνων).",
         "link": "https://www.dypa.gov.gr",
-        "daysRemaining": 212,
-        "expiryAlert": "Ενεργό (212 ημέρες απομένουν)",
+        "daysRemaining": 205,
+        "expiryAlert": "Ενεργό (205 ημέρες απομένουν)",
         "urgency": "NORMAL"
       },
       {
@@ -479,8 +479,8 @@
         "targetItem": "Κύρια Κατοικία Ιωαννίνων (65 τ.μ.) ή Εξοχικό Αμαρύνθου (105 τ.μ.)",
         "description": "Επιδότηση ενεργειακής αναβάθμισης ιδιόκτητων κατοικιών. Ιδιαίτερα στα Ιωάννινα (Κλιματική Ζώνη Γ) η εγκατάσταση αντλίας θερμότητας προσφέρει μέγιστη εξοικονόμηση κόστους θέρμανσης.",
         "link": "https://ypen.gov.gr",
-        "daysRemaining": 396,
-        "expiryAlert": "Ενεργό (396 ημέρες απομένουν)",
+        "daysRemaining": 389,
+        "expiryAlert": "Ενεργό (389 ημέρες απομένουν)",
         "urgency": "NORMAL"
       }
     ],
@@ -506,57 +506,57 @@
       "kinoume-ilektrika-3": {
         "url": "https://kinoumeilektrika3.gov.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "espa-digital-sme": {
         "url": "https://www.espa.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "pep-epirus-2021-2027": {
         "url": "https://espa-epirus.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "innovation-export-fund": {
         "url": "https://www.espa.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "kinoume-ilektrika-3-idiotes": {
         "url": "https://kinoumeilektrika3.gov.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "dypa-social-tourism-aggeliki": {
         "url": "https://www.dypa.gov.gr",
         "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "checkedAt": "07/12/2026 10:00"
       },
       "exoikonomo-home-energy": {
         "url": "https://ypen.gov.gr",
-        "online": true,
-        "checkedAt": "30/11/2026 10:00"
+        "online": false,
+        "checkedAt": "07/12/2026 10:00"
       }
     },
     "activeExpiryAlerts": [
       {
         "title": "Κινούμαι Ηλεκτρικά 3 (Επαγγελματικό Leasing & Αγορά BEV)",
-        "daysRemaining": 31,
+        "daysRemaining": 24,
         "deadline": "31/12/2026",
-        "urgency": "WARNING"
+        "urgency": "CRITICAL"
       },
       {
         "title": "ΠΕΠ Ηπείρου («Ήπειρος 2021-2027») - Ενίσχυση Πολύ Μικρών Επιχειρήσεων ΤΠΕ",
-        "daysRemaining": 31,
+        "daysRemaining": 24,
         "deadline": "31/12/2026",
-        "urgency": "WARNING"
+        "urgency": "CRITICAL"
       },
       {
         "title": "Κινούμαι Ηλεκτρικά 3 (Φυσικά Πρόσωπα & Οικογένεια)",
-        "daysRemaining": 31,
+        "daysRemaining": 24,
         "deadline": "31/12/2026",
-        "urgency": "WARNING"
+        "urgency": "CRITICAL"
       }
     ]
   }
