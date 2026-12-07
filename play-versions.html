@@ -8201,7 +8201,7 @@
     }
 
     function rejectBogoRequest(reqId) {
-      const req = (bogoRequestsData || {})[reqId] || {};
+      const req = (bogoRequestsCache || {})[reqId] || {};
       let modal = document.getElementById('bogo-reject-modal');
       if (!modal) {
         modal = document.createElement('div');
