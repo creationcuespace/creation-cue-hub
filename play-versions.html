@@ -7917,12 +7917,22 @@
           pill.style.borderColor = 'rgba(239, 68, 68, 0.35)';
         }
       }
-      if (select && select.options.length <= 1 && typeof allRowsData !== 'undefined' && Array.isArray(allRowsData)) {
-        const sorted = [...allRowsData].sort((a, b) => (a.title || a.pkg).localeCompare(b.title || b.pkg));
-        sorted.forEach(item => {
+      if (select && select.options.length <= 1 && typeof managerData !== 'undefined' && Array.isArray(managerData)) {
+        const items = managerData.map(wf => {
+          let pkg = wf.packageName;
+          if (!pkg && wf.play_store_url) {
+            const m = wf.play_store_url.match(/id=([^&]+)/);
+            if (m) pkg = m[1];
+          }
+          if (!pkg) pkg = wf.id;
+          return { pkg, title: wf.title || wf.name || pkg };
+        }).filter(x => x.pkg).sort((a, b) => a.title.localeCompare(b.title));
+        items.forEach(item => {
           const opt = document.createElement('option');
           opt.value = item.pkg;
-          opt.textContent = item.title || item.pkg;
+          opt.textContent = item.title;
+          opt.style.background = '#0f172a';
+          opt.style.color = '#e2e8f0';
           select.appendChild(opt);
         });
       }
@@ -7931,8 +7941,10 @@
           chips.innerHTML = '<span style="font-size: 11px; color: #34d399; font-weight: 600;">All faces</span>';
         } else {
           chips.innerHTML = bogoConfigState.eligiblePurchasedPackages.map(pkg => {
-            const match = (typeof allRowsData !== 'undefined' && Array.isArray(allRowsData)) ? allRowsData.find(r => r.pkg === pkg) : null;
-            const label = match ? (match.title || pkg) : pkg;
+            const match = (typeof managerData !== 'undefined' && Array.isArray(managerData))
+              ? managerData.find(w => w.packageName === pkg || w.id === pkg || (w.play_store_url && w.play_store_url.includes('id=' + pkg)))
+              : null;
+            const label = match ? (match.title || match.name || pkg) : pkg;
             return `<span style="display: inline-flex; align-items: center; gap: 4px; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 2px 6px; font-size: 11px;">${escapeHtml(label)} <button type="button" onclick="removeBogoEligibleFace('${escapeHtml(pkg)}')" style="background: none; border: none; color: #f87171; cursor: pointer; font-weight: 700; padding: 0; line-height: 1;">×</button></span>`;
           }).join('');
         }
