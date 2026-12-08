@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T06:45:48.291Z",
+  "lastUpdated": "2026-12-08T06:52:56.077Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -435,7 +435,7 @@
     },
     {
       "date": "2026-12-08",
-      "timestamp": "2026-12-08T06:45:48.291Z",
+      "timestamp": "2026-12-08T06:52:56.076Z",
       "avgRating": 4.5,
       "weightedAvg": 4.5,
       "ratedCount": 31,
@@ -4660,6 +4660,37 @@
       "latestBundleVersionCode": 10000003,
       "lastUpdatedDate": "Nov 24, 2026",
       "downloads": "100+",
+      "rating": null,
+      "ratingCount": null,
+      "ratingsByCountry": {},
+      "vitals": {
+        "crashRate": 0,
+        "anrRate": 0,
+        "anomaliesCount": 0,
+        "status": "healthy"
+      }
+    },
+    {
+      "id": "cue181",
+      "title": "CUE181",
+      "playStoreTitle": "Hybrid Watch Face CUE181",
+      "packageName": "com.creation.cue181watchface",
+      "companionVersion": "10000004 (6.0.0)",
+      "companionStatus": "completed",
+      "companionRollout": "100%",
+      "companionNotes": "None",
+      "wearVersion": "10000001 (1.0.0)",
+      "wearStatus": "completed",
+      "wearRollout": "100%",
+      "wearNotes": "None",
+      "storeLanguages": [
+        "en-GB"
+      ],
+      "testingTracks": [],
+      "bundleCount": 3,
+      "latestBundleVersionCode": 10000004,
+      "lastUpdatedDate": "Dec 2, 2026",
+      "downloads": "0+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
