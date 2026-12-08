@@ -143,9 +143,7 @@
                   </li>
                   <li><a href="${freeHref}" class="${active === 'free' ? 'active' : ''}" onclick="${freeClick}">Free Faces</a></li>
                   <li id="nav-bogo-item" style="display:none;">
-                    <a href="/bogo" class="nav-link-blog ${active === 'bogo' ? 'active' : ''}" onclick="closeMobileMenu()">
-                      BOGO <span class="nav-badge-pill" style="background:rgba(16,185,129,0.16);color:#065f46;">FREE</span>
-                    </a>
+                    <a href="/bogo" class="${active === 'bogo' ? 'active' : ''}" onclick="closeMobileMenu()">BOGO</a>
                   </li>
                   <li>
                     <a href="/blog.html" class="nav-link-blog ${active === 'blog' ? 'active' : ''}" onclick="closeMobileMenu()">
