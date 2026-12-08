@@ -4986,6 +4986,27 @@
     // --------------------------------------------------------
     // Details Modal
     // --------------------------------------------------------
+    window._bogoConfig = null;
+    fetch('https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app/bogo_config.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(cfg => { window._bogoConfig = cfg; })
+      .catch(() => {});
+
+    function isFaceBogoActive(face, isFree) {
+      const cfg = window._bogoConfig;
+      if (!cfg || !cfg.active || isFree) return false;
+      const endDate = (cfg.endDate || '').trim();
+      if (endDate) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (today > endDate) return false;
+      }
+      const pkgs = Array.isArray(cfg.eligiblePurchasedPackages) ? cfg.eligiblePurchasedPackages : [];
+      if (pkgs.length === 0) return true;
+      const m = (face.play_store_url || '').match(/id=([a-zA-Z0-9_.]+)/);
+      const pkg = m ? m[1] : '';
+      return !!(pkg && pkgs.includes(pkg));
+    }
+
     function openModal(faceId) {
       const face = allWatchFaces.find(f => f.id === faceId);
       if (!face) return;
@@ -4998,7 +5019,27 @@
       document.getElementById('modal-img').src = face.image_url || `images/${face.id}.png`;
       document.getElementById('modal-title').innerText = face.title;
       document.getElementById('modal-pkg').innerText = `ID: ${face.id.toUpperCase()} • Wear OS API 30+`;
-      document.getElementById('modal-desc').innerText = face.description_en || 'High-performance watch face with rich customizable complications and optimized power profile.';
+
+      const descEl = document.getElementById('modal-desc');
+      let bogoBox = document.getElementById('modal-bogo-box');
+      if (!bogoBox && descEl && descEl.parentNode) {
+        bogoBox = document.createElement('div');
+        bogoBox.id = 'modal-bogo-box';
+        bogoBox.style.cssText = 'display:none; margin-bottom:12px; padding:10px 12px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(5,150,105,0.4); color:#065f46; font-size:13px; line-height:1.45;';
+        descEl.parentNode.insertBefore(bogoBox, descEl);
+      }
+      if (bogoBox) {
+        if (isFaceBogoActive(face, isFree)) {
+          const endDate = (window._bogoConfig.endDate || '').trim();
+          const untilText = endDate ? ` (until ${endDate})` : '';
+          bogoBox.innerHTML = `<strong>🎁 BOGO Promo${untilText}:</strong> Buy <strong>${face.title}</strong> on Google Play and claim any other Creation Cue watch face for FREE! <a href="/bogo" target="_blank" style="color:#047857; font-weight:700; text-decoration:underline; white-space:nowrap;">Claim at creationcue.web.app/bogo →</a>`;
+          bogoBox.style.display = 'block';
+        } else {
+          bogoBox.style.display = 'none';
+        }
+      }
+
+      descEl.innerText = face.description_en || 'High-performance watch face with rich customizable complications and optimized power profile.';
       document.getElementById('modal-play-link').href = playLink;
 
       const modalBadge = document.getElementById('modal-badge');
