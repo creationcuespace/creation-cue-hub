@@ -3433,11 +3433,11 @@
                     ? `🎫 Claim your free coupon here:\n🔗 ${cLink}\n\n📥 Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME`
                     : `🎫 Free coupons available! Tap the link in our Page bio @CreationCue to grab yours!`;
             } else if (bogoInfo.active) {
-                bioComment = `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}! Buy ${name} via the link in my bio, leave a review & claim another watch face FREE at creationcue.web.app/bogo`;
-                linkComment = `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name}: ${link}\n🎁 Claim your FREE 2nd watch face: https://creationcue.web.app/bogo`;
+                bioComment = `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! Get it via the link in my bio, leave a review & claim another watch face FREE at creationcue.web.app/bogo`;
+                linkComment = `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name}: ${link}\n🎁 Claim your FREE 2nd watch face: https://creationcue.web.app/bogo`;
                 reelsComment = (currentFbMode === 'post')
-                    ? `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name} on Google Play:\n🔗 ${link}\n\n🎁 Leave a review & claim ANY other watch face FREE:\n🔗 https://creationcue.web.app/bogo\n\n🔍 Explore more watch faces:\nhttps://is.gd/NxAEME`
-                    : `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}! Get ${name} via our Page bio @CreationCue (or search "${name}" on Google Play), leave a review & claim another face FREE at creationcue.web.app/bogo`;
+                    ? `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name} on Google Play:\n🔗 ${link}\n\n🎁 Leave a review & claim ANY other watch face FREE:\n🔗 https://creationcue.web.app/bogo\n\n🔍 Explore more watch faces:\nhttps://is.gd/NxAEME`
+                    : `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! Get ${name} via our Page bio @CreationCue (or search "${name}" on Google Play), leave a review & claim another face FREE at creationcue.web.app/bogo`;
             }
             
             const commentTiktok = document.getElementById('res-comment-tiktok');
@@ -3667,10 +3667,10 @@
             const bogoPromoActive = !!(bogoInfo.active && !comingSoonActive && !couponsActive);
             const bogoDateLabel = bogoInfo.dateLabel;
             const bogoTopClickable = bogoPromoActive
-                ? `🎁 BUY 1 GET 1 FREE${bogoDateLabel}! Buy ${displayName}, leave a review & claim ANY other Creation Cue watch face FREE 👉 https://creationcue.web.app/bogo\n\n`
+                ? `🎁 BUY ${displayName} & GET 1 FREE${bogoDateLabel}! Leave a review & claim ANY other Creation Cue watch face FREE 👉 https://creationcue.web.app/bogo\n\n`
                 : '';
             const bogoTopBio = bogoPromoActive
-                ? `🎁 BUY 1 GET 1 FREE${bogoDateLabel}! Buy ${displayName}, leave a review & claim ANY other watch face FREE at creationcue.web.app/bogo\n\n`
+                ? `🎁 BUY ${displayName} & GET 1 FREE${bogoDateLabel}! Leave a review & claim ANY other watch face FREE at creationcue.web.app/bogo\n\n`
                 : '';
 
             // Extract a neat hook from description (e.g. the first two sentences or first 120 chars)
