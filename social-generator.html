@@ -496,6 +496,11 @@
             color: #ffffff;
             box-shadow: 0 1px 4px rgba(24, 119, 242, 0.35);
         }
+        .yt-mode-btn.active {
+            background: #dc2626;
+            color: #ffffff;
+            box-shadow: 0 1px 4px rgba(220, 38, 38, 0.35);
+        }
 
         .btn-coming-soon-quick {
             width: 100%;
@@ -1857,7 +1862,7 @@
                 <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='0' fill='url(%23grad)'/%3E%3Cpath d='M10 6L9 18M15 6L14 18M6 10H18M6 14H18' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" class="brand-logo" alt="Logo" style="height: 32px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); margin-right: 0;">
                 <div style="display: flex; flex-direction: column; line-height: 0.9; align-items: flex-start; margin-top: -2px; font-family: 'Teko', sans-serif;">
                     <span style="font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: none;">Creation<span style="color: var(--primary);">Cue</span>™</span>
-                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.7</span></span>
+                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.8</span></span>
                 </div>
             </a>
     </div>
@@ -2005,7 +2010,7 @@
                             Instagram
                         </button>
                         <button class="tab-btn" id="tab-btn-shorts" onclick="switchSocialTab('shorts')">
-                            YouTube Shorts
+                            YouTube
                         </button>
                         <button class="tab-btn" id="tab-btn-reels" onclick="switchSocialTab('reels')">
                             Facebook
@@ -2173,6 +2178,17 @@
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                     <span><strong>Ideal Times (Local):</strong> Thu - Sun | 2-4 PM, 8-10 PM (Upload 2 hrs early)</span>
                                 </div>
+                                <div class="yt-mode-switcher-bar" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:8px; flex-wrap:wrap; background:rgba(255,255,255,0.03); padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.08);">
+                                    <div style="font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.5px;">YouTube Format:</div>
+                                    <div class="fb-mode-toggle" style="display:inline-flex; background:rgba(255,255,255,0.06); padding:3px; border-radius:8px; gap:4px;">
+                                        <button type="button" class="fb-mode-btn yt-mode-btn active" id="yt-mode-shorts" onclick="setYtMode('shorts')">🎬 Shorts</button>
+                                        <button type="button" class="fb-mode-btn yt-mode-btn" id="yt-mode-video" onclick="setYtMode('video')">📺 Regular Video (16:9)</button>
+                                    </div>
+                                </div>
+                                <div id="yt-mode-hint" style="font-size:11px; color:#94a3b8; margin-bottom:10px; display:flex; align-items:center; gap:6px; background:rgba(239,68,68,0.08); padding:6px 10px; border-radius:6px; border:1px solid rgba(239,68,68,0.22);">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                                    <span id="yt-mode-hint-text"><strong>Shorts Mode:</strong> YouTube disables clickable links in Shorts descriptions &amp; comments. Directs viewers to Google Play search &amp; channel bio.</span>
+                                </div>
                                 <!-- Shorts Title box -->
                                 <div class="form-group">
                                     <label style="font-weight: 700; color: var(--primary);">Video Title (Max 100 chars)</label>
@@ -2184,7 +2200,7 @@
                                 
                                 <!-- Shorts Description Box -->
                                 <div class="result-container">
-                                    <label style="font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase;">Shorts Description</label>
+                                    <label id="yt-desc-label" style="font-size:11px; font-weight:700; color:var(--text-secondary); text-transform:uppercase;">Shorts Description</label>
                                     <div class="result-box-wrapper">
                                         <textarea class="result-box caption-textarea" id="res-text-shorts"></textarea>
                                     </div>
@@ -2804,6 +2820,7 @@
         let currentPreset = 'sleek';
         let currentSocialTab = 'tiktok';
         let currentFbMode = 'reel'; // 'reel' or 'post'
+        let currentYtMode = 'shorts'; // 'shorts' or 'video'
         let currentCsSubmode = 'soon'; // 'soon' or 'wip'
         let currentRedditSub = 'GalaxyWatchFace';
         let currentRedditPostType = 'free'; // 'free', 'paid', 'sale', 'coupons'
@@ -2816,6 +2833,10 @@
             instagram: '',
             shorts_title: '',
             shorts: '',
+            yt_shorts_title: '',
+            yt_shorts_desc: '',
+            yt_video_title: '',
+            yt_video_desc: '',
             reels: '',
             fb_reel: '',
             fb_post: '',
@@ -3110,6 +3131,43 @@
                 if (mockCaption) {
                     mockCaption.innerHTML = formatMockupText(targetText);
                 }
+            }
+            updateCommentsUI();
+        }
+
+        function setYtMode(mode) {
+            currentYtMode = mode;
+            const btnShorts = document.getElementById('yt-mode-shorts');
+            const btnVideo = document.getElementById('yt-mode-video');
+            const hintText = document.getElementById('yt-mode-hint-text');
+            const descLabel = document.getElementById('yt-desc-label');
+
+            if (btnShorts) btnShorts.classList.toggle('active', mode === 'shorts');
+            if (btnVideo) btnVideo.classList.toggle('active', mode === 'video');
+            if (hintText) {
+                hintText.innerHTML = (mode === 'shorts')
+                    ? '<strong>Shorts Mode:</strong> YouTube disables clickable links in Shorts descriptions &amp; comments. Directs viewers to Google Play search &amp; channel bio.'
+                    : '<strong>Regular Video (16:9) Mode:</strong> Clickable Google Play &amp; BOGO links go directly in the Video Description; pinned comment points viewers to the description.';
+            }
+            if (descLabel) {
+                descLabel.textContent = (mode === 'shorts') ? 'Shorts Description' : 'Video Description';
+            }
+
+            if (generatedData && (generatedData.yt_shorts_desc || generatedData.yt_video_desc)) {
+                const targetTitle = (mode === 'video') ? (generatedData.yt_video_title || '') : (generatedData.yt_shorts_title || '');
+                const targetDesc = (mode === 'video') ? (generatedData.yt_video_desc || '') : (generatedData.yt_shorts_desc || '');
+                generatedData.shorts_title = targetTitle;
+                generatedData.shorts = targetDesc;
+
+                const titleInput = document.getElementById('res-title-shorts');
+                if (titleInput) titleInput.value = targetTitle;
+                const txtArea = document.getElementById('res-text-shorts');
+                if (txtArea) {
+                    txtArea.value = targetDesc;
+                    updateCharCounter('shorts', targetDesc, 5000);
+                    autoExpand(txtArea);
+                }
+                syncMockups();
             }
             updateCommentsUI();
         }
@@ -3413,7 +3471,9 @@
             const bogoInfo = getActiveBogoInfo(link, matchedFace);
             
             let bioComment = `🔗 Get ${name} on the Google Play Store via the link in my bio!`;
-            let linkComment = `🔗 Get ${name} on the Google Play Store via the link: ${link}`;
+            let linkComment = (currentYtMode === 'video')
+                ? `📥 Download ${name} via the Google Play link in the Video Description above! 👆⌚`
+                : `📲 Search "${name}" on Google Play to get it! 🔍 Full catalog link is in our channel bio ⌚`;
             let reelsComment = (currentFbMode === 'post')
                 ? `📥 Get ${name} on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME`
                 : `🔗 Link in our Page bio @CreationCue | Search "${name}" on Google Play ⌚`;
@@ -3421,20 +3481,26 @@
             if (comingSoonActive) {
                 const csPrefix = (currentCsSubmode === 'wip') ? '🛠️ Work in progress for Wear OS!' : '⏳ Coming soon to Wear OS!';
                 bioComment = `${csPrefix} 🔍 Browse our other watch faces on Google Play via the link in my bio!`;
-                linkComment = `${csPrefix} 🔍 Browse our other watch faces here: ${generalDevLink}`;
+                linkComment = (currentYtMode === 'video')
+                    ? `${csPrefix} 🔍 Browse our other watch faces via the Google Play link in the Video Description above! 👆`
+                    : `${csPrefix} 🔍 Search "Creation Cue" on Google Play or check our channel bio for all watch faces!`;
                 reelsComment = (currentFbMode === 'post')
                     ? `${csPrefix}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME`
                     : `${csPrefix} 🔍 Browse our other watch faces via the link in our Page bio @CreationCue!`;
             } else if (couponsActive) {
                 const cLink = couponsLink || 'https://...';
                 bioComment = `🎫 Free coupons link 👉 ${cLink} Grab yours now!`;
-                linkComment = `🎫 Grab your free coupon here 👉 ${cLink}`;
+                linkComment = (currentYtMode === 'video')
+                    ? `🎫 FREE coupons available for ${name}! Grab the clickable coupon & Play Store links in the Video Description above! 👆`
+                    : `🎫 FREE coupons available for ${name}! Tap the link in our channel bio to grab yours!`;
                 reelsComment = (currentFbMode === 'post')
                     ? `🎫 Claim your free coupon here:\n🔗 ${cLink}\n\n📥 Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME`
                     : `🎫 Free coupons available! Tap the link in our Page bio @CreationCue to grab yours!`;
             } else if (bogoInfo.active) {
                 bioComment = `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! Get it via the link in my bio, leave a review & claim another watch face FREE at creationcue.web.app/bogo`;
-                linkComment = `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name}: ${link}\n🎁 Claim your FREE 2nd watch face: https://creationcue.web.app/bogo`;
+                linkComment = (currentYtMode === 'video')
+                    ? `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! 📥 Play Store & BOGO claim links are right in the Video Description above! 👆`
+                    : `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! 📲 Search "${name}" on Google Play — BOGO link in channel bio!`;
                 reelsComment = (currentFbMode === 'post')
                     ? `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name} on Google Play:\n🔗 ${link}\n\n🎁 Leave a review & claim ANY other watch face FREE:\n🔗 https://creationcue.web.app/bogo\n\n🔍 Explore more watch faces:\nhttps://is.gd/NxAEME`
                     : `🎁 BUY ${name} & GET 1 FREE${bogoInfo.dateLabel}! Get ${name} via our Page bio @CreationCue (or search "${name}" on Google Play), leave a review & claim another face FREE at creationcue.web.app/bogo`;
@@ -3672,6 +3738,9 @@
             const bogoTopBio = bogoPromoActive
                 ? `🎁 BUY ${displayName} & GET 1 FREE${bogoDateLabel}! Leave a review & claim ANY other watch face FREE at creationcue.web.app/bogo\n\n`
                 : '';
+            const bogoTopYtShorts = bogoPromoActive
+                ? `🎁 BUY ${displayName} & GET 1 FREE${bogoDateLabel}! Leave a review & claim ANY other watch face FREE — BOGO link in channel bio (creationcue.web.app/bogo)\n\n`
+                : '';
 
             // Extract a neat hook from description (e.g. the first two sentences or first 120 chars)
             let hook = "";
@@ -3715,8 +3784,10 @@
 
             let tiktokText = "";
             let instagramText = "";
-            let shortsTitleText = "";
-            let shortsText = "";
+            let ytShortsTitle = "";
+            let ytShortsDesc = "";
+            let ytVideoTitle = "";
+            let ytVideoDesc = "";
             let fbReelText = "";
             let fbPostText = "";
 
@@ -3733,15 +3804,21 @@
                     ? `🛠️ Work in progress! ${name ? 'Sneak peek at ' + name : 'Sneak peek at our upcoming watch face'} for Wear OS! ⌚✨\n\n${hook}\n\nStay tuned for the release! 🔥👀\n\n🔍 Browse our other watch faces on Google Play via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear #WorkInProgress #ComingSoon`
                     : `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚✨\n\n${hook}\n\nStay tuned for the drop! 🔥👀\n\n🔍 Browse our other watch faces on Google Play via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear #ComingSoon`;
 
-                // Shorts Title
-                shortsTitleText = isWip
-                    ? `🛠️ Work in Progress! ${titleLabel}Upcoming Wear OS Watch Face! ⌚🔥 #wearos #watch #watchfacedesign #watchface`
-                    : `⏳ Coming Soon! ${titleLabel}New Watch Face for Wear OS! ⌚🔥 #wearos #watch #watchfacedesign #watchface`;
+                // YouTube Shorts Title & Description (No clickable URLs)
+                ytShortsTitle = isWip
+                    ? `🛠️ Work in Progress! ${titleLabel}Upcoming Wear OS Watch Face! ⌚🔥 #shorts #wearos #watchface`
+                    : `⏳ Coming Soon! ${titleLabel}New Watch Face for Wear OS! ⌚🔥 #shorts #wearos #watchface`;
+                ytShortsDesc = isWip
+                    ? `🛠️ Sneak peek! ${name ? name + ' is' : 'A new Creation Cue watch face is'} currently in progress for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Search "Creation Cue" on Google Play or check our channel bio to browse our other watch faces!${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #WorkInProgress #ComingSoon`
+                    : `⏳ Get ready! ${name ? 'The new ' + name + ' watch face' : 'A brand new Creation Cue watch face'} is coming soon for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Search "Creation Cue" on Google Play or check our channel bio to browse our other watch faces!${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #ComingSoon`;
 
-                // Shorts Description
-                shortsText = isWip
-                    ? `🛠️ Sneak peek! ${name ? name + ' is' : 'A new Creation Cue watch face is'} currently in progress for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #WorkInProgress #ComingSoon`
-                    : `⏳ Get ready! ${name ? 'The new ' + name + ' watch face' : 'A brand new Creation Cue watch face'} is coming soon for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #ComingSoon`;
+                // YouTube Regular Video (16:9) Title & Description (Direct clickable links)
+                ytVideoTitle = isWip
+                    ? `🛠️ Work in Progress: ${titleLabel}Upcoming Wear OS Watch Face ⌚`
+                    : `⏳ Coming Soon: ${titleLabel}New Wear OS Watch Face ⌚`;
+                ytVideoDesc = isWip
+                    ? `🛠️ Sneak peek! ${name ? name + ' is' : 'A new Creation Cue watch face is'} currently in progress for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces on Google Play:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #WorkInProgress #ComingSoon`
+                    : `⏳ Get ready! ${name ? 'The new ' + name + ' watch face' : 'A brand new Creation Cue watch face'} is coming soon for Wear OS smartwatches! ⌚✨\n\n${hook}\n\n🔍 Browse our other watch faces on Google Play:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #ComingSoon`;
 
                 // Facebook Reel Caption (No URLs)
                 fbReelText = isWip
@@ -3754,17 +3831,20 @@
                     : `⏳ Get ready... ${name ? name + ' is coming' : 'Coming'} soon for Wear OS! ⌚🔥\n\n${hook}\n\n🔍 Browse our other watch faces here:\n🔗 ${generalDevLink}\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech #ComingSoon`;
             } else if (couponsActive) {
                 const cLink = couponsLink || 'https://...';
+                const isNewChecked = !!(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked);
                 // TikTok Caption
                 tiktokText = `🎫 FREE coupons available for a limited time! 🎟️\n\n✨ Get the modern ${name} watch face for Wear OS completely free! Grab yours now before they are all claimed! 👇\n\n💬 Get your free coupon link in the pinned comment! 👇${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #freecoupons #freebie #coupon #promo`;
 
                 // Instagram Caption
                 instagramText = `🎫 FREE coupons available for a limited time! 🎟️✨\n\nUpgrade your smartwatch style today for FREE! Grab your free coupon for the sleek ${name} watch face on Wear OS now.\n\n💬 Click the link in the pinned comment to claim yours! 👇${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #WearOS #Smartwatch #WatchFaceDesign #freecoupons #freebie #giveaway #watchfacegiveaway #coupon #promo #Samsung #AndroidWear`;
 
-                // Shorts Title
-                shortsTitleText = `🎫 FREE coupons for ${(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked) ? 'the new ' : ''}${name} on Wear OS! 🎟️ #wearos #watch #watchfaceoftheday #watchfacedesign #watchface`;
+                // YouTube Shorts Title & Description (No clickable URLs)
+                ytShortsTitle = `🎫 FREE coupons for ${isNewChecked ? 'the new ' : ''}${name} on Wear OS! 🎟️ #shorts #wearos #watchface`;
+                ytShortsDesc = `🎫 FREE coupons available for a limited time! 🎟️\n\nGrab a free coupon code for the ${name} watch face on Wear OS smartwatches!\n\n📲 Search "${displayName}" on Google Play — free coupon link is in our channel bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #WearOS #freecoupons #freebie #coupon #promo`;
 
-                // Shorts Description
-                shortsText = `🎫 FREE coupons available for a limited time! 🎟️\n\nGrab a free coupon code for the ${name} watch face on Wear OS smartwatches!\n\nClaim your free coupon here:\n🔗 ${cLink}\n\nPlay Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #WearOS #freecoupons #freebie #coupon #promo`;
+                // YouTube Regular Video (16:9) Title & Description (Direct clickable links)
+                ytVideoTitle = `🎫 FREE Coupons for ${isNewChecked ? 'New ' : ''}${name} Watch Face (Wear OS) 🎟️`;
+                ytVideoDesc = `🎫 FREE coupons available for a limited time! 🎟️\n\nGrab a free coupon code for the ${name} watch face on Wear OS smartwatches!\n\nClaim your free coupon here:\n🔗 ${cLink}\n\nDownload on Google Play:\n🔗 ${link}\n\n🔍 Explore more Creation Cue watch faces:\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #WearOS #freecoupons #freebie #coupon #promo`;
 
                 // Facebook Reel Caption (No URLs)
                 fbReelText = `🎥 🎫 FREE coupons available for a limited time! 🎟️\n\nGet the sleek ${name} watch face for Wear OS for free!\n\n💬 Grab your free coupon via the link in our Page bio or search "${name}" on Google Play!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearableTech #freecoupons #freebie #coupon #promo`;
@@ -3772,26 +3852,33 @@
                 // Facebook Standard Post Caption (Direct Clickable Links)
                 fbPostText = `🎫 FREE coupons available for a limited time! 🎟️\n\nUpgrade your smartwatch style today for FREE! Grab your free coupon for the sleek ${name} watch face on Wear OS smartwatches.\n\nClaim your free coupon here:\n🔗 ${cLink}\n\nPlay Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearableTech #freecoupons #freebie #coupon #promo`;
             } else {
+                const isNewChecked = !!(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked);
                 // TikTok Caption
                 tiktokText = `${bogoTopBio}✨ ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace`;
 
                 // Instagram Caption
                 instagramText = `${bogoTopBio}📸 ${captionIntro} for Wear OS! ⌚✨\n\n${hook}\n\nUpgrade your wrist style today. \n\n🔗 Comment "CUE" to get the direct link sent to your DMs automatically! 📩${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear`;
 
-                // Shorts Title
-                const isNewChecked = !!(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked);
+                // YouTube Shorts Title & Description (No clickable URLs)
                 if (bogoPromoActive) {
                     const bogoBaseTitle = `🎁 BOGO! Get ${isNewChecked ? 'the new ' : ''}${name} on Wear OS (+ 1 Free Face!) ⌚`;
-                    const bogoTags = ' #wearos #watchface #bogo';
-                    shortsTitleText = (bogoBaseTitle.length + bogoTags.length <= 100)
+                    const bogoTags = ' #shorts #wearos #watchface';
+                    ytShortsTitle = (bogoBaseTitle.length + bogoTags.length <= 100)
                         ? (bogoBaseTitle + bogoTags)
-                        : (bogoBaseTitle + ' #wearos').slice(0, 100);
+                        : (bogoBaseTitle + ' #shorts').slice(0, 100);
                 } else {
-                    shortsTitleText = `Get ${isNewChecked ? 'the new ' : ''}${name} on Wear OS! ⌚ #wearos #watch #watchfaceoftheday #watchfacedesign #watchface`;
+                    ytShortsTitle = `Get ${isNewChecked ? 'the new ' : ''}${name} on Wear OS! ⌚ #shorts #wearos #watchface #watchfacedesign`;
                 }
+                ytShortsDesc = `${bogoTopYtShorts}Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📲 Search "${displayName}" on Google Play to download!\n🔍 Explore all Creation Cue watch faces via the link in our channel bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
 
-                // Shorts Description
-                shortsText = `${bogoTopClickable}Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
+                // YouTube Regular Video (16:9) Title & Description (Direct clickable links)
+                if (bogoPromoActive) {
+                    const vidBaseTitle = `🎁 BOGO! ${isNewChecked ? 'New ' : ''}${name} Watch Face for Wear OS (+ 1 Free Face!) ⌚`;
+                    ytVideoTitle = vidBaseTitle.slice(0, 100);
+                } else {
+                    ytVideoTitle = `${isNewChecked ? 'New ' : ''}${name} Watch Face for Wear OS Smartwatches ⌚`.slice(0, 100);
+                }
+                ytVideoDesc = `${bogoTopClickable}Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more Creation Cue watch faces:\n🔗 https://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearOS #WatchFace`;
 
                 // Facebook Reel Caption (No URLs)
                 fbReelText = `${bogoTopBio}🎥 ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our Page bio (or search "${name}" on Google Play)!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
@@ -3799,6 +3886,9 @@
                 // Facebook Standard Post Caption (Direct Clickable Links)
                 fbPostText = `${bogoTopClickable}${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
             }
+
+            const shortsTitleText = (currentYtMode === 'video') ? ytVideoTitle : ytShortsTitle;
+            const shortsText = (currentYtMode === 'video') ? ytVideoDesc : ytShortsDesc;
 
             // Build Reddit Post (calm, unhyped, zero battery mentions)
             const rawType = matchedFace && matchedFace.type ? matchedFace.type.charAt(0).toUpperCase() + matchedFace.type.slice(1) : '';
@@ -3907,6 +3997,10 @@
                 instagram: instagramText,
                 shorts_title: shortsTitleText,
                 shorts: shortsText,
+                yt_shorts_title: ytShortsTitle,
+                yt_shorts_desc: ytShortsDesc,
+                yt_video_title: ytVideoTitle,
+                yt_video_desc: ytVideoDesc,
                 reels: (currentFbMode === 'post') ? fbPostText : fbReelText,
                 fb_reel: fbReelText,
                 fb_post: fbPostText,
