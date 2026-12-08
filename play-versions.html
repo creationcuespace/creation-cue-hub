@@ -3692,6 +3692,7 @@
       <div class="details-section" style="margin-top: 0; padding-top: 0;">
         <div class="details-section-title">Quick Open in Other Tools</div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; margin-bottom: 8px;">
+          <a id="details-open-play-promos" href="#" target="_blank" rel="noopener" style="flex:1; min-width:120px; display:none; align-items:center; justify-content:center; gap:6px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #34d399; font-size:12px; font-weight:600; padding:9px 12px; border-radius:6px; text-decoration:none; letter-spacing:0.3px;">🎟️ Play Promotions ↗</a>
           <a id="details-open-coupons" href="#" target="_blank"
             style="flex:1; min-width:120px; display:flex; align-items:center; justify-content:center; gap:6px;
                    background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.35);
@@ -6136,6 +6137,17 @@
       }
       document.getElementById('details-open-coupons').href = `${base}manage-coupons.html?face=${encodeURIComponent(id)}`;
       document.getElementById('details-open-social').href   = `${base}social-generator.html?face=${encodeURIComponent(id)}`;
+      const playPromosBtn = document.getElementById('details-open-play-promos');
+      if (playPromosBtn) {
+        const rawId = (wf.id || id || '').toLowerCase();
+        const consoleId = consoleAppIds[wf.packageName] || consoleAppIds[rawId] || (rawId === 'cue107' ? '4976182484106461422' : null);
+        if (consoleId) {
+          playPromosBtn.href = `https://play.google.com/console/u/0/developers/7609098870161748513/app/${consoleId}/promotions`;
+          playPromosBtn.style.display = 'flex';
+        } else {
+          playPromosBtn.style.display = 'none';
+        }
+      }
 
       // Populate Cloud Release Status (Google Play)
       document.getElementById('details-companion-status').textContent = wf.companionStatus || 'N/A';
