@@ -1857,7 +1857,7 @@
                 <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='24' height='24' rx='0' fill='url(%23grad)'/%3E%3Cpath d='M10 6L9 18M15 6L14 18M6 10H18M6 14H18' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" class="brand-logo" alt="Logo" style="height: 32px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); margin-right: 0;">
                 <div style="display: flex; flex-direction: column; line-height: 0.9; align-items: flex-start; margin-top: -2px; font-family: 'Teko', sans-serif;">
                     <span style="font-size: 22px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: none;">Creation<span style="color: var(--primary);">Cue</span>™</span>
-                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.6</span></span>
+                    <span style="font-size: 9px; font-weight: 600; color: var(--primary); letter-spacing: 2.2px; text-transform: uppercase; margin-top: 1px;">Socials <span style="font-size: 8px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; opacity: 0.8; text-transform: none; margin-left: 2px;">v1.3.7</span></span>
                 </div>
             </a>
     </div>
@@ -2508,7 +2508,12 @@
         if (typeof firebase.database === 'function') {
             firebase.database().ref('bogo_config').on('value', (snap) => {
                 bogoConfigFromRTDB = snap.val() || null;
-                if (typeof generateFastSocialDescriptions === 'function') {
+                if (typeof updateCommentsUI === 'function') {
+                    updateCommentsUI();
+                }
+                const nameEl = document.getElementById('watch-name');
+                const csEl = document.getElementById('coming-soon-active');
+                if (typeof generateFastSocialDescriptions === 'function' && ((nameEl && nameEl.value.trim()) || (csEl && csEl.checked))) {
                     generateFastSocialDescriptions();
                 }
             });
@@ -3349,6 +3354,38 @@
             });
         }
 
+        function getActiveBogoInfo(link, matchedFace) {
+            if (!bogoConfigFromRTDB || bogoConfigFromRTDB.active === false) {
+                return { active: false, dateLabel: '' };
+            }
+            if (matchedFace && matchedFace.is_free) {
+                return { active: false, dateLabel: '' };
+            }
+            const todayStr = new Date().toISOString().split('T')[0];
+            const bogoEndDateRaw = bogoConfigFromRTDB.endDate ? String(bogoConfigFromRTDB.endDate).trim() : '';
+            const isBogoExpired = !!(bogoEndDateRaw && todayStr > bogoEndDateRaw);
+            if (isBogoExpired) {
+                return { active: false, dateLabel: '' };
+            }
+            const eligiblePkgs = Array.isArray(bogoConfigFromRTDB.eligiblePurchasedPackages)
+                ? bogoConfigFromRTDB.eligiblePurchasedPackages
+                : [];
+            const pkgMatch = (link || '').match(/[?&]id=([^&]+)/);
+            const selectedPkg = pkgMatch ? decodeURIComponent(pkgMatch[1]).trim() : '';
+            const isFaceEligible = eligiblePkgs.length === 0 || (selectedPkg && eligiblePkgs.includes(selectedPkg));
+            if (!isFaceEligible) {
+                return { active: false, dateLabel: '' };
+            }
+            let bogoDateLabel = '';
+            if (bogoEndDateRaw) {
+                const parsedDate = new Date(bogoEndDateRaw + 'T00:00:00');
+                bogoDateLabel = !isNaN(parsedDate.getTime())
+                    ? ` (Valid until ${parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`
+                    : ` (Valid until ${bogoEndDateRaw})`;
+            }
+            return { active: true, dateLabel: bogoDateLabel };
+        }
+
         function updateCommentsUI() {
             const nameInput = document.getElementById('watch-name');
             const linkInput = document.getElementById('watch-link');
@@ -3372,6 +3409,8 @@
             const comingSoonCheckbox = document.getElementById('coming-soon-active');
             const comingSoonActive = comingSoonCheckbox ? comingSoonCheckbox.checked : false;
             const generalDevLink = 'https://play.google.com/store/apps/dev?id=7609098870161748513';
+            const matchedFace = (catalogFaces || []).find(f => f.id === currentFaceId || (f.title && f.title.toLowerCase() === name.toLowerCase()));
+            const bogoInfo = getActiveBogoInfo(link, matchedFace);
             
             let bioComment = `🔗 Get ${name} on the Google Play Store via the link in my bio!`;
             let linkComment = `🔗 Get ${name} on the Google Play Store via the link: ${link}`;
@@ -3393,6 +3432,12 @@
                 reelsComment = (currentFbMode === 'post')
                     ? `🎫 Claim your free coupon here:\n🔗 ${cLink}\n\n📥 Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME`
                     : `🎫 Free coupons available! Tap the link in our Page bio @CreationCue to grab yours!`;
+            } else if (bogoInfo.active) {
+                bioComment = `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}! Buy ${name} via the link in my bio, leave a review & claim another watch face FREE at creationcue.web.app/bogo`;
+                linkComment = `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name}: ${link}\n🎁 Claim your FREE 2nd watch face: https://creationcue.web.app/bogo`;
+                reelsComment = (currentFbMode === 'post')
+                    ? `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}!\n📥 Get ${name} on Google Play:\n🔗 ${link}\n\n🎁 Leave a review & claim ANY other watch face FREE:\n🔗 https://creationcue.web.app/bogo\n\n🔍 Explore more watch faces:\nhttps://is.gd/NxAEME`
+                    : `🎁 BUY 1 GET 1 FREE${bogoInfo.dateLabel}! Get ${name} via our Page bio @CreationCue (or search "${name}" on Google Play), leave a review & claim another face FREE at creationcue.web.app/bogo`;
             }
             
             const commentTiktok = document.getElementById('res-comment-tiktok');
@@ -3615,27 +3660,17 @@
             const feedbackNotice = feedbackInviteActive
                 ? `\n\n💬 Have a suggestion or request for the next update? Drop a comment below—I'd love to hear your thoughts!`
                 : '';
-            const todayStr = new Date().toISOString().split('T')[0];
-            const bogoEndDateRaw = (bogoConfigFromRTDB && bogoConfigFromRTDB.endDate) ? String(bogoConfigFromRTDB.endDate).trim() : '';
-            const isBogoExpired = !!(bogoEndDateRaw && todayStr > bogoEndDateRaw);
-            const eligiblePkgs = (bogoConfigFromRTDB && Array.isArray(bogoConfigFromRTDB.eligiblePurchasedPackages))
-                ? bogoConfigFromRTDB.eligiblePurchasedPackages
-                : [];
-            const pkgMatch = link.match(/[?&]id=([^&]+)/);
-            const selectedPkg = pkgMatch ? decodeURIComponent(pkgMatch[1]).trim() : '';
-            const isFaceEligible = eligiblePkgs.length === 0 || (selectedPkg && eligiblePkgs.includes(selectedPkg));
-            const bogoPromoActive = !!(bogoConfigFromRTDB && bogoConfigFromRTDB.active !== false && !isBogoExpired && isFaceEligible);
-            let bogoDateLabel = '';
-            if (bogoEndDateRaw) {
-                const parsedDate = new Date(bogoEndDateRaw + 'T00:00:00');
-                bogoDateLabel = !isNaN(parsedDate.getTime())
-                    ? ` (Valid until ${parsedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`
-                    : ` (Valid until ${bogoEndDateRaw})`;
-            }
             const generalDevLink = 'https://play.google.com/store/apps/dev?id=7609098870161748513';
             const displayName = name || 'our newest watch face';
-            const bogoNotice = (bogoPromoActive && !comingSoonActive)
-                ? `\n\n🎁 BOGO Promo${bogoDateLabel}: Buy ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for FREE at https://creationcue.web.app/bogo`
+            const matchedFace = (catalogFaces || []).find(f => f.id === currentFaceId || (f.title && f.title.toLowerCase() === displayName.toLowerCase()));
+            const bogoInfo = getActiveBogoInfo(link, matchedFace);
+            const bogoPromoActive = !!(bogoInfo.active && !comingSoonActive && !couponsActive);
+            const bogoDateLabel = bogoInfo.dateLabel;
+            const bogoTopClickable = bogoPromoActive
+                ? `🎁 BUY 1 GET 1 FREE${bogoDateLabel}! Buy ${displayName}, leave a review & claim ANY other Creation Cue watch face FREE 👉 https://creationcue.web.app/bogo\n\n`
+                : '';
+            const bogoTopBio = bogoPromoActive
+                ? `🎁 BUY 1 GET 1 FREE${bogoDateLabel}! Buy ${displayName}, leave a review & claim ANY other watch face FREE at creationcue.web.app/bogo\n\n`
                 : '';
 
             // Extract a neat hook from description (e.g. the first two sentences or first 120 chars)
@@ -3738,26 +3773,34 @@
                 fbPostText = `🎫 FREE coupons available for a limited time! 🎟️\n\nUpgrade your smartwatch style today for FREE! Grab your free coupon for the sleek ${name} watch face on Wear OS smartwatches.\n\nClaim your free coupon here:\n🔗 ${cLink}\n\nPlay Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #WearableTech #freecoupons #freebie #coupon #promo`;
             } else {
                 // TikTok Caption
-                tiktokText = `✨ ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our bio!${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace`;
+                tiktokText = `${bogoTopBio}✨ ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our bio!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatchUltra #WearOS #TechTok #WatchFace`;
 
                 // Instagram Caption
-                instagramText = `📸 ${captionIntro} for Wear OS! ⌚✨\n\n${hook}\n\nUpgrade your wrist style today. \n\n🔗 Comment "CUE" to get the direct link sent to your DMs automatically! 📩${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear`;
+                instagramText = `${bogoTopBio}📸 ${captionIntro} for Wear OS! ⌚✨\n\n${hook}\n\nUpgrade your wrist style today. \n\n🔗 Comment "CUE" to get the direct link sent to your DMs automatically! 📩${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch8 #SamsungGalaxyWatch #WatchFaces #Samsung #WearOS #Smartwatch #WatchFaceDesign #SamsungWatch #AndroidWear`;
 
                 // Shorts Title
-                shortsTitleText = `Get ${(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked) ? 'the new ' : ''}${name} on Wear OS! ⌚ #wearos #watch #watchfaceoftheday #watchfacedesign #watchface`;
+                const isNewChecked = !!(document.getElementById('is-new-face') && document.getElementById('is-new-face').checked);
+                if (bogoPromoActive) {
+                    const bogoBaseTitle = `🎁 BOGO! Get ${isNewChecked ? 'the new ' : ''}${name} on Wear OS (+ 1 Free Face!) ⌚`;
+                    const bogoTags = ' #wearos #watchface #bogo';
+                    shortsTitleText = (bogoBaseTitle.length + bogoTags.length <= 100)
+                        ? (bogoBaseTitle + bogoTags)
+                        : (bogoBaseTitle + ' #wearos').slice(0, 100);
+                } else {
+                    shortsTitleText = `Get ${isNewChecked ? 'the new ' : ''}${name} on Wear OS! ⌚ #wearos #watch #watchfaceoftheday #watchfacedesign #watchface`;
+                }
 
                 // Shorts Description
-                shortsText = `Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
+                shortsText = `${bogoTopClickable}Check out the ${name} watch face for Wear OS smartwatches!\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#Shorts #CreationCue #SamsungWatchFace #GalaxyWatch #WearOS`;
 
                 // Facebook Reel Caption (No URLs)
-                fbReelText = `🎥 ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our Page bio (or search "${name}" on Google Play)!${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
+                fbReelText = `${bogoTopBio}🎥 ${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n🔗 Get it via the link in our Page bio (or search "${name}" on Google Play)!${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
 
                 // Facebook Standard Post Caption (Direct Clickable Links)
-                fbPostText = `${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${bogoNotice}${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
+                fbPostText = `${bogoTopClickable}${captionIntro} for Wear OS! ⌚\n\n${hook}\n\n📥 Download on the Google Play Store:\n🔗 ${link}\n\n🔍 Explore more watch faces here:\nhttps://is.gd/NxAEME${weatherNotice}${realNotice}${feedbackNotice}\n\n#CreationCue #SamsungWatchFace #GalaxyWatch #Smartwatch #Samsung #WearableTech`;
             }
 
             // Build Reddit Post (calm, unhyped, zero battery mentions)
-            const matchedFace = (catalogFaces || []).find(f => f.id === currentFaceId || (f.title && f.title.toLowerCase() === displayName.toLowerCase()));
             const rawType = matchedFace && matchedFace.type ? matchedFace.type.charAt(0).toUpperCase() + matchedFace.type.slice(1) : '';
             const faceTypeLabel = rawType ? `${rawType} Watch Face` : 'Watch Face';
 
@@ -3782,14 +3825,16 @@
             const redditFeedbackNote = feedbackInviteActive
                 ? `\n\nIf you have any suggestions or requests for future updates, feel free to leave a comment.`
                 : '';
-            const redditBogoNote = (bogoPromoActive && !comingSoonActive)
-                ? `\n\n🎁 BOGO Promotion${bogoDateLabel}: Purchase ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for free at https://creationcue.web.app/bogo`
-                : '';
-            const redditExtras = `${redditBogoNote}${redditWeatherNote}${redditRealNote}${redditFeedbackNote}`;
+            const redditExtras = `${redditWeatherNote}${redditRealNote}${redditFeedbackNote}`;
 
             let effectiveRedditType = currentRedditPostType;
             if (comingSoonActive) effectiveRedditType = 'coming_soon';
             else if (couponsActive) effectiveRedditType = 'coupons';
+
+            const redditBogoEligible = !!(bogoPromoActive && (effectiveRedditType === 'paid' || effectiveRedditType === 'sale'));
+            const redditBogoTop = redditBogoEligible
+                ? `🎁 Buy 1 Get 1 Free${bogoDateLabel}: Purchase ${displayName} on Google Play, leave a review, and claim any other Creation Cue watch face for free at https://creationcue.web.app/bogo\n\n`
+                : '';
 
             let redditTitle = '';
             let redditBody = '';
@@ -3810,22 +3855,25 @@
                 redditTitle = `[Free] ${displayName} – 100% Free ${faceTypeLabel} for Wear OS (No coupons needed)`;
                 redditBody = `${displayName} is 100% free on Google Play—no promo codes or coupon links needed, you can download it directly from the store.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
             } else if (effectiveRedditType === 'sale') {
-                redditTitle = `[Sale] ${displayName} – ${faceTypeLabel} for Wear OS (${currentRedditSalePrice} limited-time discount)`;
-                redditBody = `${displayName} is currently on sale on Google Play for ${currentRedditSalePrice}.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
+                redditTitle = `[${redditBogoEligible ? 'Sale + BOGO' : 'Sale'}] ${displayName} – ${faceTypeLabel} for Wear OS (${currentRedditSalePrice} limited-time discount)`;
+                redditBody = `${redditBogoTop}${displayName} is currently on sale on Google Play for ${currentRedditSalePrice}.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
             } else if (effectiveRedditType === 'coupons') {
                 const cLink = couponsLink || 'https://...';
                 redditTitle = `[Coupons] ${displayName} – ${faceTypeLabel} for Wear OS`;
                 redditBody = `Sharing free promo codes for ${displayName} on Wear OS.\n\n${redditHook}${redditExtras}\n\n(Coupon & Google Play links are in the first comment below)`;
                 redditComment = `🎫 Claim a coupon here:\n${cLink}\n\n`;
             } else {
-                redditTitle = `[Paid] ${displayName} – ${faceTypeLabel} for Wear OS`;
-                redditBody = `${displayName} is now available on Google Play for Wear OS.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
+                redditTitle = `[${redditBogoEligible ? 'Paid + BOGO' : 'Paid'}] ${displayName} – ${faceTypeLabel} for Wear OS`;
+                redditBody = `${redditBogoTop}${displayName} is now available on Google Play for Wear OS.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
             }
 
             if (effectiveRedditType === 'coming_soon') {
                 // Dev link already added above
             } else if (effectiveRedditType !== 'coupons') {
                 redditComment = `📥 Download ${displayName}${effectiveRedditType === 'free' ? ' (100% Free)' : ''}:\n${link}\n\n`;
+                if (redditBogoEligible) {
+                    redditComment += `🎁 Buy 1 Get 1 Free${bogoDateLabel} – claim your free 2nd watch face after leaving a review:\nhttps://creationcue.web.app/bogo\n\n`;
+                }
             } else {
                 redditComment += `📥 Google Play:\n${link}\n\n`;
             }
