@@ -82,11 +82,12 @@ def clean_file(json_path, active_bogo_pkgs=None):
             pkg = extract_pkg(item)
             is_bogo_eligible = bool(pkg and pkg in active_bogo_pkgs)
             if is_bogo_eligible:
-                if item.get("badge_text") != "BOGO":
-                    print(f"--> Setting BOGO badge on {item.get('id')} ({pkg})")
-                    item["badge_text"] = "BOGO"
+                target_badge = "NEW • BOGO" if item.get("is_new") else "BOGO"
+                if item.get("badge_text") != target_badge:
+                    print(f"--> Setting '{target_badge}' badge on {item.get('id')} ({pkg})")
+                    item["badge_text"] = target_badge
                     changed = True
-            elif item.get("badge_text") == "BOGO":
+            elif item.get("badge_text") in ("BOGO", "NEW • BOGO"):
                 if item.get("is_new"):
                     print(f"--> Restoring NEW RELEASE badge on {item.get('id')} (BOGO ended)")
                     item["badge_text"] = "NEW RELEASE"
