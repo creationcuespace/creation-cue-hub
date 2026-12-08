@@ -142,6 +142,11 @@
                     </div>
                   </li>
                   <li><a href="${freeHref}" class="${active === 'free' ? 'active' : ''}" onclick="${freeClick}">Free Faces</a></li>
+                  <li id="nav-bogo-item" style="display:none;">
+                    <a href="/bogo" class="nav-link-blog ${active === 'bogo' ? 'active' : ''}" onclick="closeMobileMenu()">
+                      BOGO <span class="nav-badge-pill" style="background:rgba(16,185,129,0.16);color:#065f46;">FREE</span>
+                    </a>
+                  </li>
                   <li>
                     <a href="/blog.html" class="nav-link-blog ${active === 'blog' ? 'active' : ''}" onclick="closeMobileMenu()">
                       Blog <span class="nav-badge-pill">NEW</span>
@@ -236,6 +241,26 @@
       // Sync active theme state on render
       const savedTheme = localStorage.getItem('creationcue_theme') || 'auto';
       applyTheme(savedTheme);
+
+      // Show BOGO menu link only when BOGO promo is active & not expired
+      const showBogoIfActive = (cfg) => {
+        if (!cfg || !cfg.active) return;
+        const endDate = (cfg.endDate || '').trim();
+        if (endDate && new Date().toISOString().slice(0, 10) > endDate) return;
+        const item = this.querySelector('#nav-bogo-item');
+        if (item) item.style.display = '';
+      };
+      if (window._bogoConfig) {
+        showBogoIfActive(window._bogoConfig);
+      } else {
+        fetch('https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app/bogo_config.json')
+          .then(r => r.ok ? r.json() : null)
+          .then(cfg => {
+            if (cfg) window._bogoConfig = cfg;
+            showBogoIfActive(cfg);
+          })
+          .catch(() => {});
+      }
     }
   }
 
