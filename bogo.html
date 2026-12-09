@@ -437,14 +437,16 @@
       document.getElementById('error-msg').style.display = 'none';
     }
 
-    // Load watch faces from manager.json and bogo_config from Firebase
+    // Load watch faces from manager.json, bogo_config, and promotions stock from Firebase
     Promise.all([
       fetch('/manager.json').then(function(res) { return res.json(); }),
-      db.ref('bogo_config').once('value').then(function(snap) { return snap.val(); }).catch(function() { return null; })
+      db.ref('bogo_config').once('value').then(function(snap) { return snap.val(); }).catch(function() { return null; }),
+      db.ref('promotions').once('value').then(function(snap) { return snap.val(); }).catch(function() { return null; })
     ])
       .then(function(results) {
         var data = results[0];
         var bogoConfig = results[1];
+        var promotionsData = results[2];
 
         var now = new Date();
         var todayStr = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
@@ -490,8 +492,29 @@
           eligibleBanner.style.display = 'block';
         }
 
+        var desiredFacesList = facesList;
+        if (promotionsData && typeof promotionsData === 'object') {
+          var inStockFaces = facesList.filter(function(f) {
+            var pkg = (f.pkg || '').toLowerCase();
+            var title = (f.title || '').toLowerCase();
+            var bestRemaining = 0;
+            Object.keys(promotionsData).forEach(function(promoId) {
+              var p = promotionsData[promoId] && promotionsData[promoId].public;
+              if (!p) return;
+              var link = (p.storeLink || '').toLowerCase();
+              var name = (p.name || '').toLowerCase();
+              if ((pkg && link.indexOf(pkg) !== -1) || (title && name.indexOf(title) !== -1)) {
+                var rem = Math.max(0, (p.totalCoupons || 0) - (p.claimedCount || 0));
+                if (rem > bestRemaining) bestRemaining = rem;
+              }
+            });
+            return bestRemaining > 0;
+          });
+          if (inStockFaces.length > 0) desiredFacesList = inStockFaces;
+        }
+
         setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected', purchasedFacesList);
-        setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected', facesList);
+        setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected', desiredFacesList);
 
         if (purchasedFacesList.length === 1) {
           var onlyFace = purchasedFacesList[0];
