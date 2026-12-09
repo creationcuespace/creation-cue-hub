@@ -473,7 +473,8 @@
             return {
               title: item.title || item.name,
               pkg: pkg,
-              img: item.image_url || ''
+              img: item.image_url || '',
+              isFree: !!(item.is_free || (item.badge_text && String(item.badge_text).toUpperCase().indexOf('FREE') !== -1))
             };
           })
           .filter(Boolean)
@@ -492,26 +493,7 @@
           eligibleBanner.style.display = 'block';
         }
 
-        var desiredFacesList = facesList;
-        if (promotionsData && typeof promotionsData === 'object') {
-          var inStockFaces = facesList.filter(function(f) {
-            var pkg = (f.pkg || '').toLowerCase();
-            var title = (f.title || '').toLowerCase();
-            var bestRemaining = 0;
-            Object.keys(promotionsData).forEach(function(promoId) {
-              var p = promotionsData[promoId] && promotionsData[promoId].public;
-              if (!p) return;
-              var link = (p.storeLink || '').toLowerCase();
-              var name = (p.name || '').toLowerCase();
-              if ((pkg && link.indexOf(pkg) !== -1) || (title && name.indexOf(title) !== -1)) {
-                var rem = Math.max(0, (p.totalCoupons || 0) - (p.claimedCount || 0));
-                if (rem > bestRemaining) bestRemaining = rem;
-              }
-            });
-            return bestRemaining > 0;
-          });
-          if (inStockFaces.length > 0) desiredFacesList = inStockFaces;
-        }
+        var desiredFacesList = facesList.filter(function(f) { return !f.isFree; });
 
         setupFacePicker('purchased-face-search', 'purchased-face', 'purchased-face-list', 'purchased-face-selected', purchasedFacesList);
         setupFacePicker('desired-face-search', 'desired-face', 'desired-face-list', 'desired-face-selected', desiredFacesList);
