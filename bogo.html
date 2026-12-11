@@ -658,15 +658,10 @@
       var subscribeChecked = document.getElementById('bogo-subscribe') && document.getElementById('bogo-subscribe').checked;
       if (subscribeChecked && typeof firebase !== 'undefined' && firebase.database) {
         var subKey = email.toLowerCase().replace(/\./g, ',').replace(/[#$\[\]\/]/g, '_');
-        var subRef = firebase.database().ref('newsletter_subscribers/' + subKey);
-        subRef.once('value').then(function(snap) {
-          if (!snap.exists()) {
-            subRef.set({
-              email: email.toLowerCase(),
-              source: 'bogo',
-              subscribedAt: new Date().toISOString()
-            });
-          }
+        firebase.database().ref('newsletter_subscribers/' + subKey).update({
+          email: email.toLowerCase(),
+          source: 'bogo',
+          subscribedAt: new Date().toISOString()
         }).catch(function() {});
       }
 
