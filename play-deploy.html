@@ -1844,8 +1844,54 @@
         </div>
     </div>
 
+    <!-- Copyable Alert / Error Modal (replaces native uncopyable browser alert) -->
+    <div id="copyable-alert-modal" onclick="if(event.target===this) closeCopyableAlert()" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); z-index: 100002; align-items: center; justify-content: center; padding: 20px;">
+        <div style="background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; max-width: 640px; width: 100%; padding: 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.65); display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                <h3 id="copyable-alert-title" style="margin: 0; font-size: 16px; color: var(--primary); font-family: var(--font-display);">Notice</h3>
+                <button onclick="closeCopyableAlert()" style="background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; line-height: 1;">×</button>
+            </div>
+            <pre id="copyable-alert-body" style="margin: 0; padding: 12px; background: rgba(0,0,0,0.45); border: 1px solid var(--border-color); border-radius: 8px; color: #f1f5f9; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 55vh; overflow-y: auto; user-select: text; -webkit-user-select: text;"></pre>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="copyAlertModalText()" style="display: inline-flex; align-items: center; gap: 6px;">
+                    <span>📋 Copy Message</span>
+                </button>
+                <button class="btn" onclick="closeCopyableAlert()">OK</button>
+            </div>
+        </div>
+    </div>
+
 
     <script>
+        // Replace native uncopyable browser alert() with selectable & copyable modal
+        function showCopyableAlert(message, title) {
+            const modal = document.getElementById('copyable-alert-modal');
+            const titleEl = document.getElementById('copyable-alert-title');
+            const bodyEl = document.getElementById('copyable-alert-body');
+            if (!modal || !bodyEl) return;
+            const msgStr = (message === undefined || message === null) ? '' : String(message);
+            if (titleEl) {
+                titleEl.textContent = title || (/error|failed/i.test(msgStr) ? '⚠️ Error Details' : 'Notice');
+            }
+            bodyEl.textContent = msgStr;
+            modal.style.display = 'flex';
+        }
+        function closeCopyableAlert() {
+            const modal = document.getElementById('copyable-alert-modal');
+            if (modal) modal.style.display = 'none';
+        }
+        function copyAlertModalText() {
+            const bodyEl = document.getElementById('copyable-alert-body');
+            if (!bodyEl) return;
+            navigator.clipboard.writeText(bodyEl.textContent || '').then(() => {
+                if (typeof showToast === 'function') showToast('Message copied to clipboard!');
+            }).catch(() => {});
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCopyableAlert();
+        });
+        window.alert = (msg) => showCopyableAlert(msg);
+
         // Firebase Config
         const firebaseConfig = {
             apiKey: "AIzaSyChVB2KnOSbOjC4DbFT9427n6F5CQIbY1A",
