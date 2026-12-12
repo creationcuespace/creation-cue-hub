@@ -3636,10 +3636,11 @@ INSTRUCTIONS:
             if (progressText) progressText.textContent = `Building CUE${num} (v${vc})...`;
             if (progressDetail) progressDetail.textContent = 'Generating mipmaps & preview, compiling release bundle and signing with Key0...';
 
+            const faceType = (typeof getDetectedFaceType === 'function') ? getDetectedFaceType() : 'digital';
             fetch('http://127.0.0.1:8765/api/create-companion', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ faceNumber: num, versionCode: vc })
+                body: JSON.stringify({ faceNumber: num, versionCode: vc, faceType: faceType })
             })
             .then(res => res.json())
             .then(data => {
