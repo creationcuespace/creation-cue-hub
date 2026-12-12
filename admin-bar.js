@@ -23,7 +23,8 @@
     '/watch-recorder', '/watch-recorder.html',
     '/live', '/live.html',
     '/promo-details', '/promo-details.html',
-    '/tax', '/tax.html'
+    '/tax', '/tax.html',
+    '/watchface-explainer', '/watchface-explainer/', '/watchface-explainer/index.html'
   ];
 
   const MAIN_ORIGIN = 'https://creationcue.web.app';
@@ -159,6 +160,19 @@
       activeBg: 'rgba(163, 230, 53, 0.35)',
       icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
       slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>'
+    },
+    {
+      id: 'explainer',
+      label: 'Explainer',
+      href: 'https://creationcue.web.app/watchface-explainer',
+      target: '_blank',
+      color: '#22d3ee',
+      bg: 'rgba(34, 211, 238, 0.14)',
+      border: 'rgba(34, 211, 238, 0.32)',
+      hoverBg: 'rgba(34, 211, 238, 0.25)',
+      activeBg: 'rgba(34, 211, 238, 0.35)',
+      icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="3" x2="12" y2="8"></line></svg>',
+      slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="3" x2="12" y2="8"></line></svg>'
     },
     {
       id: 'play-store',
@@ -1313,7 +1327,7 @@
     renderPromoPlaybook();
     setupAuth();
     handleUrlParams();
-    console.log('[Creation Cue] Admin Bar v2.5 loaded');
+    console.log('[Creation Cue] Admin Bar v2.6 loaded');
   }
 
   if (document.readyState === 'loading') {
