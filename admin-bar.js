@@ -194,6 +194,73 @@
 
   window.ADMIN_MENU_CONFIG = ADMIN_MENU_CONFIG;
 
+  const MENU_ORDER_STORAGE_KEY = 'cc_admin_menu_order';
+
+  function getSavedMenuOrder() {
+    try {
+      const raw = localStorage.getItem(MENU_ORDER_STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getOrderedMenuItems() {
+    const savedOrder = getSavedMenuOrder();
+    if (!savedOrder || savedOrder.length === 0) return ADMIN_MENU_CONFIG.slice();
+    const byId = {};
+    ADMIN_MENU_CONFIG.forEach(function (item) { byId[item.id] = item; });
+    const ordered = [];
+    const seen = {};
+    savedOrder.forEach(function (id) {
+      if (byId[id] && !seen[id]) {
+        ordered.push(byId[id]);
+        seen[id] = true;
+      }
+    });
+    ADMIN_MENU_CONFIG.forEach(function (item) {
+      if (!seen[item.id]) ordered.push(item);
+    });
+    return ordered;
+  }
+
+  function saveMenuOrder(ids, syncToDb) {
+    if (!Array.isArray(ids) || ids.length === 0) return;
+    try {
+      localStorage.setItem(MENU_ORDER_STORAGE_KEY, JSON.stringify(ids));
+    } catch (e) {}
+    if (syncToDb !== false && window.firebase && firebase.database && firebase.apps && firebase.apps.length) {
+      try {
+        firebase.database().ref('admin_menu_order').set(ids).catch(function (err) {
+          console.warn('Admin menu order DB sync failed:', err);
+        });
+      } catch (e) {}
+    }
+  }
+
+  function applyMenuOrderToDom(ids) {
+    const scrollContainer = document.getElementById('admin-bar-scroll-links');
+    if (scrollContainer && Array.isArray(ids)) {
+      const linkMap = {};
+      scrollContainer.querySelectorAll('a.admin-bar-link[data-menu-id]').forEach(function (a) {
+        linkMap[a.getAttribute('data-menu-id')] = a;
+      });
+      const seen = {};
+      ids.forEach(function (id) {
+        if (linkMap[id] && !seen[id]) {
+          scrollContainer.appendChild(linkMap[id]);
+          seen[id] = true;
+        }
+      });
+      Object.keys(linkMap).forEach(function (id) {
+        if (!seen[id]) scrollContainer.appendChild(linkMap[id]);
+      });
+    }
+    syncSlideDrawer();
+  }
+
   function isUserAdmin(user) {
     if (!user) return false;
     const email = (user.email || '').toLowerCase();
@@ -445,6 +512,17 @@
         color: var(--tab-color);
         font-weight: 700;
         box-shadow: 0 0 10px var(--tab-border);
+      }
+      .admin-bar-links a.dragging {
+        opacity: 0.4;
+        transform: scale(0.96);
+        cursor: grabbing !important;
+      }
+      .admin-bar-links a.drag-over-left {
+        box-shadow: -3px 0 0 0 #f5c518, 0 0 8px rgba(245, 197, 24, 0.35) !important;
+      }
+      .admin-bar-links a.drag-over-right {
+        box-shadow: 3px 0 0 0 #f5c518, 0 0 8px rgba(245, 197, 24, 0.35) !important;
       }
 
       .admin-bar-right {
@@ -783,17 +861,17 @@
     }
 
     // Build bar inner HTML
-    const navLinksHtml = ADMIN_MENU_CONFIG.map(function (item) {
+    const navLinksHtml = getOrderedMenuItems().map(function (item) {
       const activeClass = isCurrentPath(item.href) ? ' active' : '';
       const target = getLinkTarget(item);
       const targetAttr = target ? ` target="${target}" rel="noopener noreferrer"` : '';
       const href = resolveHref(item.href);
       const styleAttr = `style="--tab-color:${item.color}; --tab-bg:${item.bg}; --tab-border:${item.border}; --tab-hover-bg:${item.hoverBg}; --tab-active-bg:${item.activeBg};"`;
-      const titleAttr = item.title ? ` title="${item.title}" aria-label="${item.title}"` : ` title="${item.label}"`;
+      const titleAttr = item.title ? ` title="${item.title}" aria-label="${item.title}"` : ` title="${item.label} (Drag to reorder)"`;
       const iconOnlyClass = item.iconOnly ? ' icon-only' : '';
       const labelHtml = item.iconOnly ? '' : `<span>${item.label}</span>`;
       return `
-        <a href="${href}" class="admin-bar-link${iconOnlyClass}${activeClass}"${targetAttr} ${styleAttr}${titleAttr}>
+        <a href="${href}" data-menu-id="${item.id}" draggable="true" class="admin-bar-link${iconOnlyClass}${activeClass}"${targetAttr} ${styleAttr}${titleAttr}>
           ${item.icon}
           ${labelHtml}
         </a>
@@ -907,9 +985,93 @@
     `;
 
     setupScrollControls(bar);
+    setupDragReorder(bar);
 
     // Also synchronize sliding side drawer (.app-slide-links) if present on the page
     syncSlideDrawer();
+  }
+
+  // Drag-and-drop reordering for desktop menu tabs
+  function setupDragReorder(bar) {
+    const scrollContainer = bar.querySelector('#admin-bar-scroll-links');
+    if (!scrollContainer) return;
+
+    let draggedEl = null;
+    let justDragged = false;
+
+    function clearDropIndicators() {
+      scrollContainer.querySelectorAll('.drag-over-left, .drag-over-right').forEach(function (el) {
+        el.classList.remove('drag-over-left', 'drag-over-right');
+      });
+    }
+
+    scrollContainer.addEventListener('dragstart', function (e) {
+      const link = e.target.closest('a.admin-bar-link');
+      if (!link) return;
+      draggedEl = link;
+      justDragged = true;
+      link.classList.add('dragging');
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', link.getAttribute('data-menu-id') || '');
+      }
+    });
+
+    scrollContainer.addEventListener('dragover', function (e) {
+      if (!draggedEl) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+
+      const targetLink = e.target.closest('a.admin-bar-link');
+      clearDropIndicators();
+      if (!targetLink || targetLink === draggedEl) return;
+
+      const rect = targetLink.getBoundingClientRect();
+      const isLeftHalf = (e.clientX - rect.left) < (rect.width / 2);
+      targetLink.classList.add(isLeftHalf ? 'drag-over-left' : 'drag-over-right');
+    });
+
+    scrollContainer.addEventListener('dragleave', function (e) {
+      if (!scrollContainer.contains(e.relatedTarget)) {
+        clearDropIndicators();
+      }
+    });
+
+    scrollContainer.addEventListener('drop', function (e) {
+      if (!draggedEl) return;
+      e.preventDefault();
+      const targetLink = e.target.closest('a.admin-bar-link');
+      clearDropIndicators();
+
+      if (targetLink && targetLink !== draggedEl) {
+        const rect = targetLink.getBoundingClientRect();
+        const isLeftHalf = (e.clientX - rect.left) < (rect.width / 2);
+        if (isLeftHalf) {
+          scrollContainer.insertBefore(draggedEl, targetLink);
+        } else {
+          scrollContainer.insertBefore(draggedEl, targetLink.nextSibling);
+        }
+
+        const newOrder = Array.from(scrollContainer.querySelectorAll('a.admin-bar-link[data-menu-id]'))
+          .map(function (a) { return a.getAttribute('data-menu-id'); });
+        saveMenuOrder(newOrder, true);
+        syncSlideDrawer();
+      }
+    });
+
+    scrollContainer.addEventListener('dragend', function () {
+      if (draggedEl) draggedEl.classList.remove('dragging');
+      draggedEl = null;
+      clearDropIndicators();
+      setTimeout(function () { justDragged = false; }, 200);
+    });
+
+    scrollContainer.addEventListener('click', function (e) {
+      if (justDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
   }
 
   // Setup horizontal wheel scroll, arrow buttons, and active tab auto-scrolling
@@ -1051,7 +1213,7 @@
     if (!slideContainers || slideContainers.length === 0) return;
 
     slideContainers.forEach(function (container) {
-      container.innerHTML = ADMIN_MENU_CONFIG.map(function (item) {
+      container.innerHTML = getOrderedMenuItems().map(function (item) {
         const activeClass = isCurrentPath(item.href) ? ' active' : '';
         const target = getLinkTarget(item);
         const targetAttr = target ? ` target="${target}" rel="noopener noreferrer"` : '';
@@ -1209,6 +1371,22 @@
           });
         });
       }
+
+      // Synced custom menu order across devices & origins
+      if (!window._adminMenuOrderListenerStarted) {
+        window._adminMenuOrderListenerStarted = true;
+        db.ref('admin_menu_order').on('value', function (snap) {
+          if (snap.exists() && Array.isArray(snap.val())) {
+            const remoteOrder = snap.val();
+            const currentRaw = localStorage.getItem(MENU_ORDER_STORAGE_KEY);
+            const remoteRaw = JSON.stringify(remoteOrder);
+            if (currentRaw !== remoteRaw) {
+              saveMenuOrder(remoteOrder, false);
+              applyMenuOrderToDom(remoteOrder);
+            }
+          }
+        });
+      }
     } catch (e) {
       console.warn("Admin bar DB listener skipped:", e);
     }
@@ -1327,7 +1505,7 @@
     renderPromoPlaybook();
     setupAuth();
     handleUrlParams();
-    console.log('[Creation Cue] Admin Bar v2.6 loaded');
+    console.log('[Creation Cue] Admin Bar v2.7 loaded');
   }
 
   if (document.readyState === 'loading') {
