@@ -3655,6 +3655,10 @@ INSTRUCTIONS:
                             filesDiv.innerHTML = `
                                 <div>📁 ${data.playstoreFile}</div>
                                 <div>📁 ${data.liveCompanionFile}</div>
+                                <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                                    <span>🛠️ Android Studio Project: <b id="companion-studio-path" style="color: #64b5f6;">D:\\complicationBEST\\creation.V6</b></span>
+                                    <button class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 10.5px; height: auto;" onclick="copyText('companion-studio-path', 'Android Studio Project Path')">Copy</button>
+                                </div>
                                 <div style="margin-top: 4px; color: var(--primary);">Size: ${(data.fileSize / 1024 / 1024).toFixed(2)} MB • VersionCode: ${data.versionCode}</div>
                             `;
                         }
