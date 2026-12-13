@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-12-12T18:10:37.377Z",
+  "lastUpdated": "2026-12-13T03:18:29.085Z",
   "reviews": [
+    {
+      "reviewId": "aec32272-78fb-4f52-bf65-97a5c18af08e",
+      "packageName": "com.creation.cue164watchface",
+      "title": "Hybrid Watch Face CUE164",
+      "wfId": "cue164",
+      "authorName": "Matys Matys",
+      "starRating": 3,
+      "reviewerLanguage": "pl",
+      "deviceMetadata": "q6q (Galaxy Z Fold6)",
+      "topics": [
+        "Hardware"
+      ],
+      "text": "\tTarcza bardzo ładna, niestety nie można przeprowić personalizacji z pozycji zegarka bo nie widzi tarczy trzeba personalizować z pozycji aplikacji wearable, czy można wyłączyć \"LUNA\"? No przez aplikację samsung wearable nie widzę takiej opcji",
+      "hasDeveloperReply": true,
+      "developerReplyText": "Hi Matys, after a long press, select Customize. It should work like on any other watch face. Moon phase can't be disabled, but I will consider adding this option. For any questions or problems, please contact support.",
+      "developerReplyTime": "2026-12-12T22:13:07.000Z",
+      "lastModified": "2026-12-12T21:44:22.000Z"
+    },
     {
       "reviewId": "cc70090f-4790-408c-9f8d-aa3f2450b1c5",
       "packageName": "com.creation.cue181watchface",
