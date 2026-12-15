@@ -1,7 +1,18 @@
 {
-  "lastUpdated": "2026-11-26T15:59:30.000Z",
+  "lastUpdated": "2026-12-15T10:17:00.000Z",
   "note": "Tracks scheduled, active, and completed Google Play sales and enforces the 30-day Google Play sale cooldown rule.",
   "sales": [
+    {
+      "id": "cue003",
+      "title": "CUE003",
+      "packageName": "com.creation.cue003watchface",
+      "salePriceEur": 0,
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-17",
+      "type": "48-Hour Free Sale (100% OFF)",
+      "status": "Scheduled",
+      "cooldownUntil": "2027-01-16"
+    },
     {
       "id": "cue140",
       "title": "CUE140",
