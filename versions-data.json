@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T03:18:43.769Z",
+  "lastUpdated": "2026-12-15T23:03:35.784Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -491,11 +491,11 @@
     },
     {
       "date": "2026-12-15",
-      "timestamp": "2026-12-15T03:18:43.769Z",
+      "timestamp": "2026-12-15T23:03:35.784Z",
       "avgRating": 4.49,
       "weightedAvg": 4.49,
       "ratedCount": 31,
-      "totalWeight": 4139
+      "totalWeight": 4143
     }
   ],
   "results": [
@@ -555,7 +555,13 @@
       "wearRollout": "100%",
       "wearNotes": "▸Steps and distance can now be replaced with a custom complication.\n▸Additional color themes added.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -586,7 +592,13 @@
       "wearRollout": "100%",
       "wearNotes": "What's New:\n🌐 Multilingual Support Added!\nThe watch face now dynamically supports localized elements in the following languages, in addition to English:\n\n• German (Germany, Austria, Switzerland, Liechtenstein, Luxembourg, Belgium)\n• Spanish (Spain, Mexico, US & Latin America)\n• Italian (Italy, Switzerland, San Marino, Vatican City)\n• Greek (Greece, Cyprus)\n• French (France, Canada, Belgium, Switzerland, Luxembourg, Haiti & regional locales)",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 11,
@@ -649,7 +661,12 @@
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
         "en-GB",
-        "de-DE"
+        "de-DE",
+        "en-US",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -681,7 +698,12 @@
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
         "en-GB",
-        "de-DE"
+        "de-DE",
+        "en-US",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -956,7 +978,11 @@
       "storeLanguages": [
         "en-GB",
         "de-DE",
-        "ko-KR"
+        "ko-KR",
+        "en-US",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1430,7 +1456,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1646,7 +1678,7 @@
     {
       "id": "cue144",
       "title": "CUE144",
-      "playStoreTitle": "Digital Watch Face CUE144",
+      "playStoreTitle": "CUE144",
       "packageName": "com.creation.cue144watchface",
       "companionVersion": "Android 16 API & Design Update (v10000008)",
       "companionStatus": "completed",
@@ -1662,8 +1694,8 @@
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000008,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "500+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": 4.9,
       "ratingCount": "21",
       "ratingsByCountry": {
@@ -1721,7 +1753,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 8,
@@ -1890,7 +1928,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "50K+",
       "rating": 4.6,
-      "ratingCount": "454",
+      "ratingCount": "455",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.5,
@@ -2429,7 +2467,10 @@
         "en-GB",
         "de-DE",
         "pl-PL",
-        "ko-KR"
+        "ko-KR",
+        "en-US",
+        "it-IT",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2596,7 +2637,8 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US"
       ],
       "testingTracks": [
         {
@@ -2815,7 +2857,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "5K+",
       "rating": 4.5,
-      "ratingCount": "60",
+      "ratingCount": "61",
       "ratingsByCountry": {
         "US": 4.5
       },
@@ -3419,7 +3461,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "50K+",
       "rating": 4.3,
-      "ratingCount": "667",
+      "ratingCount": "666",
       "ratingsByCountry": {
         "US": 4.3,
         "GB": 4.4,
@@ -4002,7 +4044,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "50K+",
       "rating": 4.2,
-      "ratingCount": "477",
+      "ratingCount": "478",
       "ratingsByCountry": {
         "US": 4.2,
         "GB": 4.7,
@@ -4607,7 +4649,7 @@
       "lastUpdatedDate": "Nov 10, 2026",
       "downloads": "10K+",
       "rating": 4.6,
-      "ratingCount": "394",
+      "ratingCount": "396",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.6,
@@ -4700,7 +4742,13 @@
       "wearRollout": "100%",
       "wearNotes": "• Fixed missing minus (-) and degree (°) symbols in the font so negative temperatures display properly.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -4740,7 +4788,13 @@
       "wearRollout": "100%",
       "wearNotes": "None",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 3,
