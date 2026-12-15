@@ -3004,13 +3004,14 @@
                 const face = catalogFaces.find(f => f.id === activeSale.id);
                 if (face) {
                     const isFreeSale = Number(activeSale.salePriceEur) === 0;
+                    const is24h = activeSale.startDate === activeSale.endDate;
                     const priceLabel = isFreeSale ? 'FREE' : `€${Number(activeSale.salePriceEur ?? 0.49).toFixed(2)}`;
                     suggestions.push({
                         faceId: face.id,
                         type: isFreeSale ? 'free' : 'sale',
                         salePrice: priceLabel,
                         sub: 'GalaxyWatchFace',
-                        tag: isFreeSale ? 'Free 48H' : 'Sale',
+                        tag: isFreeSale ? (is24h ? 'Free 24H' : 'Free Sale') : 'Sale',
                         tagClass: isFreeSale ? 'chip-tag-free' : 'chip-tag-sale',
                         label: `${face.title} (${priceLabel} Sale ends ${activeSale.endDate})`
                     });
