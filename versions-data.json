@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T23:03:35.784Z",
+  "lastUpdated": "2026-12-16T03:18:49.590Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -496,6 +496,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 31,
       "totalWeight": 4143
+    },
+    {
+      "date": "2026-12-16",
+      "timestamp": "2026-12-16T03:18:49.590Z",
+      "avgRating": 4.49,
+      "weightedAvg": 4.49,
+      "ratedCount": 31,
+      "totalWeight": 4143
     }
   ],
   "results": [
@@ -513,7 +521,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -1678,7 +1692,7 @@
     {
       "id": "cue144",
       "title": "CUE144",
-      "playStoreTitle": "CUE144",
+      "playStoreTitle": "Digital Watch Face CUE144",
       "packageName": "com.creation.cue144watchface",
       "companionVersion": "Android 16 API & Design Update (v10000008)",
       "companionStatus": "completed",
@@ -1694,8 +1708,8 @@
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000008,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "500+",
       "rating": 4.9,
       "ratingCount": "21",
       "ratingsByCountry": {
@@ -2293,7 +2307,7 @@
     {
       "id": "cue125",
       "title": "CUE125",
-      "playStoreTitle": "Digital Watch Face CUE125",
+      "playStoreTitle": "CUE125",
       "packageName": "com.creation.cue125watchface",
       "companionVersion": "Android 16 API & Design Update (v10000010)",
       "companionStatus": "completed",
@@ -2318,8 +2332,8 @@
       ],
       "bundleCount": 12,
       "latestBundleVersionCode": 10000010,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -2638,7 +2652,12 @@
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
         "en-GB",
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3530,7 +3549,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -4711,7 +4735,13 @@
       "wearRollout": "100%",
       "wearNotes": "None",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 3,
