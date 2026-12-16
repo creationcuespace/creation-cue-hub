@@ -1265,7 +1265,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-full);
       padding: 6px 14px;
-      width: 240px;
+      width: 220px;
     }
     .catalog-search-box input {
       border: none;
@@ -1275,6 +1275,84 @@
       font-size: 13px;
       color: var(--text);
       width: 100%;
+    }
+    .catalog-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .catalog-sort-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 12px center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 7px 32px 7px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .catalog-sort-select:hover,
+    .catalog-sort-select:focus {
+      border-color: var(--text-muted);
+    }
+
+    /* Compatibility Strip */
+    .compat-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .compat-strip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .compat-strip-label svg {
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .compat-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .compat-item {
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .compat-dot {
+      color: var(--text-light);
+      user-select: none;
+    }
+    .compat-os-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      background: var(--eyebrow-bg);
+      color: var(--eyebrow-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     /* Watch Face Grid */
@@ -1361,6 +1439,29 @@
     .card-badge.free {
       background: var(--green);
       color: #fff;
+    }
+    .card-price-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .card-price-badge.is-free {
+      background: var(--green);
+      color: #fff;
+    }
+    .card-price-badge.is-paid {
+      background: rgba(18, 18, 20, 0.78);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .watch-card-title {
@@ -3666,7 +3767,25 @@
         </div>
       </div>
 
-      <!-- TOOLBAR (FILTERS & SEARCH - STICKY) -->
+      <!-- COMPATIBILITY STRIP -->
+      <div class="compat-strip" aria-label="Wear OS Compatibility">
+        <span class="compat-strip-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Compatible with
+        </span>
+        <div class="compat-items">
+          <span class="compat-item">Galaxy Watch 4–8 &amp; Ultra</span>
+          <span class="compat-dot" aria-hidden="true">•</span>
+          <span class="compat-item">Pixel Watch 1–3</span>
+          <span class="compat-dot" aria-hidden="true">•</span>
+          <span class="compat-item">OnePlus Watch</span>
+          <span class="compat-dot" aria-hidden="true">•</span>
+          <span class="compat-item">Xiaomi Watch</span>
+          <span class="compat-os-pill">Wear OS 4 / 5 / 6+</span>
+        </div>
+      </div>
+
+      <!-- TOOLBAR (FILTERS, SORT & SEARCH - STICKY) -->
       <div class="catalog-toolbar" id="catalog-toolbar">
         <div class="filter-pills" id="catalog-filter-pills">
           <button class="filter-pill active" data-filter="ALL" onclick="filterBy('ALL')">
@@ -3698,9 +3817,16 @@
           </button>
         </div>
 
-        <div class="catalog-search-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input type="text" id="search-input" placeholder="Search watch face..." oninput="handleSearch(this.value)">
+        <div class="catalog-toolbar-right">
+          <select id="catalog-sort" class="catalog-sort-select" aria-label="Sort watch faces" onchange="handleSort(this.value)">
+            <option value="newest">Sort: Newest</option>
+            <option value="popular">Sort: Most Popular</option>
+            <option value="az">Sort: A–Z</option>
+          </select>
+          <div class="catalog-search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search watch face..." oninput="handleSearch(this.value)">
+          </div>
         </div>
       </div>
 
@@ -4743,8 +4869,16 @@
       }
     }
 
+    let currentSort = 'newest';
+
     function handleSearch(val) {
       searchQuery = (val || '').toLowerCase().trim();
+      currentPage = 1;
+      applyFilters();
+    }
+
+    function handleSort(val) {
+      currentSort = val || 'newest';
       currentPage = 1;
       applyFilters();
     }
@@ -4792,6 +4926,21 @@
         return matchesTab && matchesSearch;
       });
 
+      if (currentSort === 'popular') {
+        filteredWatchFaces.sort((a, b) => {
+          const scoreOf = (item) => {
+            const bText = (item.badge_text || '').toUpperCase();
+            let s = 0;
+            if (item.is_featured || bText.includes('HOT') || bText.includes('PRO')) s += 3;
+            if (item.is_free || bText.includes('FREE')) s += 1;
+            return s;
+          };
+          return scoreOf(b) - scoreOf(a);
+        });
+      } else if (currentSort === 'az') {
+        filteredWatchFaces.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+      }
+
       renderInitialGrid();
     }
 
@@ -4800,9 +4949,14 @@
     // --------------------------------------------------------
     function createCardElement(f, staggerIndex) {
       const badge = f.badge_text || '';
-      const isFree = f.is_free || badge.includes('FREE');
-      const badgeClass = isFree ? 'card-badge free' : 'card-badge';
-      const displayBadge = isFree ? '🎀 FREE' : (badge || (f.type || '').toUpperCase());
+      const isFree = f.is_free || badge.toUpperCase().includes('FREE');
+      const badgeClass = 'card-badge';
+      const displayBadge = (isFree && badge.toUpperCase().includes('FREE'))
+        ? (f.type || '').toUpperCase()
+        : (badge || (f.type || '').toUpperCase());
+      const priceBadgeHtml = isFree
+        ? '<span class="card-price-badge is-free">FREE</span>'
+        : '<span class="card-price-badge is-paid">PAID</span>';
 
       const playLink = f.play_store_url ? f.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0] : 'https://play.google.com/store/apps/dev?id=7609098870161748513';
       const rawImg = f.image_url || `images/${f.id}.png`;
@@ -4817,6 +4971,7 @@
       card.innerHTML = `
         <div class="watch-card-media" onclick="openModal('${f.id}')">
           ${displayBadge ? `<span class="${badgeClass}">${displayBadge}</span>` : ''}
+          ${priceBadgeHtml}
           <img src="${optimizedImg}" loading="lazy" decoding="async" width="340" height="340" alt="${f.title}" onerror="this.src='${rawImg}'">
         </div>
         <h3 class="watch-card-title">${f.title}</h3>
