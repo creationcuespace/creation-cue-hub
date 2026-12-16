@@ -1464,7 +1464,7 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 Copy
                             </button>
-                            <input type="text" id="out-policy-link" class="output-short-input" value="https://creationcue.web.app/privacy" oninput="saveDeployState()">
+                            <input type="text" id="out-policy-link" class="output-short-input" value="https://creationcue.com/privacy" oninput="saveDeployState()">
                         </div>
                     </div>
 
@@ -1500,7 +1500,7 @@
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                                 Copy
                             </button>
-                            <input type="text" id="out-website-link" class="output-short-input" value="https://creationcue.web.app" oninput="saveDeployState()">
+                            <input type="text" id="out-website-link" class="output-short-input" value="https://creationcue.com" oninput="saveDeployState()">
                         </div>
                     </div>
                 </div>
@@ -2021,10 +2021,10 @@
                 longDesc: document.getElementById('out-long-desc') ? document.getElementById('out-long-desc').value : '',
                 longDescAi: document.getElementById('out-long-desc-ai') ? document.getElementById('out-long-desc-ai').value : '',
                 appTitle: document.getElementById('out-app-title') ? document.getElementById('out-app-title').value : '',
-                policyLink: document.getElementById('out-policy-link') ? document.getElementById('out-policy-link').value : 'https://creationcue.web.app/privacy',
+                policyLink: document.getElementById('out-policy-link') ? document.getElementById('out-policy-link').value : 'https://creationcue.com/privacy',
                 healthDecl: document.getElementById('out-health-decl') ? document.getElementById('out-health-decl').value : 'This Watch Face shows real-time activity data (BPM and Steps) sourced from Wear OS sensors.',
                 supportEmail: document.getElementById('out-support-email') ? document.getElementById('out-support-email').value : 'creationcuespace@gmail.com',
-                websiteLink: document.getElementById('out-website-link') ? document.getElementById('out-website-link').value : 'https://creationcue.web.app',
+                websiteLink: document.getElementById('out-website-link') ? document.getElementById('out-website-link').value : 'https://creationcue.com',
                 launchStrategy: document.getElementById('out-launch-strategy') ? document.getElementById('out-launch-strategy').value : '',
                 companionVersionCode: document.getElementById('companion-version-code') ? document.getElementById('companion-version-code').value : '2',
                 publishDescription: document.getElementById('publish-description') ? document.getElementById('publish-description').value : '',
@@ -2175,7 +2175,7 @@
                 const outPolicy = document.getElementById('out-policy-link');
                 if (outPolicy && savedState.policyLink !== undefined) {
                     if (savedState.policyLink.includes('privacy.html') || savedState.policyLink.includes('github.io')) {
-                        outPolicy.value = 'https://creationcue.web.app/privacy';
+                        outPolicy.value = 'https://creationcue.com/privacy';
                     } else {
                         outPolicy.value = savedState.policyLink;
                     }
@@ -2188,7 +2188,7 @@
                 if (outWebsite) {
                     outWebsite.value = (savedState.websiteLink !== undefined && savedState.websiteLink !== '')
                         ? savedState.websiteLink
-                        : 'https://creationcue.web.app';
+                        : 'https://creationcue.com';
                 }
 
                 if (typeof syncConsoleStoreListing === 'function') {

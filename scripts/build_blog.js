@@ -70,7 +70,7 @@ function main() {
     marked.setOptions({ breaks: true });
     const contentHtml = marked.parse(cleanMd);
 
-    const canonicalUrl = `https://creationcue.web.app/blog/${post.slug}`;
+    const canonicalUrl = `https://creationcue.com/blog/${post.slug}`;
     const coverImg = post.thumbnail || 'https://raw.githubusercontent.com/creationcuespace/creation-cue-hub/main/images/ccBanner1.webp';
     const coverProxy = `https://wsrv.nl/?url=${encodeURIComponent(coverImg)}&w=800&output=webp&q=85`;
     const excerpt = post.excerpt || `${post.title} — CreationCue™ Blog`;
@@ -86,7 +86,7 @@ function main() {
       author: {
         '@type': 'Person',
         name: 'Sotirios Liontos',
-        url: 'https://creationcue.web.app/'
+        url: 'https://creationcue.com/'
       },
       publisher: {
         '@type': 'Organization',
@@ -214,14 +214,14 @@ function main() {
 
   // Update sitemap.xml with clean static blog URLs
   const staticUrls = [
-    { loc: 'https://creationcue.web.app/', changefreq: 'daily', priority: '1.0' },
-    { loc: 'https://creationcue.web.app/blog', changefreq: 'daily', priority: '0.8' },
-    { loc: 'https://creationcue.web.app/install', changefreq: 'monthly', priority: '0.6' },
-    { loc: 'https://creationcue.web.app/huawei', changefreq: 'weekly', priority: '0.8' },
-    { loc: 'https://creationcue.web.app/privacy', changefreq: 'monthly', priority: '0.3' },
-    { loc: 'https://creationcue.web.app/privacy_manager', changefreq: 'monthly', priority: '0.3' },
+    { loc: 'https://creationcue.com/', changefreq: 'daily', priority: '1.0' },
+    { loc: 'https://creationcue.com/blog', changefreq: 'daily', priority: '0.8' },
+    { loc: 'https://creationcue.com/install', changefreq: 'monthly', priority: '0.6' },
+    { loc: 'https://creationcue.com/huawei', changefreq: 'weekly', priority: '0.8' },
+    { loc: 'https://creationcue.com/privacy', changefreq: 'monthly', priority: '0.3' },
+    { loc: 'https://creationcue.com/privacy_manager', changefreq: 'monthly', priority: '0.3' },
     ...published.map(p => ({
-      loc: `https://creationcue.web.app/blog/${p.slug}`,
+      loc: `https://creationcue.com/blog/${p.slug}`,
       changefreq: 'weekly',
       priority: p.slug === 'top-free-watch-face-apps' ? '0.9' : '0.7'
     }))

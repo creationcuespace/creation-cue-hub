@@ -3398,7 +3398,7 @@
       <div class="stat-card" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px;">
         <div class="stat-label" style="margin-bottom: 2px;">Quick Copier</div>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; flex: 1; justify-content: center;">
-          <div class="copier-bar" onclick="copyText('https://creationcue.web.app/privacy.html', this.querySelector('.header-btn'))" title="Click to copy Privacy Policy Link">
+          <div class="copier-bar" onclick="copyText('https://creationcue.com/privacy', this.querySelector('.header-btn'))" title="Click to copy Privacy Policy Link">
             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); max-width: 140px;">Privacy Link</span>
             <button class="header-btn" style="padding: 2px 8px; font-size: 10px; margin: 0; line-height: 1.2; pointer-events: none;">Copy</button>
           </div>
@@ -6100,7 +6100,7 @@
       document.getElementById('details-market-url').value = rawWf.play_store_url || '';
 
       // Quick Open buttons — pre-select this face in other tools
-      const base = 'https://creationcue.web.app/';
+      const base = 'https://creationcue.com/';
       
       const playBtn = document.getElementById('details-open-playstore');
       const consoleBtn = document.getElementById('details-open-playconsole');
@@ -8188,7 +8188,7 @@
       }).then(function () {
         const subject = 'Your Free Creation Cue Watch Face Code (' + (r.desiredTitle || 'BOGO') + ')';
         const purchasedUrl = r.purchasedPkg ? ('https://play.google.com/store/apps/details?id=' + encodeURIComponent(r.purchasedPkg)) : '';
-        const desiredUrl = r.desiredPkg ? ('https://play.google.com/store/apps/details?id=' + encodeURIComponent(r.desiredPkg)) : 'https://creationcue.web.app/';
+        const desiredUrl = r.desiredPkg ? ('https://play.google.com/store/apps/details?id=' + encodeURIComponent(r.desiredPkg)) : 'https://creationcue.com/';
         const body = 'Hi!\n\nThank you for purchasing ' + (r.purchasedTitle || r.purchasedPkg) + ' and supporting Creation Cue!\n\n' +
           'Here is your free BOGO promo code for ' + (r.desiredTitle || r.desiredPkg) + ':\n\n' +
           code + '\n\n' +
@@ -8260,7 +8260,7 @@
         const orderId = req.orderId || '';
         const purchased = req.purchasedTitle || req.purchasedPkg || 'the watch face';
         const bodies = {
-          not_found: `Hi,\n\nWe couldn't find Google Play Order ID ${orderId} in our orders.\nPlease double-check your Google Play receipt email or Play Store order history for a typo and submit your BOGO request again at https://creationcue.web.app/bogo.\n\nBest regards,\nCreation Cue`,
+          not_found: `Hi,\n\nWe couldn't find Google Play Order ID ${orderId} in our orders.\nPlease double-check your Google Play receipt email or Play Store order history for a typo and submit your BOGO request again at https://creationcue.com/bogo.\n\nBest regards,\nCreation Cue`,
           refunded: `Hi,\n\nYour Google Play Order ID (${orderId}) shows as refunded or canceled, so it isn't eligible for a free BOGO watch face.\n\nBest regards,\nCreation Cue`,
           wrong_face: `Hi,\n\nYour Google Play Order ID (${orderId}) is for a different watch face that isn't included in the current BOGO promotion (eligible purchase: ${purchased}).\n\nBest regards,\nCreation Cue`,
           duplicate: `Hi,\n\nGoogle Play Order ID (${orderId}) has already been used for a BOGO claim.\n\nBest regards,\nCreation Cue`,

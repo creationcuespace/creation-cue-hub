@@ -2342,7 +2342,7 @@
       <div class="stat-card" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px;">
         <div class="stat-label" style="margin-bottom: 2px;">Quick Copier</div>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px; flex: 1; justify-content: center;">
-          <div class="copier-bar" onclick="copyText('https://creationcue.web.app/privacy.html', this.querySelector('.header-btn'))" title="Click to copy Privacy Policy Link">
+          <div class="copier-bar" onclick="copyText('https://creationcue.com/privacy', this.querySelector('.header-btn'))" title="Click to copy Privacy Policy Link">
             <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); max-width: 140px;">Privacy Link</span>
             <button class="header-btn" style="padding: 2px 8px; font-size: 10px; margin: 0; line-height: 1.2; pointer-events: none;">Copy</button>
           </div>
@@ -3846,7 +3846,7 @@
       document.getElementById('details-market-url').value = rawWf.play_store_url || '';
 
       // Quick Open buttons — pre-select this face in other tools
-      const base = 'https://creationcue.web.app/';
+      const base = 'https://creationcue.com/';
       document.getElementById('details-open-coupons').href = `${base}manage-coupons.html?face=${encodeURIComponent(id)}`;
       document.getElementById('details-open-social').href   = `${base}social-generator.html?face=${encodeURIComponent(id)}`;
       const consoleBtn = document.getElementById('details-open-console');
