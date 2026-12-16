@@ -3945,8 +3945,14 @@
                     redditComment = `⏳ Coming soon to Wear OS!\n\n🔍 Browse our other watch faces on Google Play:\n${generalDevLink}\n\n`;
                 }
             } else if (effectiveRedditType === 'free') {
-                redditTitle = `[Free] ${displayName} – 100% Free ${faceTypeLabel} for Wear OS (No coupons needed)`;
-                redditBody = `${displayName} is 100% free on Google Play—no promo codes or coupon links needed, you can download it directly from the store.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
+                const isTempFreeSale = currentRedditSalePrice === 'FREE' && !(matchedFace && matchedFace.is_free);
+                if (isTempFreeSale) {
+                    redditTitle = `[Free 24H] ${displayName} – ${faceTypeLabel} for Wear OS (Limited-Time Free)`;
+                    redditBody = `This is ${displayName}, a ${faceTypeLabel} for Wear OS — currently FREE for 24 hours only on Google Play (no promo codes needed).\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
+                } else {
+                    redditTitle = `[Free] ${displayName} – 100% Free ${faceTypeLabel} for Wear OS (No coupons needed)`;
+                    redditBody = `This is ${displayName}, a ${faceTypeLabel} for Wear OS — 100% free on Google Play with no promo codes or coupon links needed.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
+                }
             } else if (effectiveRedditType === 'sale') {
                 redditTitle = `[${redditBogoEligible ? 'Sale + BOGO' : 'Sale'}] ${displayName} – ${faceTypeLabel} for Wear OS (${currentRedditSalePrice} limited-time discount)`;
                 redditBody = `${redditBogoTop}${displayName} is currently on sale on Google Play for ${currentRedditSalePrice}.\n\n${redditHook}${redditExtras}\n\n(Google Play link is in the first comment below)`;
@@ -3988,7 +3994,7 @@
 
             // Cross-promo flagship (CUE180 or CUE166)
             if (!/cue180/i.test(displayName)) {
-                redditComment += `🚀 Looking for a rugged digital setup with 6 complications? Check out CUE180 (rated 5.0 ★):\nhttps://play.google.com/store/apps/details?id=com.creation.cue180watchface\n\n`;
+                redditComment += `🚀 Also check out the newest releases CUE180 & CUE181 (BOGO offer active at https://creationcue.web.app/bogo):\nhttps://play.google.com/store/apps/details?id=com.creation.cue180watchface\n\n`;
             } else {
                 redditComment += `⭐ Looking for a detailed hybrid design? Check out CUE166:\nhttps://play.google.com/store/apps/details?id=com.creation.cue166watchface\n\n`;
             }
