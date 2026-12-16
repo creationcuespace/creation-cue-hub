@@ -5342,10 +5342,10 @@
         console.warn('Firebase ticket submission warning:', err);
       }
 
-      // Email delivery to creationcuespace@gmail.com (FormSubmit AJAX endpoint)
+      // Email delivery to support@creationcue.com (FormSubmit AJAX endpoint)
       let emailSent = false;
       try {
-        const res = await fetch('https://formsubmit.co/ajax/creationcuespace@gmail.com', {
+        const res = await fetch('https://formsubmit.co/ajax/support@creationcue.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({

@@ -2864,8 +2864,8 @@
                             <div style="margin-bottom: 12px;">
                                 <strong style="color: #fff; font-size: 12px; text-transform: uppercase;">To:</strong>
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; gap: 10px;">
-                                    <code style="color: var(--primary, #f1b31c); font-size: 14px; word-break: break-all;">creationcuespace@gmail.com</code>
-                                    <button type="button" onclick="navigator.clipboard.writeText('creationcuespace@gmail.com'); alert('Email address copied!');" style="background: rgba(255,255,255,0.05); border: 1px solid #333; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; flex-shrink: 0; transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">Copy</button>
+                                    <code style="color: var(--primary, #f1b31c); font-size: 14px; word-break: break-all;">support@creationcue.com</code>
+                                    <button type="button" onclick="navigator.clipboard.writeText('support@creationcue.com'); alert('Email address copied!');" style="background: rgba(255,255,255,0.05); border: 1px solid #333; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; flex-shrink: 0; transition: 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">Copy</button>
                                 </div>
                             </div>
                             <div style="margin-bottom: 12px;">
@@ -5240,7 +5240,7 @@
                 return;
             }
             
-            const supportEmail = 'creationcuespace@gmail.com';
+            const supportEmail = 'support@creationcue.com';
             const subject = `Support Request - ${issue} (${face})`;
             
             // Assemble metadata parameters
@@ -5340,7 +5340,7 @@
                 
                 // On error: fall back to copyable instruction details
                 if (titleEl) titleEl.textContent = "Delivery Connection Issue";
-                if (descEl) descEl.innerHTML = `We couldn't deliver the request automatically (Error: ${error.message || error}). Please copy the pre-filled details below and email them directly to <strong style="color:var(--primary); font-size:13px; font-family:monospace; word-break:break-all;">creationcuespace@gmail.com</strong>:`;
+                if (descEl) descEl.innerHTML = `We couldn't deliver the request automatically (Error: ${error.message || error}). Please copy the pre-filled details below and email them directly to <strong style="color:var(--primary); font-size:13px; font-family:monospace; word-break:break-all;">support@creationcue.com</strong>:`;
                 if (copyDetailsEl) copyDetailsEl.style.display = 'block';
                 if (formEl) formEl.style.display = 'none';
                 if (successCardEl) successCardEl.style.display = 'block';
