@@ -71,16 +71,66 @@
     }
 
     .bogo-container {
-      max-width: 600px;
-      margin: 40px auto 64px;
-      padding: 0 20px;
+      max-width: 1040px;
+      margin: 36px auto 64px;
+      padding: 0 24px;
+    }
+
+    .bogo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .bogo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    .bogo-step-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .bogo-step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #121214;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bogo-terms {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(100, 116, 139, 0.08);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .bogo-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 32px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
     }
 
@@ -310,32 +360,47 @@
 <body>
   <site-header active="bogo"></site-header>
   <main class="bogo-container">
-    <div class="bogo-card">
-      <div id="bogo-lang-bar" style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
-        <button type="button" class="bogo-lang-btn" data-lang="en" title="English" aria-label="English" onclick="setBogoLang('en')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="14" fill="#b22234"/><path d="M0 2h20M0 4.6h20M0 7.2h20M0 9.8h20M0 12.4h20" stroke="#fff" stroke-width="1.1"/><rect width="9" height="7.5" fill="#3c3b6e"/></svg></button>
-        <button type="button" class="bogo-lang-btn" data-lang="de" title="Deutsch" aria-label="Deutsch" onclick="setBogoLang('de')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="4.67" y="0" fill="#000"/><rect width="20" height="4.67" y="4.67" fill="#dd0000"/><rect width="20" height="4.67" y="9.33" fill="#ffce00"/></svg></button>
-        <button type="button" class="bogo-lang-btn" data-lang="es" title="Español" aria-label="Español" onclick="setBogoLang('es')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="3.5" y="0" fill="#aa151b"/><rect width="20" height="7" y="3.5" fill="#f1bf00"/><rect width="20" height="3.5" y="10.5" fill="#aa151b"/></svg></button>
-        <button type="button" class="bogo-lang-btn" data-lang="fr" title="Français" aria-label="Français" onclick="setBogoLang('fr')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.12);"><rect width="6.67" height="14" x="0" fill="#002395"/><rect width="6.67" height="14" x="6.67" fill="#fff"/><rect width="6.67" height="14" x="13.33" fill="#ed2939"/></svg></button>
-        <button type="button" class="bogo-lang-btn" data-lang="it" title="Italiano" aria-label="Italiano" onclick="setBogoLang('it')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="6.67" height="14" x="0" fill="#009246"/><rect width="6.67" height="14" x="6.67" fill="#fff"/><rect width="6.67" height="14" x="13.33" fill="#ce2b37"/></svg></button>
-        <button type="button" class="bogo-lang-btn" data-lang="ko" title="한국어" aria-label="한국어" onclick="setBogoLang('ko')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.15);"><rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="3.4" fill="#cd2e3a"/><path d="M6.6 7a3.4 3.4 0 0 0 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#0047a0"/><g stroke="#000" stroke-width="0.9"><path d="M2.5 4.2l2-2M3.3 5l2-2M15.5 2.2l2 2M14.7 3l2 2M2.5 9.8l2 2M3.3 9l2 2M15.5 11.8l2-2M14.7 11l2-2"/></g></svg></button>
-      </div>
-      <div id="form-view">
-        <div id="bogo-active-header">
-          <span class="bogo-badge" data-i18n="badge">Buy One Get One Free</span>
-          <h1 data-i18n="title">Claim Your Free Watch Face</h1>
-          <p class="subtitle" style="margin-top: 6px;" data-i18n="subtitle">
-            Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
-          </p>
+    <div id="bogo-lang-bar" style="display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 16px; flex-wrap: wrap;">
+      <button type="button" class="bogo-lang-btn" data-lang="en" title="English" aria-label="English" onclick="setBogoLang('en')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="14" fill="#b22234"/><path d="M0 2h20M0 4.6h20M0 7.2h20M0 9.8h20M0 12.4h20" stroke="#fff" stroke-width="1.1"/><rect width="9" height="7.5" fill="#3c3b6e"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="de" title="Deutsch" aria-label="Deutsch" onclick="setBogoLang('de')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="4.67" y="0" fill="#000"/><rect width="20" height="4.67" y="4.67" fill="#dd0000"/><rect width="20" height="4.67" y="9.33" fill="#ffce00"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="es" title="Español" aria-label="Español" onclick="setBogoLang('es')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="3.5" y="0" fill="#aa151b"/><rect width="20" height="7" y="3.5" fill="#f1bf00"/><rect width="20" height="3.5" y="10.5" fill="#aa151b"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="fr" title="Français" aria-label="Français" onclick="setBogoLang('fr')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.12);"><rect width="6.67" height="14" x="0" fill="#002395"/><rect width="6.67" height="14" x="6.67" fill="#fff"/><rect width="6.67" height="14" x="13.33" fill="#ed2939"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="it" title="Italiano" aria-label="Italiano" onclick="setBogoLang('it')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.12);"><rect width="6.67" height="14" x="0" fill="#009246"/><rect width="6.67" height="14" x="6.67" fill="#fff"/><rect width="6.67" height="14" x="13.33" fill="#ce2b37"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="ko" title="한국어" aria-label="한국어" onclick="setBogoLang('ko')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.15);"><rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="3.4" fill="#cd2e3a"/><path d="M6.6 7a3.4 3.4 0 0 0 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#0047a0"/><g stroke="#000" stroke-width="0.9"><path d="M2.5 4.2l2-2M3.3 5l2-2M15.5 2.2l2 2M14.7 3l2 2M2.5 9.8l2 2M3.3 9l2 2M15.5 11.8l2-2M14.7 11l2-2"/></g></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="pl" title="Polski" aria-label="Polski" onclick="setBogoLang('pl')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,0.15);"><rect width="20" height="7" y="0" fill="#fff"/><rect width="20" height="7" y="7" fill="#dc143c"/></svg></button>
+      <button type="button" class="bogo-lang-btn" data-lang="pt" title="Português" aria-label="Português" onclick="setBogoLang('pt')" style="border:1px solid #cbd5e1; background:#fff; border-radius:999px; padding:4px 8px; cursor:pointer; display:inline-flex; align-items:center;"><svg width="20" height="14" viewBox="0 0 20 14" style="border-radius:2px;display:block;"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,2 18,7 10,12 2,7" fill="#ffdf00"/><circle cx="10" cy="7" r="2.7" fill="#002776"/></svg></button>
+    </div>
 
-          <div class="rules-box" style="margin-top: 14px; margin-bottom: 14px;">
-            <strong data-i18n="rulesTitle">How to claim your free watch face:</strong>
-            <ul>
-              <li data-i18n-html="rule1"><strong>1.</strong> Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</li>
-              <li data-i18n-html="rule2"><strong>2.</strong> Leave a quick honest review on its Google Play page — your feedback helps us a lot!</li>
-              <li data-i18n-html="rule3"><strong>3.</strong> Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) below. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</li>
-            </ul>
-          </div>
+    <div class="bogo-grid">
+      <div id="bogo-active-header">
+        <span class="bogo-badge" data-i18n="badge">Buy One Get One Free</span>
+        <h1 data-i18n="title" style="margin-top: 10px;">Claim Your Free Watch Face</h1>
+        <p class="subtitle" style="margin-top: 8px; margin-bottom: 20px;" data-i18n="subtitle">
+          Purchased one of our Wear OS watch faces on Google Play? Leave a review on the Play Store and claim any other Creation Cue watch face for free!
+        </p>
+
+        <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--text);" data-i18n="rulesTitle">How to claim your free watch face:</div>
+        <div class="bogo-step-card">
+          <span class="bogo-step-num">1</span>
+          <div style="font-size: 13px; line-height: 1.5; color: var(--text-muted);" data-i18n-html="rule1">Purchase any paid Creation Cue watch face on Google Play (free promo redemptions are not eligible).</div>
         </div>
+        <div class="bogo-step-card">
+          <span class="bogo-step-num">2</span>
+          <div style="font-size: 13px; line-height: 1.5; color: var(--text-muted);" data-i18n-html="rule2">Leave a quick honest review on its Google Play page — your feedback helps us a lot!</div>
+        </div>
+        <div class="bogo-step-card">
+          <span class="bogo-step-num">3</span>
+          <div style="font-size: 13px; line-height: 1.5; color: var(--text-muted);" data-i18n-html="rule3">Enter your Order ID (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>) on the right. After a <strong>48-hour</strong> verification window, your free code will be emailed to you.</div>
+        </div>
+
+        <div class="bogo-terms">
+          <strong data-i18n="termsTitle">Promotion Terms:</strong>
+          <span data-i18n="termsBody">Valid for paid Google Play purchases only. Limit 1 free watch face per Order ID. Promo codes are emailed after the 48-hour verification window.</span>
+        </div>
+      </div>
+
+      <div class="bogo-card">
+        <div id="form-view">
 
         <div id="error-msg" class="error-msg" style="margin-bottom: 14px;"></div>
 
@@ -407,6 +472,7 @@
           Our system verifies orders after a <strong>48-hour</strong> window. Once verified, your free promo code will be sent to <strong id="confirm-email"></strong>.
         </p>
         <a href="/" class="btn" style="text-decoration: none; display: inline-block; margin-top: 10px;">Back to Creation Cue</a>
+      </div>
       </div>
     </div>
   </main>
@@ -864,7 +930,65 @@
         submitBtn: 'BOGO 신청하기',
         successTitle: '신청이 접수되었습니다!',
         successP1: '<strong>Creation Cue</strong>를 응원해 주셔서 감사합니다! 주문 번호가 등록되었습니다.',
-        successP2: '<strong>48시간</strong> 확인 절차를 거친 후 <strong id="confirm-email"></strong>(으)로 무료 코드가 발송됩니다.'
+        successP2: '<strong>48시간</strong> 확인 절차를 거친 후 <strong id="confirm-email"></strong>(으)로 무료 코드가 발송됩니다.',
+        termsTitle: '프로모션 안내:',
+        termsBody: 'Google Play 유료 구매 건에만 적용됩니다. 주문 번호당 1회 신청 가능하며 48시간 확인 후 이메일로 발송됩니다.'
+      },
+      pl: {
+        badge: 'Kup 1, otrzymaj 1 gratis',
+        title: 'Odbierz darmową tarczę',
+        subtitle: 'Kupiłeś jedną z naszych tarcz Wear OS w Google Play? Zostaw opinię w Sklepie Play i odbierz dowolną inną tarczę Creation Cue za darmo!',
+        rulesTitle: 'Jak odebrać darmową tarczę:',
+        rule1: 'Kup dowolną płatną tarczę Creation Cue w Google Play (darmowe kody promocyjne nie biorą udziału).',
+        rule2: 'Zostaw krótką, szczerą opinię na stronie tarczy w Google Play — Twoja ocena bardzo nam pomaga!',
+        rule3: 'Wpisz swój numer zamówienia (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>). Po <strong>48-godzinnej</strong> weryfikacji wyślemy darmowy kod na e-mail.',
+        pausedTitle: 'Obecnie brak aktywnej promocji BOGO',
+        pausedDesc: 'Nasza promocja 1+1 gratis jest chwilowo wstrzymana. Wróć wkrótce po kolejną edycję!',
+        browseBtn: 'Przeglądaj tarcze',
+        emailLabel: 'Twój adres e-mail',
+        emailHint: 'Tutaj wyślemy Twój darmowy kod promocyjny Google Play.',
+        subscribeLabel: 'Informuj mnie o nowych tarczach i promocjach BOGO',
+        purchasedLabel: 'Kupiona tarcza',
+        purchasedPlaceholder: 'Wpisz nazwę lub numer (np. CUE180)...',
+        activeFor: 'BOGO obecnie aktywne dla: ',
+        orderLabel: 'Numer zamówienia Google Play',
+        orderHint: 'Wpisz każdą grupę lub wklej pełny numer <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> z potwierdzenia Google Play.',
+        desiredLabel: 'Darmowa tarcza, którą wybierasz',
+        desiredPlaceholder: 'Wpisz nazwę lub numer (np. CUE175)...',
+        submitBtn: 'Wyślij zgłoszenie BOGO',
+        successTitle: 'Zgłoszenie przyjęte!',
+        successP1: 'Dziękujemy za wsparcie <strong>Creation Cue</strong>! Twój numer zamówienia został zapisany.',
+        successP2: 'Weryfikujemy zamówienia po <strong>48 godzinach</strong>. Następnie wyślemy darmowy kod na <strong id="confirm-email"></strong>.',
+        termsTitle: 'Warunki promocji:',
+        termsBody: 'Dotyczy wyłącznie płatnych zakupów w Google Play. Limit 1 darmowej tarczy na numer zamówienia. Kody wysyłane po 48h weryfikacji.'
+      },
+      pt: {
+        badge: 'Compre 1, Leve 1 Grátis',
+        title: 'Resgate seu mostrador grátis',
+        subtitle: 'Comprou um dos nossos mostradores Wear OS na Google Play? Deixe uma avaliação na Play Store e ganhe outro mostrador Creation Cue grátis!',
+        rulesTitle: 'Como resgatar seu mostrador grátis:',
+        rule1: 'Compre qualquer mostrador pago da Creation Cue na Google Play (resgates com código gratuito não são válidos).',
+        rule2: 'Deixe uma avaliação rápida e sincera na página da Google Play — seu feedback ajuda muito!',
+        rule3: 'Digite seu ID do pedido (<code>GPA.XXXX-XXXX-XXXX-XXXXX</code>). Após uma verificação de <strong>48 horas</strong>, enviaremos seu código grátis por e-mail.',
+        pausedTitle: 'Nenhuma promoção BOGO ativa no momento',
+        pausedDesc: 'Nossa promoção Compre 1, Leve 1 Grátis está pausada no momento. Volte em breve!',
+        browseBtn: 'Ver mostradores',
+        emailLabel: 'Seu endereço de e-mail',
+        emailHint: 'Enviaremos seu código promocional gratuito da Google Play para este e-mail.',
+        subscribeLabel: 'Avise-me sobre novos mostradores e futuras promos BOGO',
+        purchasedLabel: 'Mostrador que você comprou',
+        purchasedPlaceholder: 'Digite o nome ou número (ex.: CUE180)...',
+        activeFor: 'BOGO ativo atualmente para: ',
+        orderLabel: 'ID do pedido Google Play',
+        orderHint: 'Digite cada grupo ou cole o ID completo <code>GPA.XXXX-XXXX-XXXX-XXXXX</code> do recibo da Google Play.',
+        desiredLabel: 'Mostrador grátis que você deseja',
+        desiredPlaceholder: 'Digite o nome ou número (ex.: CUE175)...',
+        submitBtn: 'Enviar solicitação BOGO',
+        successTitle: 'Solicitação recebida!',
+        successP1: 'Obrigado por apoiar a <strong>Creation Cue</strong>! Seu ID do pedido foi registrado.',
+        successP2: 'Verificamos os pedidos após <strong>48 horas</strong>. Assim que confirmado, seu código grátis será enviado para <strong id="confirm-email"></strong>.',
+        termsTitle: 'Termos da promoção:',
+        termsBody: 'Válido apenas para compras pagas na Google Play. Limite de 1 mostrador grátis por ID de pedido. Códigos enviados após 48h.'
       }
     };
 
