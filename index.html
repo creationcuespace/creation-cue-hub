@@ -3660,52 +3660,13 @@
     </div>
   </section>
 
-  <!-- COLLECTIONS BLUEPRINT (WOW Space Style, Collapsible on Mobile) -->
-  <section class="section section-collapsible" id="collections">
-    <div class="container">
-      <div class="section-collapse-header" onclick="toggleSectionCollapse('collections')" role="button" tabindex="0" aria-expanded="false" aria-controls="collections-collapse-body">
-        <div class="collapse-header-info">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> CURATED SERIES</div>
-          <h2 class="section-title collapse-section-title">Tailored for every occasion & style</h2>
-          <p class="section-desc collapse-section-desc">Whether you are heading to the gym, an executive board meeting, or an outdoor trek, choose the style that complements your outfit and day.</p>
-        </div>
-        <button type="button" class="section-collapse-btn" id="btn-collapse-collections" tabindex="-1">
-          <span class="collapse-pill-text">3 Series</span>
-          <svg class="collapse-arrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-      </div>
-
-      <div class="section-collapse-body" id="collections-collapse-body">
-        <div class="collections-grid">
-          <div class="collection-item">
-            <div class="collection-num">SERIES 01</div>
-            <h3>Digital Performance</h3>
-            <p>Bold numerals, high-density health tracking, heart rate monitors, and customizable multi-complication layouts. Built for athletes, tech enthusiasts, and daily productivity.</p>
-          </div>
-
-          <div class="collection-item">
-            <div class="collection-num">SERIES 02</div>
-            <h3>Classic Analog</h3>
-            <p>Traditional chronograph dials, authentic sweep hands, clean date windows, and luxury dress-watch aesthetic. Perfect for formal wear, work, and minimalist wrists.</p>
-          </div>
-
-          <div class="collection-item">
-            <div class="collection-num">SERIES 03</div>
-            <h3>Hybrid & Tactical</h3>
-            <p>The best of both worlds: elegant analog dial aesthetics paired with precise digital LCD secondary screens, battery meters, and outdoor compass styles.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- MAIN CATALOG SECTION WITH INFINITE SCROLL & WOW ENTRANCE EFFECT -->
   <section class="section section-alt" id="catalog">
     <div class="container">
       <div class="catalog-header">
         <div>
           <div class="eyebrow"><span class="eyebrow-dot"></span> EXPLORE OUR CATALOG</div>
-          <h2 class="section-title">All 115+ Watch Faces</h2>
+          <h2 class="section-title">All <span id="catalog-total-heading">115+</span> Watch Faces</h2>
           <p class="section-desc">Search, filter, and inspect the full Creation Cue collection live on Google Play Store. Faces load automatically as you scroll.</p>
         </div>
       </div>
@@ -4764,6 +4725,7 @@
 
         const total = allWatchFaces.length;
         animateWatchFacesCountUp(total, '+', 0, 1600);
+        if (document.getElementById('catalog-total-heading')) document.getElementById('catalog-total-heading').innerText = total;
         if (document.getElementById('count-all')) document.getElementById('count-all').innerText = total;
         if (document.getElementById('count-analog')) document.getElementById('count-analog').innerText = countMap['ANALOG'] || 0;
         if (document.getElementById('count-digital')) document.getElementById('count-digital').innerText = countMap['DIGITAL'] || 0;
