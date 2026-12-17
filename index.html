@@ -4711,10 +4711,26 @@
     // --------------------------------------------------------
     async function loadCatalog() {
       try {
-        // Fetch manager.json
-        const res = await fetch('manager.json?v=' + Date.now());
+        // Fetch manager.json & sales-calendar.json in parallel
+        const [res, salesRes] = await Promise.all([
+          fetch('manager.json?v=' + Date.now()),
+          fetch('sales-calendar.json?v=' + Date.now()).catch(() => null)
+        ]);
         const data = await res.json();
         allWatchFaces = data.watch_faces || [];
+
+        window.activeSalesById = {};
+        if (salesRes && salesRes.ok) {
+          try {
+            const sData = await salesRes.json();
+            const todayUtc = new Date().toISOString().slice(0, 10);
+            (sData.sales || []).forEach(s => {
+              if (s && s.id && s.startDate <= todayUtc && todayUtc <= s.endDate) {
+                window.activeSalesById[s.id.toLowerCase()] = s;
+              }
+            });
+          } catch (e) {}
+        }
 
         // Count stats for all 9 filters
         const filterKeys = ['ALL', 'ANALOG', 'DIGITAL', 'FREE', 'HOT', 'HYBRID', 'NEON', 'NEW', '🌤️ WEATHER'];
@@ -4837,6 +4853,7 @@
             const bText = (item.badge_text || '').toUpperCase();
             let s = 0;
             if (item.is_featured || bText.includes('HOT') || bText.includes('PRO')) s += 3;
+            if (window.activeSalesById && window.activeSalesById[(item.id || '').toLowerCase()]) s += 20;
             if (item.is_free || bText.includes('FREE')) s += 1;
             return s;
           };
@@ -4853,15 +4870,26 @@
     // Rendering Grid with WOW Space Entrance Animation
     // --------------------------------------------------------
     function createCardElement(f, staggerIndex) {
+      const activeSale = (window.activeSalesById && window.activeSalesById[(f.id || '').toLowerCase()]) || null;
+      const isTempFree = activeSale && Number(activeSale.salePriceEur) === 0;
+      const isTempSale = activeSale && Number(activeSale.salePriceEur) > 0;
       const badge = f.badge_text || '';
       const isFree = f.is_free || badge.toUpperCase().includes('FREE');
       const badgeClass = 'card-badge';
       const displayBadge = (isFree && badge.toUpperCase().includes('FREE'))
         ? (f.type || '').toUpperCase()
         : (badge || (f.type || '').toUpperCase());
-      const priceBadgeHtml = isFree
-        ? '<span class="card-price-badge is-free">FREE</span>'
-        : '<span class="card-price-badge is-paid">PAID</span>';
+      let priceBadgeHtml;
+      if (isTempFree) {
+        const freeLabel = activeSale.startDate === activeSale.endDate ? 'FREE 24H' : 'FREE LIMITED';
+        priceBadgeHtml = `<span class="card-price-badge is-free">${freeLabel}</span>`;
+      } else if (isTempSale) {
+        priceBadgeHtml = `<span class="card-price-badge is-free" style="background:#f59e0b;color:#111;">SALE</span>`;
+      } else {
+        priceBadgeHtml = isFree
+          ? '<span class="card-price-badge is-free">FREE</span>'
+          : '<span class="card-price-badge is-paid">PAID</span>';
+      }
 
       const playLink = f.play_store_url ? f.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0] : 'https://play.google.com/store/apps/dev?id=7609098870161748513';
       const rawImg = f.image_url || `images/${f.id}.png`;
