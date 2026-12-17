@@ -682,6 +682,89 @@
       border-color: var(--yellow);
       font-weight: 600;
     }
+
+    /* VIP Supporters & DM Dispenser Styles */
+    .vip-item-row {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .vip-item-row:hover {
+      border-color: rgba(245, 197, 24, 0.4);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .vip-badge-reddit {
+      background: rgba(255, 69, 0, 0.12);
+      color: #ff6624;
+      border: 1px solid rgba(255, 69, 0, 0.3);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .vip-badge-facebook {
+      background: rgba(24, 119, 242, 0.12);
+      color: #60a5fa;
+      border: 1px solid rgba(24, 119, 242, 0.3);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .vip-badge-email {
+      background: rgba(168, 85, 247, 0.12);
+      color: #c084fc;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .vip-filter-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .vip-filter-btn.active {
+      background: rgba(245, 197, 24, 0.15) !important;
+      color: var(--yellow) !important;
+      border-color: var(--yellow) !important;
+      font-weight: 700 !important;
+    }
+    .vip-tpl-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 5px;
+      transition: all 0.2s ease;
+    }
+    .vip-tpl-btn.active {
+      background: rgba(245, 197, 24, 0.18) !important;
+      color: var(--yellow) !important;
+      border-color: var(--yellow) !important;
+      font-weight: 700 !important;
+    }
   </style>
 </head>
 
@@ -991,6 +1074,96 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- VIP Supporters & 1-Click Coupon Dispenser Card -->
+      <div class="card" style="margin-top: 20px; border-color: rgba(245,197,24,0.35);">
+        <div class="card-title" onclick="toggleVipCard()" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer; user-select:none; margin-bottom:0;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span style="font-weight:700;">VIP Supporters & 1-Click Coupon Dispenser</span>
+            <span id="vip-count-badge" style="background:rgba(245,197,24,0.15); color:var(--yellow); border:1px solid rgba(245,197,24,0.3); font-size:11px; font-weight:700; padding:2px 8px; border-radius:12px;">28 Supporters</span>
+          </div>
+          <svg id="vip-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.2s ease;">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <div id="vip-card-body" style="display: none; flex-direction: column; gap: 14px; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
+
+          <!-- Message Template Picker (3 Options) -->
+          <div style="background:var(--mid); border:1px solid var(--border); border-radius:6px; padding:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--yellow); letter-spacing:0.5px;">Message Style:</span>
+                <button type="button" class="vip-tpl-btn active" data-tpl="1" onclick="selectVipTemplate(1)">Option 1 (Thank You)</button>
+                <button type="button" class="vip-tpl-btn" data-tpl="2" onclick="selectVipTemplate(2)">Option 2 (Casual)</button>
+                <button type="button" class="vip-tpl-btn" data-tpl="3" onclick="selectVipTemplate(3)">Option 3 (Short & Direct)</button>
+              </div>
+              <button type="button" class="btn small" onclick="toggleVipTemplate()" style="font-size:10px; padding:2px 8px; background:rgba(255,255,255,0.06); border:1px solid var(--border); color:var(--muted); cursor:pointer;">
+                ✏️ Edit Text
+              </button>
+            </div>
+
+            <div id="vip-template-preview" style="font-size:11.5px; color:var(--muted); line-height:1.45; background:var(--black); border:1px solid var(--border); border-radius:4px; padding:8px 10px;"></div>
+
+            <!-- Collapsible Message Template Editor -->
+            <div id="vip-template-editor" style="display:none; flex-direction:column; gap:6px; margin-top:2px; padding-top:8px; border-top:1px dashed var(--border);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="form-label" style="margin:0;">Custom Message Text:</span>
+                <span style="font-size:10px; color:var(--muted);">Variables: <code>{name}</code>, <code>{promo_name}</code>, <code>{claim_link}</code></span>
+              </div>
+              <textarea id="vip-custom-template" class="input-area" rows="3" oninput="onVipTemplateEdit()" style="font-size:12px; font-family:inherit; min-height:60px;"></textarea>
+            </div>
+          </div>
+
+          <!-- Filter & Add Supporter Row -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="btn small vip-filter-btn active" data-filter="all" onclick="filterVipList('all')" style="padding:3px 10px; font-size:11px;">All (<span id="vip-cnt-all">28</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="reddit" onclick="filterVipList('reddit')" style="padding:3px 10px; font-size:11px; background:rgba(255,69,0,0.1); color:#ff6624; border:1px solid rgba(255,69,0,0.3);">Reddit (<span id="vip-cnt-reddit">21</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="facebook" onclick="filterVipList('facebook')" style="padding:3px 10px; font-size:11px; background:rgba(24,119,242,0.1); color:#60a5fa; border:1px solid rgba(24,119,242,0.3);">Facebook (<span id="vip-cnt-facebook">7</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="email" onclick="filterVipList('email')" style="padding:3px 10px; font-size:11px; background:rgba(168,85,247,0.1); color:#c084fc; border:1px solid rgba(168,85,247,0.3);">Email (<span id="vip-cnt-email">0</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="active" onclick="filterVipList('active')" style="padding:3px 10px; font-size:11px; background:rgba(76,175,80,0.1); color:var(--green); border:1px solid rgba(76,175,80,0.3);">🔥 Active (<span id="vip-cnt-active">0</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="quiet" onclick="filterVipList('quiet')" style="padding:3px 10px; font-size:11px; background:rgba(245,158,11,0.12); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">⚠️ Quiet (<span id="vip-cnt-quiet">0</span>)</button>
+              <button type="button" class="btn small vip-filter-btn" data-filter="paused" onclick="filterVipList('paused')" style="padding:3px 10px; font-size:11px; background:rgba(148,163,184,0.1); color:var(--muted); border:1px solid var(--border);">⏸️ Paused (<span id="vip-cnt-paused">0</span>)</button>
+              <button type="button" class="btn small" onclick="syncVipWithFirebase(true)" style="padding:3px 8px; font-size:11px; background:rgba(255,255,255,0.06); color:var(--muted); border:1px solid var(--border); cursor:pointer;" title="Force sync with Firebase database & check claimed links">🔄 Sync</button>
+            </div>
+            <button type="button" class="btn small" onclick="toggleAddVipForm()" style="background:rgba(76,175,80,0.15); color:var(--green); border:1px solid rgba(76,175,80,0.3); padding:4px 10px; font-size:11px; display:flex; align-items:center; gap:5px; cursor:pointer;">
+              <span>+ Add Supporter</span>
+            </button>
+          </div>
+
+          <!-- Inline Add Supporter Form (Hidden by default) -->
+          <div id="add-vip-form" style="display:none; background:var(--mid); border:1px solid rgba(76,175,80,0.4); border-radius:6px; padding:12px; flex-direction:column; gap:8px;">
+            <span style="font-size:12px; font-weight:700; color:var(--green);">Add New Supporter / Reviewer (Reddit / FB / Email):</span>
+            <div style="display:grid; grid-template-columns:1fr 120px 1.5fr; gap:8px;">
+              <input class="input-text" id="new-vip-name" type="text" placeholder="Name or Handle (e.g. u/User123 or John Doe)">
+              <select class="input-text" id="new-vip-platform" style="background:var(--black); color:var(--text); cursor:pointer;">
+                <option value="reddit">Reddit</option>
+                <option value="facebook">Facebook</option>
+                <option value="email">Email</option>
+              </select>
+              <input class="input-text" id="new-vip-notes" type="text" placeholder="Notes (e.g. 5 stars on CUE003, great feedback)">
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input class="input-text" id="new-vip-link" type="text" placeholder="Profile or Chat URL (optional, e.g. https://www.reddit.com/chat/room/...)">
+              <button type="button" class="btn small" onclick="saveNewVipSupporter()" style="flex:none; background:var(--green); color:black; font-weight:700; padding:6px 16px;">Save</button>
+              <button type="button" class="btn small" onclick="toggleAddVipForm(false)" style="flex:none; background:transparent; border:1px solid var(--border); color:var(--muted); padding:6px 12px;">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Search supporters -->
+          <div style="margin-top:-4px;">
+            <input class="input-text" id="vip-search-input" type="text" placeholder="🔍 Search supporters by name, platform, or notes..." oninput="renderVipList()" style="font-size:12px;">
+          </div>
+
+          <!-- Supporters List Container -->
+          <div id="vip-supporters-list" style="display:flex; flex-direction:column; gap:8px; max-height:450px; overflow-y:auto; padding-right:4px;">
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2349,6 +2522,809 @@ Format this report with a professional tone in clean, beautiful Markdown with st
 
     // Start loading promotion metadata immediately on page load
     initDetails();
+  </script>
+
+  <script>
+    /* ==========================================================================
+       VIP SUPPORTERS & 1-CLICK COUPON DISPENSER MODULE (Promo-Details Integrated)
+       ========================================================================== */
+    var DEFAULT_VIP_SUPPORTERS = [
+  {
+    "id": "vip_1793042693438",
+    "name": "Grigorescu Ionut",
+    "platform": "facebook",
+    "notes": "⭐⭐⭐⭐⭐ Play Reviewer; suggested cue178",
+    "link": "https://www.facebook.com/messages/t/1358116324",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042657963",
+    "name": "Tony Whaley",
+    "platform": "facebook",
+    "notes": "Direct Supporter",
+    "link": "https://www.facebook.com/messages/t/100000630331241",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042638860",
+    "name": "Eriq Olin",
+    "platform": "facebook",
+    "notes": "⭐⭐⭐⭐⭐ Play Reviewer; Direct Supporter",
+    "link": "https://www.facebook.com/messages/t/1286032192",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042616115",
+    "name": "Hichem Abdmouleh",
+    "platform": "facebook",
+    "notes": "Cant buy (Send free coupons)",
+    "link": "https://www.facebook.com/messages/t/100001289763435",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042555308",
+    "name": "Benoit Denair",
+    "platform": "facebook",
+    "notes": "Direct Supporter",
+    "link": "https://www.facebook.com/messages/t/100000935101534",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042508830",
+    "name": "Jatinder Pal Singh",
+    "platform": "facebook",
+    "notes": "Direct Supporter",
+    "link": "https://www.facebook.com/messages/t/100008267140343",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "vip_1793042444540",
+    "name": "Etienne Willemse",
+    "platform": "facebook",
+    "notes": "⭐⭐⭐⭐⭐ Play Reviewer; Direct Supporter",
+    "link": "https://www.facebook.com/messages/t/1431098526",
+    "dateAdded": "2026-10-26"
+  },
+  {
+    "id": "1",
+    "name": "Ferkof98",
+    "platform": "reddit",
+    "notes": "⭐⭐⭐⭐⭐ \"5 stars thanks dev\"",
+    "link": "https://www.reddit.com/user/Ferkof98/",
+    "dateAdded": "2026-10-16"
+  },
+  {
+    "id": "2",
+    "name": "suzii8808",
+    "platform": "reddit",
+    "notes": "⭐⭐⭐⭐⭐ Confirmed 5★ on CUE003 & CUE179",
+    "link": "https://www.reddit.com/user/suzii8808/",
+    "dateAdded": "2026-10-23"
+  },
+  {
+    "id": "3",
+    "name": "Background-Force3192",
+    "platform": "reddit",
+    "notes": "⭐⭐⭐⭐⭐ Confirmed 5★ rating on CUE003",
+    "link": "https://www.reddit.com/user/Background-Force3192/",
+    "dateAdded": "2026-10-23"
+  },
+  {
+    "id": "4",
+    "name": "Scared-Insurance-929",
+    "platform": "reddit",
+    "notes": "⭐⭐⭐⭐⭐ Confirmed 5★ rating on CUE003",
+    "link": "https://www.reddit.com/user/Scared-Insurance-929/",
+    "dateAdded": "2026-10-23"
+  },
+  {
+    "id": "5",
+    "name": "Anxious-Safety-7537",
+    "platform": "reddit",
+    "notes": "⭐⭐⭐⭐⭐ Confirmed review & upvoted CUE179",
+    "link": "https://www.reddit.com/user/Anxious-Safety-7537/",
+    "dateAdded": "2026-10-20"
+  },
+  {
+    "id": "6",
+    "name": "infuriated_wave",
+    "platform": "reddit",
+    "notes": "📝 Promised review in DM",
+    "link": "https://www.reddit.com/user/infuriated_wave/",
+    "dateAdded": "2026-10-20"
+  },
+  {
+    "id": "7",
+    "name": "chameleondad",
+    "platform": "reddit",
+    "notes": "⌚ Received CUE179, loves designs",
+    "link": "https://www.reddit.com/user/chameleondad/",
+    "dateAdded": "2026-10-16"
+  },
+  {
+    "id": "8",
+    "name": "Zestyclose-Rise-3647",
+    "platform": "reddit",
+    "notes": "Active supporter",
+    "link": "https://www.reddit.com/user/Zestyclose-Rise-3647/",
+    "dateAdded": "2026-10-20"
+  },
+  {
+    "id": "9",
+    "name": "nightkap45",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/nightkap45/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "10",
+    "name": "5t36h4n",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/5t36h4n/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "11",
+    "name": "vesipyks",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/vesipyks/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "12",
+    "name": "Head-Ad-2680",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/Head-Ad-2680/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "13",
+    "name": "Secret-Ad7277",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/Secret-Ad7277/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "14",
+    "name": "HarryHolly",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/HarryHolly/",
+    "dateAdded": "2026-10-20"
+  },
+  {
+    "id": "15",
+    "name": "Limp_Asparagus3935",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/Limp_Asparagus3935/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "16",
+    "name": "Niro_d5",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/Niro_d5/",
+    "dateAdded": "2026-10-19"
+  },
+  {
+    "id": "17",
+    "name": "tejasb_",
+    "platform": "reddit",
+    "notes": "Requested CUE097 code",
+    "link": "https://www.reddit.com/user/tejasb_/",
+    "dateAdded": "2026-10-19"
+  }
+];
+
+    var VIP_MESSAGE_TEMPLATES = {
+      1: "Hi {name}! Thank you so much for your previous 5-star review and support! Here is your personal 1-click coupon link for my new release {promo_name}: {claim_link} — Hope you enjoy it on your watch! A quick rating or feedback on Google Play means the world.",
+      2: "Hey {name}, thanks again for supporting my work. I just released {promo_name} and wanted to share a free code link with you: {claim_link} — If you get a chance to try it on your watch, a short review on Google Play would really help.",
+      3: "Hi {name}, hope you're doing well. Here is a free coupon link for my new watch face {promo_name}: {claim_link} — Let me know what you think, and if you like it, leaving a quick rating on Google Play helps a lot."
+    };
+
+    window.vipSelectedTemplateId = 1;
+    window.vipSupportersList = [];
+    window.vipActiveFilter = 'all';
+
+    window.selectVipTemplate = function(id) {
+      window.vipSelectedTemplateId = id;
+      var text = VIP_MESSAGE_TEMPLATES[id] || VIP_MESSAGE_TEMPLATES[1];
+      var ta = document.getElementById('vip-custom-template');
+      if (ta) ta.value = text;
+      var preview = document.getElementById('vip-template-preview');
+      if (preview) preview.textContent = text;
+      document.querySelectorAll('.vip-tpl-btn').forEach(function(b) {
+        b.classList.toggle('active', String(b.getAttribute('data-tpl')) === String(id));
+      });
+    };
+
+    window.onVipTemplateEdit = function() {
+      var ta = document.getElementById('vip-custom-template');
+      var preview = document.getElementById('vip-template-preview');
+      if (ta && preview) preview.textContent = ta.value;
+    };
+
+    window.toggleVipCard = function() {
+      var body = document.getElementById('vip-card-body');
+      var arrow = document.getElementById('vip-card-arrow');
+      if (!body) return;
+      if (body.style.display === 'none') {
+        body.style.display = 'flex';
+        if (arrow) arrow.style.transform = 'rotate(180deg)';
+        if (!window.vipSupportersList || window.vipSupportersList.length === 0) {
+          loadVipSupporters();
+        } else {
+          renderVipList();
+          syncVipTokenClaims();
+        }
+      } else {
+        body.style.display = 'none';
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+      }
+    };
+
+    window.toggleAddVipForm = function(forceState) {
+      var f = document.getElementById('add-vip-form');
+      if (!f) return;
+      var show = forceState !== undefined ? forceState : (f.style.display === 'none');
+      f.style.display = show ? 'flex' : 'none';
+      if (show) {
+        var nameInput = document.getElementById('new-vip-name');
+        if (nameInput) nameInput.focus();
+      }
+    };
+
+    window.toggleVipTemplate = function() {
+      var ed = document.getElementById('vip-template-editor');
+      if (!ed) return;
+      ed.style.display = ed.style.display === 'none' ? 'flex' : 'none';
+    };
+
+    window.syncVipWithFirebase = function(manualClick) {
+      if (manualClick) {
+        try { localStorage.removeItem('creationcue_vip_supporters'); } catch(e) {}
+        if (typeof showToast === 'function') showToast("Syncing VIP list from cloud...");
+      }
+
+      if (typeof firebase !== 'undefined' && firebase.database) {
+        firebase.database().ref('vip_supporters').once('value').then(function(snap) {
+          var val = snap.val();
+          if (val && Array.isArray(val) && val.length > 0) {
+            window.vipSupportersList = val;
+            try { localStorage.setItem('creationcue_vip_supporters', JSON.stringify(val)); } catch(e) {}
+            renderVipList();
+            syncVipTokenClaims();
+            if (manualClick && typeof showToast === 'function') showToast("Synced " + val.length + " supporters from cloud!");
+          } else if (val && typeof val === 'object') {
+            window.vipSupportersList = Object.values(val);
+            try { localStorage.setItem('creationcue_vip_supporters', JSON.stringify(window.vipSupportersList)); } catch(e) {}
+            renderVipList();
+            syncVipTokenClaims();
+            if (manualClick && typeof showToast === 'function') showToast("Synced " + window.vipSupportersList.length + " supporters!");
+          }
+        }).catch(function(err) {
+          console.warn("VIP sync error:", err);
+          if (manualClick && typeof showToast === 'function') showToast("Sync failed: " + err.message);
+        });
+      }
+    };
+
+    function loadVipSupporters() {
+      loadLocalVipSupporters();
+      renderVipList();
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.database) {
+          firebase.database().ref('vip_supporters').on('value', function(snap) {
+            var val = snap.val();
+            if (val && Array.isArray(val) && val.length > 0) {
+              window.vipSupportersList = val;
+              try { localStorage.setItem('creationcue_vip_supporters', JSON.stringify(val)); } catch(e) {}
+              renderVipList();
+              syncVipTokenClaims();
+            } else if (val && typeof val === 'object') {
+              window.vipSupportersList = Object.values(val);
+              try { localStorage.setItem('creationcue_vip_supporters', JSON.stringify(window.vipSupportersList)); } catch(e) {}
+              renderVipList();
+              syncVipTokenClaims();
+            }
+          });
+        }
+      } catch (e) {
+        console.warn("Firebase not ready for VIP list:", e);
+      }
+    }
+
+    function loadLocalVipSupporters() {
+      try {
+        var saved = localStorage.getItem('creationcue_vip_supporters');
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= DEFAULT_VIP_SUPPORTERS.length) {
+            window.vipSupportersList = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      window.vipSupportersList = JSON.parse(JSON.stringify(DEFAULT_VIP_SUPPORTERS));
+      try { localStorage.setItem('creationcue_vip_supporters', JSON.stringify(window.vipSupportersList)); } catch(e) {}
+    }
+
+    function saveVipSupporters(list) {
+      window.vipSupportersList = list;
+      try {
+        localStorage.setItem('creationcue_vip_supporters', JSON.stringify(list));
+      } catch (e) {}
+
+      try {
+        if (typeof firebase !== 'undefined' && firebase.database) {
+          firebase.database().ref('vip_supporters').set(list).catch(function(err) {
+            console.warn("Could not sync VIP list to Firebase:", err);
+          });
+        }
+      } catch (e) {}
+    }
+
+    window.saveNewVipSupporter = function() {
+      var name = document.getElementById('new-vip-name').value.trim();
+      var platform = document.getElementById('new-vip-platform').value;
+      var notes = document.getElementById('new-vip-notes').value.trim();
+      var link = document.getElementById('new-vip-link').value.trim();
+
+      if (!name) {
+        alert("Please enter a supporter name or handle.");
+        return;
+      }
+
+      if (!link) {
+        if (platform === 'reddit') {
+          var cleanUser = name.replace(/^u\//i, '');
+          link = 'https://www.reddit.com/user/' + cleanUser + '/';
+        } else if (platform === 'facebook') {
+          link = 'https://www.facebook.com/messages/';
+        }
+      }
+
+      var newItem = {
+        id: 'vip_' + Date.now(),
+        name: name,
+        platform: platform,
+        notes: notes || 'Direct Supporter',
+        link: link,
+        dateAdded: new Date().toISOString().split('T')[0]
+      };
+
+      window.vipSupportersList.unshift(newItem);
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+      toggleAddVipForm(false);
+
+      document.getElementById('new-vip-name').value = '';
+      document.getElementById('new-vip-notes').value = '';
+      document.getElementById('new-vip-link').value = '';
+
+      if (typeof showToast === 'function') showToast("Added " + name + " to VIP supporters!");
+    };
+
+    window.deleteVipSupporter = function(id) {
+      var item = window.vipSupportersList.find(function(x) { return x.id == id; });
+      var name = item ? item.name : 'this supporter';
+      if (!confirm("Are you sure you want to remove " + name + " from the VIP supporters list?")) return;
+      window.vipSupportersList = window.vipSupportersList.filter(function(x) { return x.id != id; });
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+      if (typeof showToast === 'function') showToast("Removed " + name);
+    };
+
+    window.filterVipList = function(filter) {
+      if (!window.vipSupportersList || window.vipSupportersList.length === 0) {
+        loadLocalVipSupporters();
+      }
+      window.vipActiveFilter = filter;
+      document.querySelectorAll('.vip-filter-btn').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+      });
+      renderVipList();
+    };
+
+    function generateVipSecureToken() {
+      var array = new Uint8Array(16);
+      window.crypto.getRandomValues(array);
+      var token = '';
+      for (var i = 0; i < array.length; i++) {
+        token += array[i].toString(16).padStart(2, '0');
+      }
+      return token;
+    }
+
+    function getVipStats(item) {
+      var history = Array.isArray(item.sentHistory) ? item.sentHistory : [];
+      var tracked = history.filter(function(h) { return !!h.tokenId; });
+      var claimedCount = tracked.filter(function(h) { return !!h.claimed; }).length;
+      var unclaimedStreak = 0;
+      for (var i = tracked.length - 1; i >= 0; i--) {
+        if (!tracked[i].claimed) {
+          unclaimedStreak++;
+        } else {
+          break;
+        }
+      }
+      var isPaused = !!item.paused;
+      var isQuiet = !isPaused && unclaimedStreak >= 2;
+      var isActive = !isPaused && !isQuiet && (claimedCount > 0 || !!item.lastRepliedAt || (item.ratingCount || 0) > 0);
+      return {
+        trackedSent: tracked.length,
+        claimedCount: claimedCount,
+        unclaimedStreak: unclaimedStreak,
+        isPaused: isPaused,
+        isQuiet: isQuiet,
+        isActive: isActive
+      };
+    }
+
+    function syncVipTokenClaims() {
+      if (typeof firebase === 'undefined' || !firebase.database || !Array.isArray(window.vipSupportersList)) return;
+      var pendingChecks = [];
+      window.vipSupportersList.forEach(function(supporter) {
+        if (Array.isArray(supporter.sentHistory)) {
+          supporter.sentHistory.forEach(function(entry) {
+            if (entry.tokenId && !entry.claimed) {
+              pendingChecks.push({ supporter: supporter, entry: entry });
+            }
+          });
+        }
+      });
+      if (pendingChecks.length === 0) return;
+
+      var updated = false;
+      var remaining = pendingChecks.length;
+      pendingChecks.forEach(function(item) {
+        firebase.database().ref('one_time_tokens/' + item.entry.tokenId).once('value').then(function(snap) {
+          var val = snap.val();
+          if (val && val.claimed) {
+            item.entry.claimed = true;
+            item.entry.claimedAt = val.claimedAt || Date.now();
+            if (val.code) item.entry.code = val.code;
+            if (item.supporter.lastSent && item.supporter.lastSent.tokenId === item.entry.tokenId) {
+              item.supporter.lastSent.claimed = true;
+              item.supporter.lastSent.claimedAt = item.entry.claimedAt;
+              if (val.code) item.supporter.lastSent.code = val.code;
+            }
+            item.supporter.lastClaimedAt = item.entry.claimedAt;
+            updated = true;
+          }
+        }).catch(function() {}).finally(function() {
+          remaining--;
+          if (remaining === 0 && updated) {
+            saveVipSupporters(window.vipSupportersList);
+            renderVipList();
+          }
+        });
+      });
+    }
+
+    window.markVipReplied = function(id) {
+      var item = window.vipSupportersList.find(function(x) { return x.id == id; });
+      if (!item) return;
+      item.lastRepliedAt = Date.now();
+      item.lastRepliedDate = new Date().toLocaleDateString();
+      item.replyCount = (item.replyCount || 0) + 1;
+      if (item.paused) item.paused = false;
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+      if (typeof showToast === 'function') showToast("Logged reply from " + item.name + "!");
+    };
+
+    window.markVipRated = function(id) {
+      var item = window.vipSupportersList.find(function(x) { return x.id == id; });
+      if (!item) return;
+      item.ratingCount = (item.ratingCount || 0) + 1;
+      item.lastRatedAt = Date.now();
+      item.lastRatedDate = new Date().toLocaleDateString();
+      if (item.paused) item.paused = false;
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+      if (typeof showToast === 'function') showToast("Logged 5★ rating from " + item.name + " (Total: " + item.ratingCount + ")");
+    };
+
+    window.toggleVipPaused = function(id) {
+      var item = window.vipSupportersList.find(function(x) { return x.id == id; });
+      if (!item) return;
+      item.paused = !item.paused;
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+      if (typeof showToast === 'function') showToast(item.paused ? ("Paused " + item.name) : ("Reactivated " + item.name));
+    };
+
+    window.sendVipCheckIn = function(id) {
+      var supporter = window.vipSupportersList.find(function(x) { return x.id == id; });
+      if (!supporter) return;
+      var cleanName = supporter.name.replace(/^u\//i, '');
+      var checkInMsg = "Hey " + cleanName + "! Just checking in — are you still using a Wear OS watch and interested in free codes for my new watch face releases? No worries at all if not, just don't want to spam your inbox!";
+      copyVipTextToClipboard(checkInMsg);
+      if (typeof showToast === 'function') showToast("Copied check-in DM for " + supporter.name + "! Opening chat...");
+      openVipSupporterChat(supporter, cleanName, "Quick check-in from Creation Cue", checkInMsg);
+    };
+
+    function copyVipTextToClipboard(text) {
+      var copied = false;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        console.warn("execCommand copy fallback error:", e);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          copied = true;
+        }).catch(function(err) {
+          console.warn("navigator.clipboard.writeText error:", err);
+          if (!copied) {
+            prompt("Please copy the message manually (Ctrl+C):", text);
+          }
+        });
+      } else if (!copied) {
+        prompt("Please copy the message manually (Ctrl+C):", text);
+      }
+    }
+
+    function openVipSupporterChat(supporter, cleanName, subject, bodyMsg) {
+      if (supporter.platform === 'reddit') {
+        if (supporter.link && supporter.link.includes('reddit.com')) {
+          window.open(supporter.link, '_blank');
+        } else {
+          var composeUrl = "https://www.reddit.com/message/compose/?to=" + encodeURIComponent(cleanName) +
+                           "&subject=" + encodeURIComponent(subject) +
+                           "&message=" + encodeURIComponent(bodyMsg);
+          window.open(composeUrl, '_blank');
+        }
+      } else if (supporter.platform === 'facebook') {
+        if (supporter.link && supporter.link.includes('facebook.com')) {
+          window.open(supporter.link, '_blank');
+        } else {
+          window.open('https://www.facebook.com/messages/', '_blank');
+        }
+      } else if (supporter.platform === 'email') {
+        var mailtoUrl = "mailto:" + encodeURIComponent(cleanName) +
+                        "?subject=" + encodeURIComponent(subject) +
+                        "&body=" + encodeURIComponent(bodyMsg);
+        window.location.href = mailtoUrl;
+      }
+    }
+
+    window.renderVipList = function() {
+      var listEl = document.getElementById('vip-supporters-list');
+      if (!listEl) return;
+
+      var total = window.vipSupportersList.length;
+      var redditCnt = window.vipSupportersList.filter(function(x) { return x.platform === 'reddit' && !x.paused; }).length;
+      var fbCnt = window.vipSupportersList.filter(function(x) { return x.platform === 'facebook' && !x.paused; }).length;
+      var emailCnt = window.vipSupportersList.filter(function(x) { return x.platform === 'email' && !x.paused; }).length;
+      var activeCnt = window.vipSupportersList.filter(function(x) { return getVipStats(x).isActive; }).length;
+      var quietCnt = window.vipSupportersList.filter(function(x) { return getVipStats(x).isQuiet; }).length;
+      var pausedCnt = window.vipSupportersList.filter(function(x) { return !!x.paused; }).length;
+
+      var cntAllEl = document.getElementById('vip-cnt-all');
+      if (cntAllEl) cntAllEl.textContent = total;
+      var cntBadgeEl = document.getElementById('vip-count-badge');
+      if (cntBadgeEl) cntBadgeEl.textContent = total + ' Supporters';
+      var cntRedditEl = document.getElementById('vip-cnt-reddit');
+      if (cntRedditEl) cntRedditEl.textContent = redditCnt;
+      var cntFbEl = document.getElementById('vip-cnt-facebook');
+      if (cntFbEl) cntFbEl.textContent = fbCnt;
+      var cntEmailEl = document.getElementById('vip-cnt-email');
+      if (cntEmailEl) cntEmailEl.textContent = emailCnt;
+      var cntActiveEl = document.getElementById('vip-cnt-active');
+      if (cntActiveEl) cntActiveEl.textContent = activeCnt;
+      var cntQuietEl = document.getElementById('vip-cnt-quiet');
+      if (cntQuietEl) cntQuietEl.textContent = quietCnt;
+      var cntPausedEl = document.getElementById('vip-cnt-paused');
+      if (cntPausedEl) cntPausedEl.textContent = pausedCnt;
+
+      var search = (document.getElementById('vip-search-input') ? document.getElementById('vip-search-input').value : '').toLowerCase().trim();
+
+      var filtered = window.vipSupportersList.filter(function(item) {
+        var stats = getVipStats(item);
+        if (window.vipActiveFilter === 'active') {
+          if (!stats.isActive) return false;
+        } else if (window.vipActiveFilter === 'quiet') {
+          if (!stats.isQuiet) return false;
+        } else if (window.vipActiveFilter === 'paused') {
+          if (!stats.isPaused) return false;
+        } else if (window.vipActiveFilter !== 'all') {
+          if (item.platform !== window.vipActiveFilter || stats.isPaused) return false;
+        }
+        if (!search) return true;
+        return (item.name && item.name.toLowerCase().includes(search)) ||
+               (item.notes && item.notes.toLowerCase().includes(search)) ||
+               (item.platform && item.platform.toLowerCase().includes(search));
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="text-align:center; padding:20px; color:var(--muted); font-size:12px;">No supporters found matching filter.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(item) {
+        var stats = getVipStats(item);
+        var platformBadge = '';
+        if (item.platform === 'reddit') {
+          platformBadge = '<span class="vip-badge-reddit">Reddit</span>';
+        } else if (item.platform === 'facebook') {
+          platformBadge = '<span class="vip-badge-facebook">Facebook</span>';
+        } else {
+          platformBadge = '<span class="vip-badge-email">Email</span>';
+        }
+
+        var profileLink = item.link ? item.link : (item.platform === 'reddit' ? 'https://www.reddit.com/user/' + item.name.replace(/^u\//i, '') + '/' : '#');
+
+        var statusBadges = [];
+        if (item.lastSent) {
+          if (item.lastSent.tokenId) {
+            if (item.lastSent.claimed) {
+              statusBadges.push('<span style="font-size:10px; color:var(--green); background:rgba(76,175,80,0.12); border:1px solid rgba(76,175,80,0.3); padding:2px 6px; border-radius:3px;" title="Claimed on ' + (item.lastSent.claimedAt ? new Date(item.lastSent.claimedAt).toLocaleDateString() : '') + '">✓ Claimed: ' + (item.lastSent.promoName || 'Link') + '</span>');
+            } else {
+              statusBadges.push('<span style="font-size:10px; color:#fbbf24; background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.3); padding:2px 6px; border-radius:3px;" title="Sent ' + (item.lastSent.date || '') + ' — waiting to be claimed">⏳ Unclaimed: ' + (item.lastSent.promoName || 'Link') + '</span>');
+            }
+          } else {
+            statusBadges.push('<span style="font-size:10px; color:var(--green); background:rgba(76,175,80,0.12); border:1px solid rgba(76,175,80,0.25); padding:2px 6px; border-radius:3px;" title="Code: ' + (item.lastSent.code || '') + '">Sent: ' + (item.lastSent.promoName || 'Code') + ' (' + (item.lastSent.date || '') + ')</span>');
+          }
+        }
+        if (stats.isQuiet) {
+          statusBadges.push('<span style="font-size:10px; color:#f87171; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); padding:2px 6px; border-radius:3px; font-weight:700;">⚠️ Quiet (' + stats.unclaimedStreak + ' unclaimed)</span>');
+        }
+        if (stats.isPaused) {
+          statusBadges.push('<span style="font-size:10px; color:var(--muted); background:rgba(148,163,184,0.12); border:1px solid var(--border); padding:2px 6px; border-radius:3px;">⏸️ Paused</span>');
+        }
+
+        var metaParts = [];
+        if (stats.trackedSent > 0) metaParts.push('Claimed ' + stats.claimedCount + '/' + stats.trackedSent);
+        if (item.lastRepliedDate) metaParts.push('💬 Replied ' + item.lastRepliedDate);
+        if (item.ratingCount > 0) metaParts.push('⭐ ' + item.ratingCount);
+        var metaLine = metaParts.length > 0 ? ('<span style="color:var(--yellow); font-weight:600;">' + metaParts.join(' • ') + '</span> — ') : '';
+
+        var checkInBtn = stats.isQuiet
+          ? '<button type="button" class="btn small" onclick="sendVipCheckIn(\'' + item.id + '\')" style="background:rgba(245,158,11,0.15); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); font-size:10px; padding:4px 7px; cursor:pointer;" title="Copy soft check-in DM & open chat">👋 Check-in</button>'
+          : '';
+
+        return `
+          <div class="vip-item-row" style="${stats.isPaused ? 'opacity:0.55;' : ''}">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+              ${platformBadge}
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <a href="${profileLink}" target="_blank" rel="noopener noreferrer" style="font-weight:700; color:var(--text); font-size:13px; text-decoration:none; display:flex; align-items:center; gap:4px;" title="Open Profile / Chat">
+                    <span>${item.name}</span>
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  </a>
+                  ${statusBadges.join('')}
+                </div>
+                <div style="font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                  ${metaLine}${item.notes || 'VIP Supporter'}
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:5px; flex:none;">
+              ${checkInBtn}
+              <button type="button" onclick="markVipReplied('${item.id}')" style="background:rgba(255,255,255,0.06); border:1px solid var(--border); color:var(--text); border-radius:4px; cursor:pointer; padding:3px 6px; font-size:11px;" title="Mark as Replied today">💬</button>
+              <button type="button" onclick="markVipRated('${item.id}')" style="background:rgba(245,197,24,0.12); border:1px solid rgba(245,197,24,0.3); color:var(--yellow); border-radius:4px; cursor:pointer; padding:3px 6px; font-size:11px;" title="Log a 5★ Rating">⭐</button>
+              <button type="button" onclick="toggleVipPaused('${item.id}')" style="background:rgba(255,255,255,0.06); border:1px solid var(--border); color:var(--muted); border-radius:4px; cursor:pointer; padding:3px 6px; font-size:11px;" title="${stats.isPaused ? 'Reactivate supporter' : 'Pause supporter (hide from active list)'}">${stats.isPaused ? '▶️' : '⏸️'}</button>
+              <button type="button" class="btn small" onclick="sendCouponToVip('${item.id}')" style="background:var(--yellow); color:black; font-weight:700; font-size:11px; padding:4px 10px; display:flex; align-items:center; gap:4px; cursor:pointer;" title="Generate tracked 1-click claim link & open chat">
+                <span>Send Coupon</span>
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+              <button type="button" onclick="deleteVipSupporter('${item.id}')" style="background:none; border:none; color:var(--muted); cursor:pointer; padding:4px; font-size:14px; opacity:0.6;" title="Remove supporter">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    window.sendCouponToVip = function(supporterId) {
+      var supporter = window.vipSupportersList.find(function(x) { return x.id == supporterId; });
+      if (!supporter) return;
+
+      var activePromoId = typeof promoId !== 'undefined' ? promoId : '';
+      var activePromoData = typeof promoData !== 'undefined' && promoData ? promoData : null;
+      var activePromoName = (activePromoData && activePromoData.name) ? activePromoData.name : (activePromoId ? activePromoId.toUpperCase() : 'Wear OS Watch Face');
+
+      if (!activePromoId) {
+        alert("Promotion details are not loaded yet. Please wait a moment and try again.");
+        return;
+      }
+
+      var total = (activePromoData && activePromoData.totalCoupons) || 0;
+      var claimed = (activePromoData && activePromoData.claimedCount) || 0;
+      if (total > 0 && claimed >= total) {
+        alert("All coupons in '" + activePromoName + "' have been claimed!");
+        return;
+      }
+
+      var tokenId = generateVipSecureToken();
+      var claimLink = "https://creationcue.web.app/claim?t=" + tokenId;
+
+      var confirmMsg = "Send tracked 1-click coupon link to " + supporter.name + "?\n\n" +
+                       "• Promotion: " + activePromoName + "\n" +
+                       "• Message Style: Option " + window.vipSelectedTemplateId + "\n" +
+                       "• Tracked Link: " + claimLink + "\n" +
+                       "• Platform: " + supporter.platform.toUpperCase() + "\n\n" +
+                       "(Coupon is only used when they claim it, and you'll see ✓ Claimed automatically!)\n" +
+                       "Click OK to copy the personalized message & open their chat.";
+
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        firebase.database().ref('one_time_tokens/' + tokenId).set({
+          promoId: activePromoId,
+          claimed: false,
+          createdAt: firebase.database.ServerValue.TIMESTAMP,
+          vipSupporterId: supporter.id,
+          vipSupporterName: supporter.name
+        });
+      } catch (e) {
+        console.warn("Could not save one-time token:", e);
+        alert("Error creating tracked link: " + e.message);
+        return;
+      }
+
+      var cleanName = supporter.name.replace(/^u\//i, '');
+      var ta = document.getElementById('vip-custom-template');
+      var template = (ta && ta.value.trim()) ? ta.value : VIP_MESSAGE_TEMPLATES[window.vipSelectedTemplateId || 1];
+
+      var finalMsg = template
+        .replace(/{name}/g, cleanName)
+        .replace(/{promo_name}/g, activePromoName)
+        .replace(/{claim_link}/g, claimLink)
+        .replace(/{code}/g, claimLink)
+        .replace(/{direct_link}/g, claimLink);
+
+      copyVipTextToClipboard(finalMsg);
+
+      var sentRecord = {
+        promoId: activePromoId,
+        promoName: activePromoName,
+        tokenId: tokenId,
+        code: '',
+        date: new Date().toLocaleDateString(),
+        sentAt: Date.now(),
+        claimed: false
+      };
+      if (!Array.isArray(supporter.sentHistory)) supporter.sentHistory = [];
+      supporter.sentHistory.push(sentRecord);
+      supporter.lastSent = sentRecord;
+      saveVipSupporters(window.vipSupportersList);
+      renderVipList();
+
+      if (typeof showToast === 'function') {
+        showToast("Copied Option " + window.vipSelectedTemplateId + " DM for " + supporter.name + "! Chat opened.");
+      }
+
+      openVipSupporterChat(supporter, cleanName, "Exclusive Watch Face Code: " + activePromoName, finalMsg);
+    };
+
+    // Initialize VIP module & default template
+    selectVipTemplate(1);
+    loadVipSupporters();
   </script>
 </body>
 </html>
