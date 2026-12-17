@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T03:19:15.876Z",
+  "lastUpdated": "2026-12-17T09:48:29.119Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -507,7 +507,7 @@
     },
     {
       "date": "2026-12-17",
-      "timestamp": "2026-12-17T03:19:15.876Z",
+      "timestamp": "2026-12-17T09:48:29.119Z",
       "avgRating": 4.49,
       "weightedAvg": 4.49,
       "ratedCount": 31,
@@ -1310,7 +1310,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1341,7 +1347,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -1372,7 +1384,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -1403,7 +1421,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 8,
@@ -1434,7 +1458,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2020,7 +2050,7 @@
     {
       "id": "cue137",
       "title": "CUE137",
-      "playStoreTitle": "Analog Watch Face CUE137",
+      "playStoreTitle": "CUE137",
       "packageName": "com.creation.cue137watchface",
       "companionVersion": "Android 16 API & Design Update (v10000009)",
       "companionStatus": "completed",
@@ -2036,8 +2066,8 @@
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000009,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -4346,7 +4376,7 @@
     {
       "id": "crc034",
       "title": "CRC034",
-      "playStoreTitle": "Info Watch Face crc034",
+      "playStoreTitle": "CRC034",
       "packageName": "com.watchfacestudio.crc034",
       "companionVersion": "Android 16 API & Design Update (v10000018)",
       "companionStatus": "completed",
@@ -4371,8 +4401,8 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000018,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "500+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -4426,7 +4456,7 @@
     {
       "id": "crc031",
       "title": "CRC031",
-      "playStoreTitle": "CRC031",
+      "playStoreTitle": "Word Watch face crc031",
       "packageName": "com.watchfacestudio.crc031",
       "companionVersion": "Android 16 API & Design Update (v10000011)",
       "companionStatus": "completed",
@@ -4451,8 +4481,8 @@
       ],
       "bundleCount": 12,
       "latestBundleVersionCode": 10000011,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "100+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -4680,7 +4710,7 @@
     {
       "id": "ccwf022",
       "title": "CCWF022",
-      "playStoreTitle": "Digital Watch Face Ccwf022",
+      "playStoreTitle": "CCWF022",
       "packageName": "com.watchfacestudio.ccwf022",
       "companionVersion": "Android 16 API & Design Update (v10000016)",
       "companionStatus": "completed",
@@ -4696,8 +4726,8 @@
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000016,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
