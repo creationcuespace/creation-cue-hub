@@ -1398,7 +1398,7 @@
 
     function attemptClaim() {
       var now = Date.now();
-      if (promoData.startsAt && now < promoData.startsAt) {
+      if (!isTokenClaim && promoData.startsAt && now < promoData.startsAt) {
         showToast("Promotion has not started yet!");
         isClaiming = false;
         resetClaimButton();
@@ -1555,7 +1555,7 @@
         return;
       }
       
-      var isScheduled = promoData.startsAt && now < promoData.startsAt;
+      var isScheduled = !isTokenClaim && promoData.startsAt && now < promoData.startsAt;
       var isExpired = promoData.expiresAt && now > promoData.expiresAt;
       
       if (isScheduled) {
