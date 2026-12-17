@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T14:22:28.675Z",
+  "lastUpdated": "2026-12-17T03:19:15.876Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -504,6 +504,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 31,
       "totalWeight": 4145
+    },
+    {
+      "date": "2026-12-17",
+      "timestamp": "2026-12-17T03:19:15.876Z",
+      "avgRating": 4.49,
+      "weightedAvg": 4.49,
+      "ratedCount": 31,
+      "totalWeight": 4151
     }
   ],
   "results": [
@@ -1115,7 +1123,13 @@
       "wearRollout": "100%",
       "wearNotes": "▸Minor adjustments to shadow effects.\n▸Now includes more color options.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1146,7 +1160,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1177,7 +1197,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -1208,7 +1234,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 11,
@@ -1241,7 +1273,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2978,7 +3016,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "5K+",
       "rating": 4.5,
-      "ratingCount": "61",
+      "ratingCount": "62",
       "ratingsByCountry": {
         "US": 4.5
       },
@@ -4388,7 +4426,7 @@
     {
       "id": "crc031",
       "title": "CRC031",
-      "playStoreTitle": "Word Watch face crc031",
+      "playStoreTitle": "CRC031",
       "packageName": "com.watchfacestudio.crc031",
       "companionVersion": "Android 16 API & Design Update (v10000011)",
       "companionStatus": "completed",
@@ -4413,8 +4451,8 @@
       ],
       "bundleCount": 12,
       "latestBundleVersionCode": 10000011,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -4508,7 +4546,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "500+",
       "rating": 4.8,
-      "ratingCount": "21",
+      "ratingCount": "22",
       "ratingsByCountry": {
         "US": 4.8
       },
@@ -4785,7 +4823,7 @@
       "lastUpdatedDate": "Nov 10, 2026",
       "downloads": "10K+",
       "rating": 4.6,
-      "ratingCount": "397",
+      "ratingCount": "401",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.6,
