@@ -2890,7 +2890,7 @@ AAAA-BBBB-CCCC"></textarea>
 
       if (!link) {
         if (platform === 'reddit') {
-          var cleanUser = name.replace(/^u//i, '');
+          var cleanUser = name.replace(/^u\//i, '');
           link = 'https://www.reddit.com/user/' + cleanUser + '/';
         }
       }
@@ -2983,7 +2983,7 @@ AAAA-BBBB-CCCC"></textarea>
           platformBadge = '<span class="vip-badge-email">Email</span>';
         }
 
-        var profileLink = item.link ? item.link : (item.platform === 'reddit' ? 'https://www.reddit.com/user/' + item.name.replace(/^u//i, '') + '/' : '#');
+        var profileLink = item.link ? item.link : (item.platform === 'reddit' ? 'https://www.reddit.com/user/' + item.name.replace(/^u\//i, '') + '/' : '#');
 
         var lastSentHtml = '';
         if (item.lastSent) {
@@ -3230,7 +3230,7 @@ AAAA-BBBB-CCCC"></textarea>
 
     function proceedDispenseCoupon(supporter, promoName, code, promoId) {
       var directLink = "https://play.google.com/redeem?code=" + encodeURIComponent(code);
-      var cleanName = supporter.name.replace(/^u//i, '');
+      var cleanName = supporter.name.replace(/^u\//i, '');
 
       // Format template
       var template = document.getElementById('vip-custom-template') ? document.getElementById('vip-custom-template').value : '';
@@ -3293,11 +3293,15 @@ AAAA-BBBB-CCCC"></textarea>
 
       // Open Chat / Compose immediately without setTimeout to prevent popup blocker
       if (supporter.platform === 'reddit') {
-        // Open Reddit Compose with prefilled message
-        var composeUrl = "https://www.reddit.com/message/compose/?to=" + encodeURIComponent(cleanName) + 
-                         "&subject=" + encodeURIComponent("Exclusive Watch Face Code: " + promoName) + 
-                         "&message=" + encodeURIComponent(finalMsg);
-        window.open(composeUrl, '_blank');
+        if (supporter.link && supporter.link.includes('reddit.com')) {
+          window.open(supporter.link, '_blank');
+        } else {
+          // Fallback: Open Reddit Compose with prefilled message
+          var composeUrl = "https://www.reddit.com/message/compose/?to=" + encodeURIComponent(cleanName) + 
+                           "&subject=" + encodeURIComponent("Exclusive Watch Face Code: " + promoName) + 
+                           "&message=" + encodeURIComponent(finalMsg);
+          window.open(composeUrl, '_blank');
+        }
       } else if (supporter.platform === 'facebook') {
         if (supporter.link && supporter.link.includes('facebook.com')) {
           window.open(supporter.link, '_blank');
