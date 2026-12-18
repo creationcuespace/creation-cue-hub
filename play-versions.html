@@ -3288,7 +3288,7 @@
   </div>
 
   <!-- Details Panel Sidebar / Mobile Bottom Sheet -->
-  <div id="details-backdrop" onclick="closeDetailsPanel()"></div>
+  <div id="details-backdrop" onclick="handleDetailsBackdropClick(event)"></div>
   <div id="details-panel">
     <div class="mobile-handle"></div>
     <div class="details-header" style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
@@ -5725,6 +5725,23 @@
           if (typeof body.scrollTo === 'function') body.scrollTo(0, 0);
         }
       });
+    }
+
+    function handleDetailsBackdropClick(event) {
+      const backdrop = document.getElementById('details-backdrop');
+      if (backdrop && event && typeof event.clientX === 'number') {
+        backdrop.style.pointerEvents = 'none';
+        const under = document.elementFromPoint(event.clientX, event.clientY);
+        backdrop.style.pointerEvents = '';
+        if (under) {
+          const targetFace = under.closest('.grid-card, tbody tr');
+          if (targetFace && !under.closest('input, textarea, a, button, .copy-btn, .grid-card-cb-wrapper')) {
+            targetFace.click();
+            return;
+          }
+        }
+      }
+      closeDetailsPanel();
     }
 
     function closeDetailsPanel() {
