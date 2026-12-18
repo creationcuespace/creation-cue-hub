@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17T09:48:29.119Z",
+  "lastUpdated": "2026-12-18T03:18:45.758Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -512,6 +512,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 31,
       "totalWeight": 4151
+    },
+    {
+      "date": "2026-12-18",
+      "timestamp": "2026-12-18T03:18:45.758Z",
+      "avgRating": 4.49,
+      "weightedAvg": 4.49,
+      "ratedCount": 31,
+      "totalWeight": 4163
     }
   ],
   "results": [
@@ -1573,7 +1581,13 @@
       "wearRollout": "100%",
       "wearNotes": "Added a few more colours and slightly lengthened the minute hand for an improved look.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1643,7 +1657,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 8,
@@ -1674,7 +1694,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1721,7 +1747,7 @@
       "lastUpdatedDate": "Nov 14, 2026",
       "downloads": "500+",
       "rating": 4.2,
-      "ratingCount": "27",
+      "ratingCount": "28",
       "ratingsByCountry": {
         "US": 4.2
       },
@@ -1735,7 +1761,7 @@
     {
       "id": "cue147",
       "title": "CUE147",
-      "playStoreTitle": "Digital Watch Face CUE147",
+      "playStoreTitle": "Weather Watch Face CUE147",
       "packageName": "com.creation.cue147watchface",
       "companionVersion": "Android 16 API & Design Update (v10000006)",
       "companionStatus": "completed",
@@ -1746,7 +1772,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -1894,7 +1926,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -1966,7 +2004,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -1997,7 +2041,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -2030,7 +2080,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 8,
@@ -2050,7 +2106,7 @@
     {
       "id": "cue137",
       "title": "CUE137",
-      "playStoreTitle": "CUE137",
+      "playStoreTitle": "Analog Watch Face CUE137",
       "packageName": "com.creation.cue137watchface",
       "companionVersion": "Android 16 API & Design Update (v10000009)",
       "companionStatus": "completed",
@@ -2061,13 +2117,19 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000009,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "100+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -2092,7 +2154,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2129,7 +2197,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2199,7 +2273,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2230,7 +2310,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2261,7 +2347,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2294,7 +2386,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -2327,7 +2425,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -2347,7 +2451,7 @@
     {
       "id": "cue129",
       "title": "CUE129",
-      "playStoreTitle": "Fusion Watch Face CUE129",
+      "playStoreTitle": "Hybrid Watch Face CUE129",
       "packageName": "com.creation.cue129watchface",
       "companionVersion": "Android 16 API & Design Update (v10000007)",
       "companionStatus": "completed",
@@ -2358,7 +2462,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2378,7 +2488,7 @@
     {
       "id": "cue128",
       "title": "CUE128",
-      "playStoreTitle": "Analog Watch Face cue128",
+      "playStoreTitle": "Analog Watch Face CUE128",
       "packageName": "com.creation.cue128watchface",
       "companionVersion": "Android 16 API & Design Update (v10000016)",
       "companionStatus": "completed",
@@ -2389,7 +2499,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2409,7 +2525,7 @@
     {
       "id": "cue127",
       "title": "CUE127",
-      "playStoreTitle": "Digital Watch Face cue127",
+      "playStoreTitle": "Digital Watch Face CUE127",
       "packageName": "com.creation.cue127watchface",
       "companionVersion": "Android 16 API & Design Update (v10000006)",
       "companionStatus": "completed",
@@ -2420,7 +2536,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 9,
@@ -2440,7 +2562,7 @@
     {
       "id": "cue126",
       "title": "CUE126",
-      "playStoreTitle": "Digital Watch Face cue126",
+      "playStoreTitle": "Digital Watch Face CUE126",
       "packageName": "com.creation.cue126watchface",
       "companionVersion": "Android 16 API & Design Update (v10000008)",
       "companionStatus": "completed",
@@ -2451,7 +2573,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [],
       "bundleCount": 10,
@@ -2482,7 +2610,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2522,7 +2656,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2562,7 +2702,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2602,7 +2748,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2691,7 +2843,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2731,7 +2889,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2869,7 +3033,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2909,7 +3079,13 @@
       "wearRollout": "100%",
       "wearNotes": "Missing seconds hand added.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2923,7 +3099,7 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000015,
-      "lastUpdatedDate": "Oct 21, 2026",
+      "lastUpdatedDate": "Oct 22, 2026",
       "downloads": "100+",
       "rating": null,
       "ratingCount": null,
@@ -2949,7 +3125,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -2989,7 +3171,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3029,7 +3217,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3046,7 +3240,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "5K+",
       "rating": 4.5,
-      "ratingCount": "62",
+      "ratingCount": "64",
       "ratingsByCountry": {
         "US": 4.5
       },
@@ -3071,7 +3265,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3111,7 +3311,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3151,7 +3357,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3191,7 +3403,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3231,7 +3449,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3271,7 +3495,13 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3311,7 +3541,13 @@
       "wearRollout": "100%",
       "wearNotes": "▸ Made a few minor design adjustments.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3351,7 +3587,13 @@
       "wearRollout": "100%",
       "wearNotes": "Made some minor alignment fixes to the complications.",
       "storeLanguages": [
-        "en-GB"
+        "en-GB",
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3391,7 +3633,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3431,7 +3678,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3471,7 +3723,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3511,7 +3768,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3551,7 +3813,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3593,7 +3860,12 @@
       "wearRollout": "100%",
       "wearNotes": "Updated for Wear OS target SDK 35 compatibility, performance improvements, and bug fixes.",
       "storeLanguages": [
-        "en-US"
+        "en-US",
+        "de-DE",
+        "ko-KR",
+        "it-IT",
+        "pl-PL",
+        "pt-BR"
       ],
       "testingTracks": [
         {
@@ -3821,10 +4093,10 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000011,
-      "lastUpdatedDate": "Aug 26, 2026",
+      "lastUpdatedDate": "Aug 27, 2026",
       "downloads": "10K+",
       "rating": 4.2,
-      "ratingCount": "115",
+      "ratingCount": "114",
       "ratingsByCountry": {
         "US": 4.2,
         "KR": 4.9
@@ -4072,7 +4344,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "100K+",
       "rating": 4.6,
-      "ratingCount": "1.17K",
+      "ratingCount": "1.18K",
       "ratingsByCountry": {
         "US": 4.6,
         "GB": 4.5,
@@ -4376,7 +4648,7 @@
     {
       "id": "crc034",
       "title": "CRC034",
-      "playStoreTitle": "CRC034",
+      "playStoreTitle": "Info Watch Face crc034",
       "packageName": "com.watchfacestudio.crc034",
       "companionVersion": "Android 16 API & Design Update (v10000018)",
       "companionStatus": "completed",
@@ -4401,8 +4673,8 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000018,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "500+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -4710,7 +4982,7 @@
     {
       "id": "ccwf022",
       "title": "CCWF022",
-      "playStoreTitle": "CCWF022",
+      "playStoreTitle": "Digital Watch Face Ccwf022",
       "packageName": "com.watchfacestudio.ccwf022",
       "companionVersion": "Android 16 API & Design Update (v10000016)",
       "companionStatus": "completed",
@@ -4726,8 +4998,8 @@
       "testingTracks": [],
       "bundleCount": 10,
       "latestBundleVersionCode": 10000016,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "100+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
