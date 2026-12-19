@@ -7725,10 +7725,19 @@
           if (backdrop) backdrop.classList.add('open');
         }
         renderRoadmapTasks();
-        // Force fresh read from Firebase RTDB when opening the drawer
-        if (typeof firebase !== 'undefined' && firebase.database) {
-          firebase.database().ref('roadmap_tasks').once('value').then(function(snapshot) {
-            const val = snapshot.val();
+        // Force fresh read from Firebase RTDB via REST API (instant on mobile, never hangs on WebSocket)
+        (async function() {
+          try {
+            const user = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+            if (!user) {
+              const el = document.getElementById('roadmap-sync-status');
+              if (el) el.innerHTML = '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#f59e0b;"></span> <span>Not signed in</span>';
+              return;
+            }
+            const token = await user.getIdToken();
+            const res = await fetch('https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app/roadmap_tasks.json?auth=' + encodeURIComponent(token));
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const val = await res.json();
             if (val && Array.isArray(val) && val.length > 0) {
               roadmapTasks = val;
               try { localStorage.setItem('cc_roadmap_tasks', JSON.stringify(roadmapTasks)); } catch(e) {}
@@ -7736,11 +7745,11 @@
               renderRoadmapTasks();
               updateRoadmapBadge();
             }
-          }).catch(function(err) {
+          } catch (err) {
             const el = document.getElementById('roadmap-sync-status');
-            if (el) el.innerHTML = '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;"></span> <span>Sync failed: ' + (err && err.code ? err.code : 'offline') + '</span>';
-          });
-        }
+            if (el) el.innerHTML = '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;"></span> <span>Sync failed: ' + (err && err.message ? err.message : 'offline') + '</span>';
+          }
+        })();
       } catch (e) {
         console.error("Error opening roadmap panel:", e);
       }
