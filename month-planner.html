@@ -7623,9 +7623,12 @@
         }
       } catch (e) {}
 
-      // 2. Realtime Database Sync
+      // 2. Realtime Database Sync (wait for Firebase Auth so RTDB rules allow read)
       const rtdb = (typeof firebase !== 'undefined' && firebase.database) ? firebase.database() : null;
-      if (rtdb) {
+      let roadmapListenerAttached = false;
+      function attachRoadmapListener() {
+        if (!rtdb || roadmapListenerAttached) return;
+        roadmapListenerAttached = true;
         rtdb.ref('roadmap_tasks').on('value', function(snapshot) {
           const val = snapshot.val();
           if (val && Array.isArray(val) && val.length > 0) {
@@ -7635,7 +7638,6 @@
             renderRoadmapTasks();
             updateRoadmapBadge();
           } else if (!val) {
-            // Seed default tasks to Firebase if empty in DB
             rtdb.ref('roadmap_tasks').set(roadmapTasks).then(() => {
               updateRoadmapSyncStatus(true);
             }).catch(e => {
@@ -7645,8 +7647,16 @@
           }
         }, function(err) {
           console.warn("Roadmap tasks Firebase listener error:", err);
+          roadmapListenerAttached = false;
           updateRoadmapSyncStatus(false);
         });
+      }
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        firebase.auth().onAuthStateChanged(function(user) {
+          if (user) attachRoadmapListener();
+        });
+      } else if (rtdb) {
+        attachRoadmapListener();
       }
     }
 
