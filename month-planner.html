@@ -7612,23 +7612,6 @@
       }
 
 
-      // Auto-merge new default roadmap tasks if missing
-      (function() {
-        var changed = false;
-        DEFAULT_ROADMAP_TASKS.forEach(function(defTask) {
-          if (defTask.id === 'rm_amoledwatchfaces_complication' && !roadmapTasks.some(function(t) { return t.id === defTask.id; })) {
-            roadmapTasks.unshift(JSON.parse(JSON.stringify(defTask)));
-            changed = true;
-          }
-        });
-        if (changed) {
-          try { localStorage.setItem('cc_roadmap_tasks', JSON.stringify(roadmapTasks)); } catch(e) {}
-          if (typeof db !== 'undefined' && db) {
-            db.ref('roadmap_tasks').set(roadmapTasks).catch(function(){});
-          }
-        }
-      })();
-
       renderRoadmapTasks();
       updateRoadmapBadge();
 
@@ -7981,10 +7964,15 @@
           ? `<a href="${task.actionUrl}" target="_blank" class="roadmap-action-btn btn-gcp">${escapeHtml(task.actionLabel || '🔗 Open Link')}</a>`
           : '';
 
+        const isGuide = task.status === 'guide';
+        const headerIconHtml = isGuide
+          ? `<span style="font-size: 18px; line-height: 1; margin-top: 2px;" title="Ongoing Guide">📖</span>`
+          : `<input type="checkbox" class="roadmap-checkbox-custom" ${isDone ? 'checked' : ''} onchange="toggleRoadmapTask('${task.id}', this.checked)" title="Mark Task Complete">`;
+
         html += `
           <div class="roadmap-task-card ${isDone ? 'task-completed' : ''}" id="task-card-${task.id}">
             <div class="roadmap-task-header">
-              <input type="checkbox" class="roadmap-checkbox-custom" ${isDone ? 'checked' : ''} onchange="toggleRoadmapTask('${task.id}', this.checked)" title="Mark Task Complete">
+              ${headerIconHtml}
               <div style="flex: 1;">
                 <div class="roadmap-task-title">${escapeHtml(task.title)}</div>
                 <div class="roadmap-badges-row">
