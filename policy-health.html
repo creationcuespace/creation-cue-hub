@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Creation Cue — Policy Health & Pre-Publish Checker</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --border: rgba(255,255,255,0.09);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #f1b31c;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 22px; display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #000; border-color: var(--accent); }
+    .btn-primary:hover { opacity: 0.92; color: #000; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    }
+    .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+    .stat-val { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .c-green { color: var(--green); }
+    .c-amber { color: var(--amber); }
+    .c-red { color: var(--red); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 10px 0 4px; }
+    input[type="text"], textarea, select {
+      width: 100%; background: #0d111a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .counter { font-size: 11px; float: right; color: var(--muted); }
+    .counter.over { color: var(--red); font-weight: 700; }
+    .verdict {
+      margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+    }
+    .verdict.PASS { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.08); }
+    .verdict.WARNING { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.08); }
+    .verdict.BLOCKER { border-color: rgba(239,68,68,0.6); background: rgba(239,68,68,0.1); }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .pill-PASS { background: rgba(16,185,129,0.18); color: #34d399; }
+    .pill-WARNING { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .pill-BLOCKER { background: rgba(239,68,68,0.2); color: #f87171; }
+    .pill-ERROR { background: rgba(156,163,175,0.2); color: #d1d5db; }
+    ul.findings { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+    ul.findings li { margin: 4px 0; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+    .filter-bar input { max-width: 240px; }
+    .app-row {
+      border-top: 1px solid var(--border); padding: 10px 0;
+    }
+    .app-row:first-child { border-top: none; }
+    .app-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .app-title { font-weight: 700; font-size: 14px; }
+    .app-meta { font-size: 12px; color: var(--muted); }
+    .deadline-item {
+      padding: 10px 12px; border-radius: 8px; background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border); margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🛡️ Policy Health & Pre-Publish Checker</h1>
+      <div class="nav-links">
+        <a class="btn" href="/play-versions">📱 Play Versions</a>
+        <a class="btn" href="/month-planner">📅 Planner</a>
+      </div>
+    </header>
+
+    <div class="grid" id="summary-grid">
+      <div class="stat"><div class="stat-label">Audited Apps</div><div class="stat-val" id="stat-total">—</div></div>
+      <div class="stat"><div class="stat-label">Clean (Pass)</div><div class="stat-val c-green" id="stat-pass">—</div></div>
+      <div class="stat"><div class="stat-label">Warnings (Legacy Cleanup)</div><div class="stat-val c-amber" id="stat-warn">—</div></div>
+      <div class="stat"><div class="stat-label">Blockers (Fix Now)</div><div class="stat-val c-red" id="stat-block">—</div></div>
+    </div>
+
+    <!-- Live Pre-Publish Checker -->
+    <div class="card">
+      <h2>⚡ Pre-Publish Store Listing Checker (Google Play & Huawei)</h2>
+      <div class="row">
+        <div style="flex:1; min-width: 220px;">
+          <label>Preferred Language
+            <select id="chk-lang">
+              <option value="en-US">English (en-US)</option>
+              <option value="en-GB">English (en-GB)</option>
+              <option value="de-DE">German (de-DE)</option>
+              <option value="ko-KR">Korean (ko-KR)</option>
+              <option value="it-IT">Italian (it-IT)</option>
+              <option value="pl-PL">Polish (pl-PL)</option>
+              <option value="pt-BR">Portuguese – Brazil (pt-BR)</option>
+            </select>
+          </label>
+        </div>
+        <div style="flex:2; min-width: 260px;">
+          <label>Title <span class="counter" id="cnt-title">0/30</span></label>
+          <input type="text" id="chk-title" placeholder="e.g. Digital Watch Face CUE183">
+        </div>
+      </div>
+
+      <label>Short Description <span class="counter" id="cnt-short">0/80</span></label>
+      <input type="text" id="chk-short" placeholder="e.g. Clean digital Wear OS watch face with steps, moon phase & 4 slots.">
+
+      <label>Full Description <span class="counter" id="cnt-full">0/4000</span></label>
+      <textarea id="chk-full" placeholder="Paste your full description here to check for trademark stuffing, medical/battery claims, legacy email, and policy risks..."></textarea>
+
+      <div class="verdict PASS" id="chk-verdict">
+        <strong>Ready:</strong> Type or paste any title/description above for an instant policy check.
+      </div>
+    </div>
+
+    <!-- Deadlines -->
+    <div class="card">
+      <h2>📆 Google Play & Huawei Policy Watchlist</h2>
+      <div id="deadlines-list">Loading...</div>
+    </div>
+
+    <!-- Catalog Audit -->
+    <div class="card">
+      <h2>📋 Live Catalog Audit <span id="audit-time" style="font-size:12px; color:var(--muted); font-weight:400;"></span></h2>
+      <div class="filter-bar">
+        <button class="btn btn-primary" onclick="setFilter('ALL')">All</button>
+        <button class="btn" onclick="setFilter('BLOCKER')">🔴 Blockers</button>
+        <button class="btn" onclick="setFilter('WARNING')">🟡 Warnings</button>
+        <button class="btn" onclick="setFilter('PASS')">🟢 Clean</button>
+        <input type="text" id="search-app" placeholder="Filter by ID (e.g. cue181)..." oninput="renderAudit()">
+      </div>
+      <div id="audit-list">Loading policy-health.json...</div>
+    </div>
+  </div>
+
+  <script>
+    const RULES = {
+      titleMax: 30, shortMax: 80, fullMax: 4000,
+      promoWords: /\b(free|sale|discount|promo|bogo|best|#1|top\s*1|cheapest|giveaway|coupon|limited\s*offer)\b/i,
+      emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u,
+      trademarks: /\b(samsung\s+galaxy\s+watch\s*\d|galaxy\s+watch\s*4|pixel\s+watch|apple\s+watch|rolex|omega|tag\s*heuer|patek|audemars|breitling|casio|g-shock|seiko|garmin|fitbit|fossil|ticwatch|mobvoi|xiaomi\s+watch|oneplus\s+watch)\b/gi,
+      medical: /\b(medical\s+grade|clinically|diagnos(e|is)|blood\s+pressure|ecg|ekg|spo2|blood\s+oxygen|accurate\s+heart|heart\s+disease|arrhythmia|cure|treat\s+disease)\b/gi,
+      battery: /\b(battery\s+saver|saves?\s+battery|extends?\s+battery|boosts?\s+battery|zero\s+battery\s+drain|0%\s+drain|ultra\s+battery\s+life)\b/gi,
+      incentive: /\b(5\s*stars?\s+for|rate\s+5|review\s+(to|for)\s+(get|receive|unlock)|free\s+(code|coupon|face)\s+for\s+(a\s+)?review)\b/gi,
+      oldEmail: /creationcuespace@gmail\.com/i,
+      expectedEmail: /support@creationcue\.com/i
+    };
+
+    function runLiveCheck() {
+      const title = document.getElementById('chk-title').value;
+      const shortD = document.getElementById('chk-short').value;
+      const fullD = document.getElementById('chk-full').value;
+
+      const setCnt = (id, len, max) => {
+        const el = document.getElementById(id);
+        el.textContent = `${len}/${max}`;
+        el.className = 'counter' + (len > max ? ' over' : '');
+      };
+      setCnt('cnt-title', title.length, RULES.titleMax);
+      setCnt('cnt-short', shortD.length, RULES.shortMax);
+      setCnt('cnt-full', fullD.length, RULES.fullMax);
+
+      if (!title && !shortD && !fullD) {
+        const v = document.getElementById('chk-verdict');
+        v.className = 'verdict PASS';
+        v.innerHTML = '<strong>Ready:</strong> Type or paste any title/description above for an instant policy check.';
+        return;
+      }
+
+      const blockers = [], warnings = [];
+      if (title.length > RULES.titleMax) blockers.push(`Title too long (${title.length}/${RULES.titleMax}).`);
+      if (shortD.length > RULES.shortMax) blockers.push(`Short description too long (${shortD.length}/${RULES.shortMax}).`);
+      if (fullD.length > RULES.fullMax) blockers.push(`Full description too long (${fullD.length}/${RULES.fullMax}).`);
+      if (RULES.emoji.test(title)) blockers.push('Emoji in Title (Play Store metadata policy risk).');
+      if (RULES.emoji.test(shortD)) blockers.push('Emoji in Short Description (Play Store metadata policy risk).');
+      const pt = title.match(RULES.promoWords);
+      if (pt) blockers.push(`Promotional word in Title: "${pt[0]}".`);
+      const ps = shortD.match(RULES.promoWords);
+      if (ps) warnings.push(`Promotional word in Short Description: "${ps[0]}".`);
+      if (title.length >= 6 && title === title.toUpperCase() && /[A-Z]/.test(title)) warnings.push('Title is ALL CAPS.');
+
+      const all = `${title}\n${shortD}\n${fullD}`;
+      const tm = [...new Set((all.match(RULES.trademarks) || []).map(x => x.trim()))];
+      if (tm.length) warnings.push(`Brand/device names found (${tm.slice(0, 4).join(', ')}). Use "Wear OS (API 33+)" instead.`);
+      const med = [...new Set((all.match(RULES.medical) || []).map(x => x.trim()))];
+      if (med.length) blockers.push(`Medical/health claim detected: ${med.join(', ')}.`);
+      const bat = [...new Set((all.match(RULES.battery) || []).map(x => x.trim()))];
+      if (bat.length) blockers.push(`Battery-booster claim detected: ${bat.join(', ')}.`);
+      const inc = [...new Set((all.match(RULES.incentive) || []).map(x => x.trim()))];
+      if (inc.length) blockers.push(`Incentivized review wording detected: ${inc.join(', ')}.`);
+
+      if (RULES.oldEmail.test(fullD)) warnings.push('Legacy email creationcuespace@gmail.com found — use support@creationcue.com.');
+      else if (fullD.length > 80 && !RULES.expectedEmail.test(fullD)) warnings.push('support@creationcue.com not found in full description.');
+
+      const status = blockers.length ? 'BLOCKER' : (warnings.length ? 'WARNING' : 'PASS');
+      const v = document.getElementById('chk-verdict');
+      v.className = 'verdict ' + status;
+      let html = `<div><span class="pill pill-${status}">${status}</span> ${status === 'PASS' ? 'Looks clean and policy-safe!' : ''}</div>`;
+      if (blockers.length || warnings.length) {
+        html += '<ul class="findings">';
+        blockers.forEach(b => html += `<li style="color:#f87171;"><strong>Blocker:</strong> ${b}</li>`);
+        warnings.forEach(w => html += `<li style="color:#fbbf24;"><strong>Warning:</strong> ${w}</li>`);
+        html += '</ul>';
+      }
+      v.innerHTML = html;
+    }
+
+    ['chk-title', 'chk-short', 'chk-full', 'chk-lang'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runLiveCheck);
+    });
+
+    let auditData = null;
+    let currentFilter = 'ALL';
+
+    function setFilter(f) { currentFilter = f; renderAudit(); }
+
+    function renderAudit() {
+      const container = document.getElementById('audit-list');
+      if (!auditData || !Array.isArray(auditData.apps)) {
+        container.innerHTML = '<div class="app-meta">No audit data found yet. Run <code>node scripts/policy_check.js --audit-live</code>.</div>';
+        return;
+      }
+      const q = (document.getElementById('search-app').value || '').trim().toLowerCase();
+      const filtered = auditData.apps.filter(a => {
+        if (currentFilter !== 'ALL' && a.status !== currentFilter) return false;
+        if (q && !String(a.id).toLowerCase().includes(q) && !String(a.packageName).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        container.innerHTML = '<div class="app-meta">No apps match this filter.</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(a => {
+        const items = [
+          ...(a.blockers || []).map(b => `<li style="color:#f87171;"><strong>Blocker:</strong> ${b}</li>`),
+          ...(a.warnings || []).map(w => `<li style="color:#fbbf24;">${w}</li>`)
+        ].join('');
+        return `
+          <div class="app-row">
+            <div class="app-head">
+              <div>
+                <span class="app-title">${String(a.id).toUpperCase()}</span>
+                <span class="app-meta"> — ${a.packageName} (${(a.languages || []).length} langs)</span>
+              </div>
+              <span class="pill pill-${a.status}">${a.status}</span>
+            </div>
+            ${items ? `<ul class="findings">${items}</ul>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    fetch('/policy-health.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data) return renderAudit();
+        auditData = data;
+        document.getElementById('stat-total').textContent = data.totalApps ?? '—';
+        document.getElementById('stat-pass').textContent = data.summary?.pass ?? '—';
+        document.getElementById('stat-warn').textContent = data.summary?.warning ?? '—';
+        document.getElementById('stat-block').textContent = data.summary?.blocker ?? '—';
+        document.getElementById('audit-time').textContent = data.generatedAt ? '(Updated ' + new Date(data.generatedAt).toLocaleString() + ')' : '';
+        document.getElementById('deadlines-list').innerHTML = (data.deadlines || []).map(d => `
+          <div class="deadline-item">
+            <strong>[${d.platform}] ${d.title}</strong> <span class="pill pill-PASS">${d.status}</span>
+            <div class="app-meta" style="margin-top:4px;">${d.note}</div>
+          </div>
+        `).join('');
+        renderAudit();
+      })
+      .catch(() => renderAudit());
+  </script>
+</body>
+</html>
