@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T09:35:00.910Z",
+  "lastUpdated": "2026-12-19T03:18:23.035Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -520,6 +520,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 31,
       "totalWeight": 4165
+    },
+    {
+      "date": "2026-12-19",
+      "timestamp": "2026-12-19T03:18:23.035Z",
+      "avgRating": 4.49,
+      "weightedAvg": 4.49,
+      "ratedCount": 31,
+      "totalWeight": 4169
     }
   ],
   "results": [
@@ -3099,7 +3107,7 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000015,
-      "lastUpdatedDate": "Oct 21, 2026",
+      "lastUpdatedDate": "Oct 22, 2026",
       "downloads": "100+",
       "rating": null,
       "ratingCount": null,
@@ -3240,7 +3248,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "5K+",
       "rating": 4.5,
-      "ratingCount": "64",
+      "ratingCount": "67",
       "ratingsByCountry": {
         "US": 4.5
       },
@@ -4112,7 +4120,7 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000011,
-      "lastUpdatedDate": "Aug 26, 2026",
+      "lastUpdatedDate": "Aug 27, 2026",
       "downloads": "10K+",
       "rating": 4.2,
       "ratingCount": "114",
@@ -5266,7 +5274,7 @@
       "lastUpdatedDate": "Nov 10, 2026",
       "downloads": "10K+",
       "rating": 4.6,
-      "ratingCount": "402",
+      "ratingCount": "403",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.6,
@@ -5447,10 +5455,10 @@
       "companionStatus": "completed",
       "companionRollout": "100%",
       "companionNotes": "None",
-      "wearVersion": "10000001 (1.0.0)",
+      "wearVersion": "title and icons for the km/mi setting",
       "wearStatus": "completed",
       "wearRollout": "100%",
-      "wearNotes": "None",
+      "wearNotes": "- Added a customization title and icons for the km/mi setting\n- Added a customization title and icons for the km/mi setting.\n- Anpassungstitel und Symbole für die km/mi-Einstellung hinzugefügt.\n- km/mi 설정에 맞춤 설정 제목과 아이콘을 추가했습니다.\n- Aggiunti un titolo di personalizzazione e le icone per l'impostazione km/mi.\n- Dodano tytuł personalizacji oraz ikony dla ustawienia km/mi.\n- Adicionado um título de personalização e ícones para a configuração de km/mi.",
       "storeLanguages": [
         "en-GB",
         "en-US",
@@ -5461,10 +5469,10 @@
         "pt-BR"
       ],
       "testingTracks": [],
-      "bundleCount": 2,
-      "latestBundleVersionCode": 10000001,
+      "bundleCount": 3,
+      "latestBundleVersionCode": 10000003,
       "lastUpdatedDate": "Dec 12, 2026",
-      "downloads": "1+",
+      "downloads": "10+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
