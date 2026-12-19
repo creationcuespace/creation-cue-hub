@@ -7624,8 +7624,9 @@
       } catch (e) {}
 
       // 2. Realtime Database Sync
-      if (typeof db !== 'undefined' && db) {
-        db.ref('roadmap_tasks').on('value', function(snapshot) {
+      const rtdb = (typeof firebase !== 'undefined' && firebase.database) ? firebase.database() : null;
+      if (rtdb) {
+        rtdb.ref('roadmap_tasks').on('value', function(snapshot) {
           const val = snapshot.val();
           if (val && Array.isArray(val) && val.length > 0) {
             roadmapTasks = val;
@@ -7635,7 +7636,7 @@
             updateRoadmapBadge();
           } else if (!val) {
             // Seed default tasks to Firebase if empty in DB
-            db.ref('roadmap_tasks').set(roadmapTasks).then(() => {
+            rtdb.ref('roadmap_tasks').set(roadmapTasks).then(() => {
               updateRoadmapSyncStatus(true);
             }).catch(e => {
               console.warn("Could not seed roadmap tasks to Firebase:", e);
@@ -7666,8 +7667,9 @@
         console.warn("LocalStorage save error:", e);
       }
 
-      if (typeof db !== 'undefined' && db) {
-        db.ref('roadmap_tasks').set(roadmapTasks).catch(err => {
+      const rtdb = (typeof firebase !== 'undefined' && firebase.database) ? firebase.database() : null;
+      if (rtdb) {
+        rtdb.ref('roadmap_tasks').set(roadmapTasks).catch(err => {
           console.warn("Firebase save error for roadmap tasks:", err);
         });
       }
@@ -7687,7 +7689,7 @@
     function updateRoadmapBadge() {
       const badge = document.getElementById('roadmap-badge');
       if (!badge) return;
-      const activeCount = roadmapTasks.filter(t => !t.completed).length;
+      const activeCount = roadmapTasks.filter(t => !t.completed && t.status !== 'guide').length;
       badge.textContent = activeCount;
       badge.style.display = activeCount > 0 ? 'inline-block' : 'none';
 
