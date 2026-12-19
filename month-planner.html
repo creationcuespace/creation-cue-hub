@@ -2738,7 +2738,7 @@
           </div>
           <div id="roadmap-sync-status" style="font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px;">
             <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #10B981;"></span>
-            <span id="roadmap-sync-text">Cloud Synced (Firebase)</span>
+            <span id="roadmap-sync-text">Syncing...</span>
           </div>
         </div>
       </div>
@@ -7725,6 +7725,22 @@
           if (backdrop) backdrop.classList.add('open');
         }
         renderRoadmapTasks();
+        // Force fresh read from Firebase RTDB when opening the drawer
+        if (typeof firebase !== 'undefined' && firebase.database) {
+          firebase.database().ref('roadmap_tasks').once('value').then(function(snapshot) {
+            const val = snapshot.val();
+            if (val && Array.isArray(val) && val.length > 0) {
+              roadmapTasks = val;
+              try { localStorage.setItem('cc_roadmap_tasks', JSON.stringify(roadmapTasks)); } catch(e) {}
+              updateRoadmapSyncStatus(true);
+              renderRoadmapTasks();
+              updateRoadmapBadge();
+            }
+          }).catch(function(err) {
+            const el = document.getElementById('roadmap-sync-status');
+            if (el) el.innerHTML = '<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#ef4444;"></span> <span>Sync failed: ' + (err && err.code ? err.code : 'offline') + '</span>';
+          });
+        }
       } catch (e) {
         console.error("Error opening roadmap panel:", e);
       }
