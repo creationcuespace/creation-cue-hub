@@ -1674,6 +1674,10 @@
                                 <input type="checkbox" id="filter-chk-free">
                                 <span>🎀 FREE</span>
                             </label>
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                                <input type="checkbox" id="filter-chk-neon">
+                                <span>⚡ NEON</span>
+                            </label>
                         </div>
                     </div>
 
@@ -3795,6 +3799,10 @@ INSTRUCTIONS:
             if (weatherChk && (longDesc.includes('weather') || shortDesc.includes('weather'))) {
                 weatherChk.checked = true;
             }
+            const neonChk = document.getElementById('filter-chk-neon');
+            if (neonChk && (longDesc.includes('neon') || shortDesc.includes('neon'))) {
+                neonChk.checked = true;
+            }
 
             // Sync description if currently blank
             const pubDesc = document.getElementById('publish-description');
@@ -3832,12 +3840,14 @@ INSTRUCTIONS:
             const hasWeather = document.getElementById('filter-chk-weather') ? document.getElementById('filter-chk-weather').checked : false;
             const isHot = document.getElementById('filter-chk-hot') ? document.getElementById('filter-chk-hot').checked : false;
             const isFree = document.getElementById('filter-chk-free') ? document.getElementById('filter-chk-free').checked : false;
+            const isNeon = document.getElementById('filter-chk-neon') ? document.getElementById('filter-chk-neon').checked : false;
 
             const filters = [selectedType.charAt(0).toUpperCase() + selectedType.slice(1)];
             if (isNew) filters.push('NEW');
             if (hasWeather) filters.push('🌤️ WEATHER');
             if (isHot) filters.push('HOT');
             if (isFree) filters.push('FREE');
+            if (isNeon) filters.push('NEON');
 
             const title = `CUE${num}`;
             const pubDescElem = document.getElementById('publish-description');
