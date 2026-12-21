@@ -3215,6 +3215,8 @@
           <option value="rating-asc">⭐ Rating (Low → High)</option>
           <option value="installs-desc">⬇️ Downloads (High → Low)</option>
           <option value="installs-asc">⬆️ Downloads (Low → High)</option>
+          <option value="created-desc">🆕 Last Created (Newest)</option>
+          <option value="created-asc">🆕 Last Created (Oldest)</option>
           <option value="date-desc">📅 Last Updated (Newest)</option>
           <option value="date-asc">📅 Last Updated (Oldest)</option>
           <option value="id-asc">🔤 ID (Asc)</option>
@@ -4352,7 +4354,7 @@
     function buildCombinedData() {
       const sel = document.getElementById('rating-country-select');
       if (sel && sel.value !== window.currentRatingCountry) sel.value = window.currentRatingCountry;
-      combinedData = managerData.map(wf => {
+      combinedData = managerData.map((wf, idx) => {
         const packageName = getPackageName(wf.play_store_url) || '';
         const playInfo = versionsData[packageName] || {};
         
@@ -4372,6 +4374,7 @@
         const isBrDone = !!(brazilPricingDone[(wf.id || '').toUpperCase()] || brazilPricingDone[rawWfId]);
 
         return {
+          catalogIndex: idx,
           id: wf.id || '',
           title: wf.title || wf.id || 'Unknown',
           brazilPricing: brInfo ? {
@@ -4565,6 +4568,14 @@
           return vA - vB;
         }
         
+        if (sortVal === 'created-desc') {
+          return (a.catalogIndex ?? 0) - (b.catalogIndex ?? 0);
+        }
+
+        if (sortVal === 'created-asc') {
+          return (b.catalogIndex ?? 0) - (a.catalogIndex ?? 0);
+        }
+
         if (sortVal === 'date-desc') {
           const dA = new Date(a.lastUpdatedDate).getTime() || 0;
           const dB = new Date(b.lastUpdatedDate).getTime() || 0;
