@@ -1375,7 +1375,6 @@
                             <div class="rules-checker">
                                 <span class="metric-badge badge-warning" id="chk-len">Under 80 Chars</span>
                                 <span class="metric-badge badge-warning" id="chk-colors">No Colors</span>
-                                <span class="metric-badge badge-warning" id="chk-data">No Display Data</span>
                                 <span class="metric-badge badge-warning" id="chk-sentences">One Sentence</span>
                             </div>
                         </div>
@@ -3049,7 +3048,6 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
 
         // Real-time SEO and Rules Checker for Short Description
         const colorWords = ['red', 'blue', 'green', 'yellow', 'gold', 'white', 'black', 'orange', 'purple', 'pink', 'brown', 'gray', 'grey', 'cyan', 'magenta', 'turquoise', 'silver', 'bronze'];
-        const dataWords = ['time', 'date', 'steps', 'battery', 'heart', 'bpm', 'kcal', 'calories', 'weather', 'temp', 'temperature', 'uv', 'index', 'moon', 'am', 'pm', '24h', '24-hour', '12h', '12-hour', 'clock'];
 
         function validateShortDescText(text) {
             const textLower = text.toLowerCase();
@@ -3102,23 +3100,6 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             } else {
                 chkColors.className = 'metric-badge badge-danger';
                 chkColors.textContent = '✗ Colors Mentioned';
-            }
-
-            // Check data rule
-            const chkData = document.getElementById('chk-data');
-            const hasData = dataWords.some(w => {
-                const reg = new RegExp(`\\b${w}\\b`, 'i');
-                return reg.test(textLower);
-            });
-            if (len === 0) {
-                chkData.className = 'metric-badge badge-warning';
-                chkData.textContent = 'No Display Data';
-            } else if (!hasData) {
-                chkData.className = 'metric-badge badge-success';
-                chkData.textContent = '✓ No Display Data';
-            } else {
-                chkData.className = 'metric-badge badge-danger';
-                chkData.textContent = '✗ Display Data Mentioned';
             }
 
             // Check sentences rule (one sentence has exactly one or zero periods at the very end)
