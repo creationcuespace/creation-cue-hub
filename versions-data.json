@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T10:32:40.643Z",
+  "lastUpdated": "2026-12-22T03:19:08.197Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -544,6 +544,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 32,
       "totalWeight": 4195
+    },
+    {
+      "date": "2026-12-22",
+      "timestamp": "2026-12-22T03:19:08.197Z",
+      "avgRating": 4.5,
+      "weightedAvg": 4.49,
+      "ratedCount": 32,
+      "totalWeight": 4198
     }
   ],
   "results": [
@@ -604,10 +612,10 @@
       "companionStatus": "completed",
       "companionRollout": "100%",
       "companionNotes": "None",
-      "wearVersion": "10999999 (1.5.0)",
+      "wearVersion": "11000000 (1.5.1)",
       "wearStatus": "completed",
       "wearRollout": "100%",
-      "wearNotes": "▸Steps and distance can now be replaced with a custom complication.\n▸Additional color themes added.",
+      "wearNotes": "- New high-contrast orange accent color added to the customization menu.\n- New high-contrast orange accent color added to the customization menu.\n- Neue kontrastreiche orange Akzentfarbe im Anpassungsmenü hinzugefügt.\n- 맞춤 설정 메뉴에 고대비 오렌지 포인트 색상이 추가되었습니다.\n- Aggiunto un nuovo colore arancione ad alto contrasto nel menu di personalizzazione.\n- Dodano nowy, kontrastowy pomarańczowy kolor akcentu w menu personalizacji.\n- Nova cor de destaque laranja de alto contraste adicionada ao menu de personalização.",
       "storeLanguages": [
         "en-GB",
         "en-US",
@@ -619,11 +627,11 @@
       ],
       "testingTracks": [],
       "bundleCount": 10,
-      "latestBundleVersionCode": 10999999,
+      "latestBundleVersionCode": 11000000,
       "lastUpdatedDate": "Aug 25, 2026",
       "downloads": "1K+",
       "rating": 4.8,
-      "ratingCount": "24",
+      "ratingCount": "23",
       "ratingsByCountry": {
         "US": 4.8
       },
@@ -1370,7 +1378,7 @@
     {
       "id": "cue158",
       "title": "CUE158",
-      "playStoreTitle": "Hybrid Watch Face CUE158",
+      "playStoreTitle": "CUE158",
       "packageName": "com.creation.cue158watchface",
       "companionVersion": "Android 16 API & Design Update (v10000006)",
       "companionStatus": "completed",
@@ -1392,8 +1400,8 @@
       "testingTracks": [],
       "bundleCount": 9,
       "latestBundleVersionCode": 10000006,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -2194,7 +2202,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "50K+",
       "rating": 4.6,
-      "ratingCount": "458",
+      "ratingCount": "459",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.5,
@@ -3048,7 +3056,7 @@
     {
       "id": "cue109",
       "title": "CUE109",
-      "playStoreTitle": "CUE109",
+      "playStoreTitle": "Digital Watch Face CUE109",
       "packageName": "com.creation.cue109watchface",
       "companionVersion": "Android 16 API & Design Update (v10000013)",
       "companionStatus": "completed",
@@ -3079,8 +3087,8 @@
       ],
       "bundleCount": 12,
       "latestBundleVersionCode": 10000013,
-      "lastUpdatedDate": "Fetch Failed",
-      "downloads": "N/A",
+      "lastUpdatedDate": "Aug 4, 2026",
+      "downloads": "100+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -3140,7 +3148,7 @@
     {
       "id": "cue106",
       "title": "CUE106",
-      "playStoreTitle": "Digital Watch Face CUE106",
+      "playStoreTitle": "CUE106",
       "packageName": "com.creation.cue106watchface",
       "companionVersion": "Android 16 API & Design Update (v10000009)",
       "companionStatus": "completed",
@@ -3171,8 +3179,8 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000009,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -3266,7 +3274,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "5K+",
       "rating": 4.5,
-      "ratingCount": "68",
+      "ratingCount": "70",
       "ratingsByCountry": {
         "US": 4.5
       },
@@ -3648,7 +3656,7 @@
     {
       "id": "crc092",
       "title": "CRC092",
-      "playStoreTitle": "Digital Watch Face CRC092",
+      "playStoreTitle": "CRC092",
       "packageName": "com.creationcue.crc092watchface",
       "companionVersion": "Android 16 API & Design Update (v10000009)",
       "companionStatus": "completed",
@@ -3678,8 +3686,8 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000009,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "50+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -3738,7 +3746,7 @@
     {
       "id": "crc090",
       "title": "CRC090",
-      "playStoreTitle": "Digital Watch Face CRC090",
+      "playStoreTitle": "CRC090",
       "packageName": "com.creationcue.crc090watchface",
       "companionVersion": "Android 16 API & Design Update (v10000011)",
       "companionStatus": "completed",
@@ -3768,8 +3776,8 @@
       ],
       "bundleCount": 11,
       "latestBundleVersionCode": 10000011,
-      "lastUpdatedDate": "Aug 4, 2026",
-      "downloads": "100+",
+      "lastUpdatedDate": "Fetch Failed",
+      "downloads": "N/A",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
@@ -3861,7 +3869,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "1K+",
       "rating": 3,
-      "ratingCount": "10",
+      "ratingCount": "11",
       "ratingsByCountry": {
         "US": 3
       },
@@ -4141,10 +4149,11 @@
       "lastUpdatedDate": "Aug 27, 2026",
       "downloads": "10K+",
       "rating": 4.2,
-      "ratingCount": "114",
+      "ratingCount": "116",
       "ratingsByCountry": {
         "US": 4.2,
-        "KR": 4.9
+        "KR": 4.8,
+        "PL": 4.4
       },
       "vitals": {
         "crashRate": 0,
@@ -4424,7 +4433,7 @@
         "US": 4.6,
         "GB": 4.5,
         "DE": 4.5,
-        "PL": 4,
+        "PL": 3.9,
         "KR": 4.5
       },
       "vitals": {
@@ -4605,7 +4614,7 @@
       "lastUpdatedDate": "Aug 4, 2026",
       "downloads": "50K+",
       "rating": 4.2,
-      "ratingCount": "478",
+      "ratingCount": "477",
       "ratingsByCountry": {
         "US": 4.2,
         "GB": 4.7,
@@ -5292,7 +5301,7 @@
       "lastUpdatedDate": "Nov 10, 2026",
       "downloads": "10K+",
       "rating": 4.6,
-      "ratingCount": "405",
+      "ratingCount": "404",
       "ratingsByCountry": {
         "US": 4.6,
         "KR": 4.6,
@@ -5489,7 +5498,7 @@
       "testingTracks": [],
       "bundleCount": 3,
       "latestBundleVersionCode": 10000003,
-      "lastUpdatedDate": "Dec 12, 2026",
+      "lastUpdatedDate": "Dec 18, 2026",
       "downloads": "10+",
       "rating": null,
       "ratingCount": null,
