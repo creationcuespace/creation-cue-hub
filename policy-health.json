@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T07:04:09.351Z",
+  "generatedAt": "2026-12-22T07:16:02.296Z",
   "totalApps": 118,
   "summary": {
-    "pass": 51,
-    "warning": 66,
-    "blocker": 1
+    "pass": 118,
+    "warning": 0,
+    "blocker": 0
   },
   "deadlines": [
     {
@@ -436,7 +436,7 @@
     {
       "id": "cue154",
       "packageName": "com.creation.cue154watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -447,14 +447,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue153",
       "packageName": "com.creation.cue153watchface",
-      "status": "BLOCKER",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -464,9 +462,7 @@
         "pl-PL",
         "pt-BR"
       ],
-      "blockers": [
-        "[en-GB] Battery-booster claim detected (save battery) — misleading performance claim."
-      ],
+      "blockers": [],
       "warnings": []
     },
     {
@@ -488,7 +484,7 @@
     {
       "id": "cue151",
       "packageName": "com.creation.cue151watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -499,10 +495,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue150",
@@ -523,7 +516,7 @@
     {
       "id": "cue149",
       "packageName": "com.creation.cue149watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -534,14 +527,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue148",
       "packageName": "com.creation.cue148watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -552,14 +543,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue147",
       "packageName": "com.creation.cue147watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -570,14 +559,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue146",
       "packageName": "com.creation.cue146watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -588,14 +575,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue145",
       "packageName": "com.creation.cue145watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -606,14 +591,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue144",
       "packageName": "com.creation.cue144watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -624,14 +607,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue143",
       "packageName": "com.creation.cue143watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -642,14 +623,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue142",
       "packageName": "com.creation.cue142watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -660,15 +639,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue141",
       "packageName": "com.creation.cue141watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -679,14 +655,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue140",
       "packageName": "com.creation.cue140watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -697,14 +671,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue139",
       "packageName": "com.creation.cue139watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -715,14 +687,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue137",
       "packageName": "com.creation.cue137watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -733,14 +703,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue136",
       "packageName": "com.creation.cue136watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -751,14 +719,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue136_plus",
       "packageName": "com.creation.cue136PLUSwatchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -769,14 +735,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue135",
       "packageName": "com.creation.cue135watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -787,14 +751,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue134",
       "packageName": "com.creation.cue134watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -805,14 +767,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue133",
       "packageName": "com.creation.cue133watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -823,14 +783,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue132",
       "packageName": "com.creation.cue132watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -841,14 +799,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue131",
       "packageName": "com.creation.cue131watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -859,14 +815,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue130",
       "packageName": "com.creation.cue130watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -877,14 +831,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue129",
       "packageName": "com.creation.cue129watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -895,14 +847,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue128",
       "packageName": "com.creation.cue128watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -913,14 +863,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue127",
       "packageName": "com.creation.cue127watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -931,14 +879,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue126",
       "packageName": "com.creation.cue126watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -949,14 +895,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue125",
       "packageName": "com.creation.cue125watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -967,14 +911,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue124",
       "packageName": "com.creation.cue124",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -985,14 +927,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue123",
       "packageName": "com.creation.cue123watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1003,14 +943,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue122",
       "packageName": "com.creation.cue122watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1021,14 +959,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue116",
       "packageName": "com.creation.cue116watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "de-DE",
@@ -1039,17 +975,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[de-DE] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[pl-PL] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue115",
       "packageName": "com.creation.cue115watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1060,14 +991,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue114",
       "packageName": "com.creation.cue114watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1078,14 +1007,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue111",
       "packageName": "com.creation.cue111watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1096,14 +1023,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue110",
       "packageName": "com.creation.cue110watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1114,15 +1039,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue109",
       "packageName": "com.creation.cue109watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1133,14 +1055,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue107",
       "packageName": "com.creation.cue107watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1151,14 +1071,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue106",
       "packageName": "com.creation.cue106watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1169,14 +1087,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue105",
       "packageName": "com.creation.cue105watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1187,14 +1103,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue104",
       "packageName": "com.creation.cue104watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1205,14 +1119,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue103",
       "packageName": "com.creation.cue103watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1223,14 +1135,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue102",
       "packageName": "com.creation.cue102watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1241,14 +1151,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue101",
       "packageName": "com.creation.cue101watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1259,14 +1167,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue100",
       "packageName": "com.creation.cue100watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1277,14 +1183,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue099",
       "packageName": "com.creation.cue099watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1295,14 +1199,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue098",
       "packageName": "com.creation.cue098watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1313,14 +1215,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cue097",
       "packageName": "com.creation.cue097watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1331,14 +1231,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc094",
       "packageName": "com.creationcue.crc094watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1349,14 +1247,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc092",
       "packageName": "com.creationcue.crc092watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1366,14 +1262,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc091",
       "packageName": "com.creationcue.crc091watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1383,14 +1277,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc090",
       "packageName": "com.creationcue.crc090watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1400,14 +1292,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc087",
       "packageName": "com.creationcue.crc087watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1417,14 +1307,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc082",
       "packageName": "com.creationcue.crc082watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1434,14 +1322,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc081",
       "packageName": "com.creationcue.crc081watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1451,14 +1337,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc080",
       "packageName": "com.creationscue.crc080watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1468,14 +1352,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc079",
       "packageName": "com.creationcue.crc079watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1485,14 +1367,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc072",
       "packageName": "com.creationcue.crc072watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1502,14 +1382,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc071",
       "packageName": "com.creationcue.crc071watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1519,9 +1397,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc069",
@@ -1556,7 +1432,7 @@
     {
       "id": "crc066",
       "packageName": "com.creationcue.crc066watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1566,14 +1442,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc065",
       "packageName": "com.creationcue.crc065",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1583,9 +1457,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc057",
@@ -1740,7 +1612,7 @@
     {
       "id": "crc034",
       "packageName": "com.watchfacestudio.crc034",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1750,9 +1622,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc032",
@@ -1832,7 +1702,7 @@
     {
       "id": "cue024",
       "packageName": "com.creation.cue024watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -1843,9 +1713,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "crc023",
@@ -1865,7 +1733,7 @@
     {
       "id": "ccwf022",
       "packageName": "com.watchfacestudio.ccwf022",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1875,14 +1743,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cc014",
       "packageName": "com.watchfacestudio.cc014",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1892,14 +1758,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cc010",
       "packageName": "com.watchfacestudio.cc010",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1909,14 +1773,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cc005",
       "packageName": "com.watchfacestudio.CC005",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -1926,9 +1788,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
-      ]
+      "warnings": []
     },
     {
       "id": "cueindus",
