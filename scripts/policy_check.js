@@ -45,7 +45,8 @@ function checkListing({ title = '', shortDescription = '', fullDescription = '',
   const promoShort = shortDescription.match(RULES.promoWordsInTitleShort);
   if (promoShort) warnings.push(`Promotional word in Short Description: "${promoShort[0]}" (avoid unless genuinely free).`);
 
-  if (title.length >= 6 && title === title.toUpperCase() && /[A-Z]/.test(title)) {
+  const latinOnly = title.replace(/[^A-Za-z]/g, '');
+  if (latinOnly.length >= 6 && latinOnly === latinOnly.toUpperCase()) {
     warnings.push('Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS).');
   }
 

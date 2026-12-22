@@ -210,7 +210,8 @@
       if (pt) blockers.push(`Promotional word in Title: "${pt[0]}".`);
       const ps = shortD.match(RULES.promoWords);
       if (ps) warnings.push(`Promotional word in Short Description: "${ps[0]}".`);
-      if (title.length >= 6 && title === title.toUpperCase() && /[A-Z]/.test(title)) warnings.push('Title is ALL CAPS.');
+      const latinOnly = title.replace(/[^A-Za-z]/g, '');
+      if (latinOnly.length >= 6 && latinOnly === latinOnly.toUpperCase()) warnings.push('Title is ALL CAPS.');
 
       const all = `${title}\n${shortD}\n${fullD}`;
       const tm = [...new Set((all.match(RULES.trademarks) || []).map(x => x.trim()))];

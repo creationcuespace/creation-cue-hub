@@ -2,8 +2,8 @@
   "generatedAt": "2026-12-19T20:25:53.306Z",
   "totalApps": 118,
   "summary": {
-    "pass": 1,
-    "warning": 116,
+    "pass": 16,
+    "warning": 101,
     "blocker": 1
   },
   "deadlines": [
@@ -36,7 +36,7 @@
     {
       "id": "cue178",
       "packageName": "com.creation.cue178watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -47,14 +47,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue003",
       "packageName": "com.creation.cue003watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -65,14 +63,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue177",
       "packageName": "com.creation.cue177watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -83,14 +79,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue176",
       "packageName": "com.creation.cue176watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -101,14 +95,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue175",
       "packageName": "com.creation.cue175watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "de-DE",
@@ -119,14 +111,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue174",
       "packageName": "com.creation.cue174watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "de-DE",
@@ -137,14 +127,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue173",
       "packageName": "com.creation.cue173watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -155,14 +143,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue172",
       "packageName": "com.creation.cue172watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -173,14 +159,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue171",
       "packageName": "com.creation.cue171watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -191,9 +175,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue170",
@@ -210,8 +192,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -229,8 +210,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -248,8 +228,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -267,8 +246,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -302,8 +280,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -321,8 +298,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -340,8 +316,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -359,8 +334,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -378,8 +352,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -397,8 +370,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -416,8 +388,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -435,8 +406,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -454,8 +424,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -473,8 +442,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -492,8 +460,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -511,8 +478,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -531,9 +497,7 @@
       "blockers": [
         "[en-GB] Battery-booster claim detected (save battery) — misleading performance claim."
       ],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue152",
@@ -550,8 +514,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -570,8 +533,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -589,8 +551,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -609,8 +570,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -628,8 +588,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -648,8 +607,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -667,8 +625,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -686,8 +643,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -705,8 +661,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -725,8 +680,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -745,8 +699,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch, Xiaomi Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -765,8 +718,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -785,8 +737,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -805,8 +756,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -825,8 +775,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -845,8 +794,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -865,8 +813,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -884,8 +831,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -904,8 +850,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -924,8 +869,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -944,8 +888,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -964,8 +907,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -984,8 +926,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1004,8 +945,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1024,8 +964,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1044,8 +983,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1064,8 +1002,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1084,8 +1021,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1104,8 +1040,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1124,8 +1059,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1144,8 +1078,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1185,8 +1118,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1205,8 +1137,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1224,8 +1155,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -1244,8 +1174,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -1264,8 +1193,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1284,8 +1212,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1304,8 +1231,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1324,8 +1250,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1344,8 +1269,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1364,8 +1288,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1384,8 +1307,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1404,8 +1326,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1424,8 +1345,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1444,8 +1364,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1464,8 +1383,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1484,8 +1402,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1504,8 +1421,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1523,8 +1439,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1542,8 +1457,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1561,8 +1475,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1580,8 +1493,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1599,8 +1511,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1618,8 +1529,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1637,8 +1547,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1656,8 +1565,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1674,8 +1582,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing."
       ]
     },
     {
@@ -1693,8 +1600,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1729,8 +1635,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1748,8 +1653,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1767,8 +1671,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1785,8 +1688,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1803,8 +1705,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1821,8 +1722,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1839,8 +1739,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1857,8 +1756,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1875,8 +1773,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1893,8 +1790,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1911,8 +1807,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1929,8 +1824,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1947,8 +1841,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1966,8 +1859,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -1984,8 +1876,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2002,14 +1893,13 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
       "id": "crc030",
       "packageName": "com.watchfacestudio.crc030",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -2019,14 +1909,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "crc028",
       "packageName": "com.watchfacestudio.crc028",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-US",
         "de-DE",
@@ -2036,9 +1924,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "crc027",
@@ -2054,8 +1940,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2074,8 +1959,7 @@
       "blockers": [],
       "warnings": [
         "[en-GB] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-GB] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2092,8 +1976,7 @@
       ],
       "blockers": [],
       "warnings": [
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2111,8 +1994,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2130,8 +2012,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2149,8 +2030,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2168,8 +2048,7 @@
       "blockers": [],
       "warnings": [
         "[en-US] Brand/device names found (Samsung Galaxy Watch 4, Pixel Watch). Prefer \"Wear OS (API 33+)\" to avoid trademark stuffing.",
-        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com.",
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
+        "[en-US] Legacy email \"creationcuespace@gmail.com\" found — update to support@creationcue.com."
       ]
     },
     {
@@ -2213,7 +2092,7 @@
     {
       "id": "cue179",
       "packageName": "com.creation.cue179watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -2224,14 +2103,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue180",
       "packageName": "com.creation.cue180watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -2242,14 +2119,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue181",
       "packageName": "com.creation.cue181watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -2260,14 +2135,12 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     },
     {
       "id": "cue182",
       "packageName": "com.creation.cue182watchface",
-      "status": "WARNING",
+      "status": "PASS",
       "languages": [
         "en-GB",
         "en-US",
@@ -2278,9 +2151,7 @@
         "pt-BR"
       ],
       "blockers": [],
-      "warnings": [
-        "[ko-KR] Title is ALL CAPS (Play Store metadata policy discourages ALL CAPS)."
-      ]
+      "warnings": []
     }
   ]
 }
