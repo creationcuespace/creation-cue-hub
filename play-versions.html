@@ -5590,7 +5590,7 @@
         if (consoleBtn) consoleBtn.style.display = 'none';
         if (copyReviewBtn) copyReviewBtn.style.display = 'none';
       }
-      document.getElementById('details-open-coupons').href = `${base}manage-coupons.html?face=${encodeURIComponent(id)}`;
+      document.getElementById('details-open-coupons').href = `${base}promo-details?p=${encodeURIComponent(id)}`;
       document.getElementById('details-open-social').href   = `${base}social-generator.html?face=${encodeURIComponent(id)}`;
       const playPromosBtn = document.getElementById('details-open-play-promos');
       if (playPromosBtn) {
