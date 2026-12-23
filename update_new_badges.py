@@ -5,7 +5,7 @@ import subprocess
 import urllib.request
 from datetime import datetime, timezone
 
-JSON_FILES = ["manager.json", "badge_text_faces.json"]
+JSON_FILES = ["manager.json"]
 MAX_NEW_DAYS = 90
 BOGO_CONFIG_URL = "https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app/bogo_config.json"
 TEMP_SALE_BADGES = ("FREE 24H", "FREE LIMITED", "SALE")
@@ -155,26 +155,7 @@ def clean_file(json_path, active_bogo_pkgs=None, active_sales=None, manager_look
             del item["badge_text"]
             changed = True
 
-    # Auto-insert active sale faces into companion carousel if not already present
-    if is_carousel and active_sales:
-        for fid, sale_badge in active_sales.items():
-            if fid not in existing_ids and fid in manager_lookup:
-                src = manager_lookup[fid]
-                title = src.get("title") or fid.upper()
-                if "(AD)" not in title:
-                    title = f"{title} (AD)"
-                entry = {
-                    "id": src.get("id") or fid,
-                    "title": title,
-                    "badge_text": sale_badge,
-                    "auto_sale_promo": True,
-                    "image_url": src.get("image_url") or f"https://raw.githubusercontent.com/creationcuespace/creation-cue-hub/main/images/{fid}.png",
-                    "play_store_url": src.get("play_store_url") or f"market://details?id=com.creation.{fid}watchface&referrer=utm_source%3Dhub_app%26utm_campaign%3D{fid}_sale"
-                }
-                data.setdefault("watch_faces", []).insert(0, entry)
-                print(f"--> Inserted '{fid}' into companion carousel with '{sale_badge}' badge")
-                changed = True
-                
+    # Companion app carousel (badge_text_faces.json) is intentionally disabled/empty for Google Play policy compliance.
     if changed:
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
