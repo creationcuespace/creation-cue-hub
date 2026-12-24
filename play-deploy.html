@@ -2818,6 +2818,9 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             const activePane = document.getElementById(`tab-pane-${tabKey}`);
             if (activePane) activePane.classList.add('active');
 
+            if (tabKey === 'content' && typeof resizeFeatureTextareas === 'function') {
+                requestAnimationFrame(() => resizeFeatureTextareas());
+            }
             if (tabKey === 'console' && typeof syncConsoleStoreListing === 'function') {
                 syncConsoleStoreListing();
             }
@@ -3242,10 +3245,26 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
                 row.appendChild(textarea);
                 listDiv.appendChild(row);
 
-                // Initial layout adjustment after inserting
+                // Initial layout adjustment after inserting (only when visible; scrollHeight is 0 when Tab 1 is hidden)
                 setTimeout(() => {
-                    textarea.style.height = textarea.scrollHeight + 'px';
+                    if (textarea.scrollHeight > 0) {
+                        textarea.style.height = 'auto';
+                        textarea.style.height = Math.max(textarea.scrollHeight, 22) + 'px';
+                    } else {
+                        textarea.style.height = 'auto';
+                    }
                 }, 0);
+            });
+        }
+
+        function resizeFeatureTextareas() {
+            const listDiv = document.getElementById('features-list-div');
+            if (!listDiv) return;
+            listDiv.querySelectorAll('.feature-textarea').forEach(ta => {
+                ta.style.height = 'auto';
+                if (ta.scrollHeight > 0) {
+                    ta.style.height = Math.max(ta.scrollHeight, 22) + 'px';
+                }
             });
         }
 
