@@ -1751,23 +1751,23 @@
                         <label style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 6px;">Filters & Carousel Badges</label>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px;">
                             <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                <input type="checkbox" id="filter-chk-new" checked>
+                                <input type="checkbox" id="filter-chk-new" checked onchange="saveDeployState()">
                                 <span>✨ NEW RELEASE</span>
                             </label>
                             <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                <input type="checkbox" id="filter-chk-weather">
+                                <input type="checkbox" id="filter-chk-weather" onchange="saveDeployState()">
                                 <span>🌤️ WEATHER</span>
                             </label>
                             <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                <input type="checkbox" id="filter-chk-hot">
+                                <input type="checkbox" id="filter-chk-hot" onchange="saveDeployState()">
                                 <span>🔥 HOT</span>
                             </label>
                             <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                <input type="checkbox" id="filter-chk-free">
+                                <input type="checkbox" id="filter-chk-free" onchange="saveDeployState()">
                                 <span>🎀 FREE</span>
                             </label>
                             <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                                <input type="checkbox" id="filter-chk-neon">
+                                <input type="checkbox" id="filter-chk-neon" onchange="saveDeployState()">
                                 <span>⚡ NEON</span>
                             </label>
                         </div>
@@ -2125,6 +2125,11 @@
                 companionVersionCode: document.getElementById('companion-version-code') ? document.getElementById('companion-version-code').value : '2',
                 publishDescription: document.getElementById('publish-description') ? document.getElementById('publish-description').value : '',
                 publishConsoleUrl: document.getElementById('publish-console-url') ? document.getElementById('publish-console-url').value : '',
+                filterNew: document.getElementById('filter-chk-new') ? document.getElementById('filter-chk-new').checked : true,
+                filterWeather: document.getElementById('filter-chk-weather') ? document.getElementById('filter-chk-weather').checked : false,
+                filterHot: document.getElementById('filter-chk-hot') ? document.getElementById('filter-chk-hot').checked : false,
+                filterFree: document.getElementById('filter-chk-free') ? document.getElementById('filter-chk-free').checked : false,
+                filterNeon: document.getElementById('filter-chk-neon') ? document.getElementById('filter-chk-neon').checked : false,
                 checklistSteps: window.currentChecklistSteps || [],
                 checklistStates: window.currentChecklistStates || [],
                 features: [],
@@ -2192,6 +2197,11 @@
                 companionVersionCode: '2',
                 publishDescription: '',
                 publishConsoleUrl: '',
+                filterNew: true,
+                filterWeather: false,
+                filterHot: false,
+                filterFree: false,
+                filterNeon: false,
                 checklistSteps: steps,
                 checklistStates: new Array(steps.length).fill(false),
                 features: null,
@@ -2509,6 +2519,17 @@
                         ? savedState.websiteLink
                         : 'https://creationcue.com';
                 }
+
+                const chkNew = document.getElementById('filter-chk-new');
+                if (chkNew) chkNew.checked = savedState.filterNew !== undefined ? !!savedState.filterNew : true;
+                const chkWeather = document.getElementById('filter-chk-weather');
+                if (chkWeather) chkWeather.checked = !!savedState.filterWeather;
+                const chkHot = document.getElementById('filter-chk-hot');
+                if (chkHot) chkHot.checked = !!savedState.filterHot;
+                const chkFree = document.getElementById('filter-chk-free');
+                if (chkFree) chkFree.checked = !!savedState.filterFree;
+                const chkNeon = document.getElementById('filter-chk-neon');
+                if (chkNeon) chkNeon.checked = !!savedState.filterNeon;
 
                 if (typeof syncConsoleStoreListing === 'function') {
                     syncConsoleStoreListing('auto');
