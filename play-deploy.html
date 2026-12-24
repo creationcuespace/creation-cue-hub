@@ -355,6 +355,90 @@
             display: block;
         }
 
+        /* Multi-Face Workspace Tabs Bar */
+        .face-workspaces-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .face-ws-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            user-select: none;
+        }
+
+        .face-ws-tab:hover {
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--text-primary);
+            border-color: var(--text-muted);
+        }
+
+        .face-ws-tab.active {
+            background: rgba(241, 179, 28, 0.16);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 2px 12px rgba(241, 179, 28, 0.18);
+        }
+
+        .face-ws-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.15s ease;
+        }
+
+        .face-ws-close:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .face-ws-add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 10px;
+            background: rgba(40, 167, 69, 0.12);
+            border: 1px dashed rgba(40, 167, 69, 0.55);
+            color: #a3e9b2;
+            font-family: var(--font-display);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .face-ws-add-btn:hover {
+            background: rgba(40, 167, 69, 0.24);
+            border-color: #28a745;
+            color: #fff;
+        }
+
         .deploy-topbar {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
@@ -1190,6 +1274,15 @@
 
         <!-- Body content -->
         <main class="app-container">
+            <!-- Multi-Face Workspace Switcher Tabs -->
+            <div id="face-workspaces-bar" class="face-workspaces-bar">
+                <div id="face-workspaces-list" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;"></div>
+                <button type="button" class="face-ws-add-btn" onclick="createNewFaceWorkspace()" title="Add a new watch face workspace tab without touching your current face">
+                    <span style="font-size: 15px; line-height: 1;">+</span>
+                    <span>New Face</span>
+                </button>
+            </div>
+
             <!-- Persistent Topbar for Current Watch Face & Quick Actions -->
             <div class="deploy-topbar">
                 <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
@@ -2062,26 +2155,244 @@
             return data;
         }
 
-        function saveDeployState() {
-            if (isApplyingRemoteState) return;
+        // =========================================================
+        // Multi-Face Workspace Manager (CUE183, CUE184, ...)
+        // =========================================================
+        let deployWorkspaces = {
+            activeId: 'ws_1',
+            order: ['ws_1'],
+            items: {},
+            lastModified: 0
+        };
 
-            const data = collectCurrentDeployState();
+        function getDefaultChecklistSteps() {
+            return [
+                "1 Dashboard",
+                "2 Test & release > production > countries",
+                "3 Test & release > Advanced settings > add form factor wear > screenshots",
+                "4 Test & release > Production > WearOS only > Create new release",
+                "5 Test & release > Setup > Advanced settings > opt > not now",
+                "6 Test & release > Production > PhoneTablets... > Create new release > not now"
+            ];
+        }
 
-            // 1. Always save immediately to LocalStorage for instant offline resilience
+        function createBlankWorkspaceState() {
+            const steps = getDefaultChecklistSteps();
+            return {
+                packageNum: '',
+                shortDesc: '',
+                longDesc: '',
+                longDescAi: '',
+                appTitle: '',
+                policyLink: 'https://creationcue.com/privacy',
+                healthDecl: 'This Watch Face shows real-time activity data (BPM and Steps) sourced from Wear OS sensors.',
+                supportEmail: 'support@creationcue.com',
+                websiteLink: 'https://creationcue.com',
+                launchStrategy: '',
+                companionVersionCode: '2',
+                publishDescription: '',
+                publishConsoleUrl: '',
+                checklistSteps: steps,
+                checklistStates: new Array(steps.length).fill(false),
+                features: null,
+                shortDescOptions: [],
+                imgBase64: null,
+                imgMime: null,
+                lastModified: Date.now()
+            };
+        }
+
+        function renderFaceWorkspaceTabs() {
+            const container = document.getElementById('face-workspaces-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const order = Array.isArray(deployWorkspaces.order) && deployWorkspaces.order.length > 0
+                ? deployWorkspaces.order
+                : Object.keys(deployWorkspaces.items || {});
+
+            order.forEach((wsId, idx) => {
+                const ws = (deployWorkspaces.items && deployWorkspaces.items[wsId]) || {};
+                const isActive = wsId === deployWorkspaces.activeId;
+                const liveNum = isActive && document.getElementById('package-num')
+                    ? document.getElementById('package-num').value.trim()
+                    : (ws.packageNum || '').toString().trim();
+                const label = liveNum ? `CUE${liveNum}` : `New Face ${idx + 1}`;
+
+                const tab = document.createElement('div');
+                tab.className = 'face-ws-tab' + (isActive ? ' active' : '');
+                tab.onclick = () => switchFaceWorkspace(wsId);
+
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = `⌚ ${label}`;
+                tab.appendChild(titleSpan);
+
+                if (order.length > 1) {
+                    const closeBtn = document.createElement('button');
+                    closeBtn.type = 'button';
+                    closeBtn.className = 'face-ws-close';
+                    closeBtn.title = `Remove ${label} tab`;
+                    closeBtn.textContent = '×';
+                    closeBtn.onclick = (e) => deleteFaceWorkspace(wsId, e);
+                    tab.appendChild(closeBtn);
+                }
+
+                container.appendChild(tab);
+            });
+        }
+
+        function switchFaceWorkspace(wsId) {
+            if (!wsId || wsId === deployWorkspaces.activeId) return;
+            if (!deployWorkspaces.items || !deployWorkspaces.items[wsId]) return;
+
+            // Save current active workspace before switching
+            if (deployWorkspaces.activeId) {
+                deployWorkspaces.items[deployWorkspaces.activeId] = collectCurrentDeployState();
+            }
+
+            deployWorkspaces.activeId = wsId;
+            deployWorkspaces.lastModified = Date.now();
+
+            // Hide previous face's transient success banners
+            const compSuccess = document.getElementById('companion-build-success');
+            if (compSuccess) compSuccess.style.display = 'none';
+            const pubSuccess = document.getElementById('publish-success');
+            if (pubSuccess) pubSuccess.style.display = 'none';
+
+            applyDeployState(deployWorkspaces.items[wsId]);
+            renderFaceWorkspaceTabs();
+            persistWorkspacesLocalAndCloud();
+        }
+
+        function createNewFaceWorkspace() {
+            // Save current active workspace first
+            if (deployWorkspaces.activeId) {
+                deployWorkspaces.items[deployWorkspaces.activeId] = collectCurrentDeployState();
+            }
+
+            const newId = 'ws_' + Date.now();
+            const blankState = createBlankWorkspaceState();
+            deployWorkspaces.items[newId] = blankState;
+            if (!Array.isArray(deployWorkspaces.order)) deployWorkspaces.order = [];
+            deployWorkspaces.order.push(newId);
+            deployWorkspaces.activeId = newId;
+            deployWorkspaces.lastModified = Date.now();
+
+            const compSuccess = document.getElementById('companion-build-success');
+            if (compSuccess) compSuccess.style.display = 'none';
+            const pubSuccess = document.getElementById('publish-success');
+            if (pubSuccess) pubSuccess.style.display = 'none';
+
+            applyDeployState(blankState);
+            renderFaceWorkspaceTabs();
+            persistWorkspacesLocalAndCloud();
+            showToast('New watch face workspace added!');
+
+            const pkgInput = document.getElementById('package-num');
+            if (pkgInput) pkgInput.focus();
+        }
+
+        function deleteFaceWorkspace(wsId, event) {
+            if (event) event.stopPropagation();
+            const order = deployWorkspaces.order || [];
+            if (order.length <= 1) return;
+
+            const ws = (deployWorkspaces.items && deployWorkspaces.items[wsId]) || {};
+            const label = ws.packageNum ? `CUE${ws.packageNum}` : 'this workspace';
+            if (!confirm(`Remove ${label} tab from Deploy Helper?\n(This only removes the draft tab here, nothing on Google Play or your website.)`)) {
+                return;
+            }
+
+            const idx = order.indexOf(wsId);
+            deployWorkspaces.order = order.filter(id => id !== wsId);
+            delete deployWorkspaces.items[wsId];
+
+            if (deployWorkspaces.activeId === wsId) {
+                const nextId = deployWorkspaces.order[Math.max(0, idx - 1)] || deployWorkspaces.order[0];
+                deployWorkspaces.activeId = nextId;
+                applyDeployState(deployWorkspaces.items[nextId]);
+            }
+
+            deployWorkspaces.lastModified = Date.now();
+            renderFaceWorkspaceTabs();
+            persistWorkspacesLocalAndCloud();
+            showToast(`Removed ${label} tab.`);
+        }
+
+        function stripOversizedImagesForCloud(wsBundle) {
+            const clone = {
+                activeId: wsBundle.activeId,
+                order: Array.isArray(wsBundle.order) ? [...wsBundle.order] : [],
+                items: {},
+                lastModified: wsBundle.lastModified || Date.now()
+            };
+            Object.entries(wsBundle.items || {}).forEach(([k, v]) => {
+                const itemCopy = { ...v };
+                if (itemCopy.imgBase64 && itemCopy.imgBase64.length > 2000000) {
+                    itemCopy.imgBase64 = null;
+                    itemCopy.imgMime = null;
+                }
+                clone.items[k] = itemCopy;
+            });
+            return clone;
+        }
+
+        function persistWorkspacesLocalAndCloud() {
+            const activeData = deployWorkspaces.items[deployWorkspaces.activeId] || collectCurrentDeployState();
+
+            // 1. Save to LocalStorage (multi-workspace + legacy active mirror)
             try {
-                localStorage.setItem('cc_deploy_state', JSON.stringify(data));
+                localStorage.setItem('cc_deploy_workspaces', JSON.stringify(deployWorkspaces));
+                localStorage.setItem('cc_deploy_state', JSON.stringify(activeData));
             } catch (e) {
-                console.warn("Storage quota exceeded (probably large image). Saving without image to localStorage.");
-                const fallback = { ...data, imgBase64: null, imgMime: null };
-                try { localStorage.setItem('cc_deploy_state', JSON.stringify(fallback)); } catch(_) {}
+                console.warn("Storage quota exceeded. Saving workspaces without images to localStorage.");
+                const lightWs = {
+                    ...deployWorkspaces,
+                    items: Object.fromEntries(
+                        Object.entries(deployWorkspaces.items || {}).map(([k, v]) => [k, { ...v, imgBase64: null, imgMime: null }])
+                    )
+                };
+                try { localStorage.setItem('cc_deploy_workspaces', JSON.stringify(lightWs)); } catch(_) {}
             }
 
             // 2. Debounce push to Firebase Realtime Database
             setSyncStatus('saving');
             if (cloudSaveTimeout) clearTimeout(cloudSaveTimeout);
             cloudSaveTimeout = setTimeout(() => {
-                pushStateToFirebase(data);
+                pushWorkspacesToFirebase(deployWorkspaces);
             }, 500);
+        }
+
+        function pushWorkspacesToFirebase(wsBundle) {
+            if (!currentUser || typeof firebase === 'undefined' || !firebase.database) {
+                setSyncStatus('offline');
+                return;
+            }
+            const cloudBundle = stripOversizedImagesForCloud(wsBundle);
+            firebase.database().ref('play_deploy_workspaces').set(cloudBundle)
+                .then(() => {
+                    setSyncStatus('synced');
+                })
+                .catch(err => {
+                    console.error("Firebase workspaces sync error:", err);
+                    setSyncStatus('error', 'Cloud sync failed');
+                });
+        }
+
+        function saveDeployState() {
+            if (isApplyingRemoteState) return;
+
+            const data = collectCurrentDeployState();
+            if (!deployWorkspaces.activeId) deployWorkspaces.activeId = 'ws_1';
+            if (!deployWorkspaces.items) deployWorkspaces.items = {};
+            if (!Array.isArray(deployWorkspaces.order) || !deployWorkspaces.order.includes(deployWorkspaces.activeId)) {
+                deployWorkspaces.order = [deployWorkspaces.activeId];
+            }
+            deployWorkspaces.items[deployWorkspaces.activeId] = data;
+            deployWorkspaces.lastModified = data.lastModified;
+
+            renderFaceWorkspaceTabs();
+            persistWorkspacesLocalAndCloud();
         }
 
         function pushStateToFirebase(data) {
@@ -2161,6 +2472,11 @@
                         });
                         optionsContainer.style.display = 'flex';
                     }
+                } else {
+                    const optionsContainer = document.getElementById('ai-short-desc-options');
+                    const optionsList = document.getElementById('ai-options-list');
+                    if (optionsList) optionsList.innerHTML = '';
+                    if (optionsContainer) optionsContainer.style.display = 'none';
                 }
 
                 const outLong = document.getElementById('out-long-desc');
@@ -2203,11 +2519,17 @@
 
                 const pubDesc = document.getElementById('publish-description');
                 if (pubDesc) {
-                    if (savedState.publishDescription !== undefined && savedState.publishDescription !== '') {
+                    if (savedState.publishDescription !== undefined) {
                         pubDesc.value = savedState.publishDescription;
+                        if (!pubDesc.value.trim()) syncPublishDescription();
                     } else if (!pubDesc.value.trim()) {
                         syncPublishDescription();
                     }
+                }
+
+                const compVer = document.getElementById('companion-version-code');
+                if (compVer && savedState.companionVersionCode !== undefined) {
+                    compVer.value = savedState.companionVersionCode || '2';
                 }
 
                 const pubConsole = document.getElementById('publish-console-url');
@@ -2256,6 +2578,17 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
                         const btnGen = document.getElementById('btn-generate-short');
                         if (btnGen) btnGen.disabled = false;
                     }
+                } else {
+                    uploadedFileBase64 = null;
+                    uploadedFileMime = null;
+                    const previewContainer = document.getElementById('preview-container');
+                    const previewImg = document.getElementById('img-preview');
+                    const uploadZone = document.getElementById('upload-zone');
+                    const btnGen = document.getElementById('btn-generate-short');
+                    if (previewImg) previewImg.src = '';
+                    if (previewContainer) previewContainer.style.display = 'none';
+                    if (uploadZone) uploadZone.style.display = 'flex';
+                    if (btnGen) btnGen.disabled = true;
                 }
 
                 populateFeaturesList(savedState.features);
@@ -2525,20 +2858,45 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             ];
             window.currentChecklistStates = new Array(window.currentChecklistSteps.length).fill(false);
 
-            // 1. Initial quick load from LocalStorage so the page is instantly responsive
-            let localState = null;
+            // 1. Initial quick load from LocalStorage (multi-face workspaces with legacy migration)
+            let localWorkspaces = null;
+            let localLegacyState = null;
+            try {
+                const wsStr = localStorage.getItem('cc_deploy_workspaces');
+                if (wsStr) localWorkspaces = JSON.parse(wsStr);
+            } catch(e) {}
             try {
                 const str = localStorage.getItem('cc_deploy_state');
-                if (str) localState = JSON.parse(str);
+                if (str) localLegacyState = JSON.parse(str);
             } catch(e) {}
 
-            if (localState) {
-                applyDeployState(localState);
+            if (localWorkspaces && localWorkspaces.items && Object.keys(localWorkspaces.items).length > 0) {
+                deployWorkspaces = localWorkspaces;
+                if (!deployWorkspaces.activeId || !deployWorkspaces.items[deployWorkspaces.activeId]) {
+                    deployWorkspaces.activeId = (deployWorkspaces.order && deployWorkspaces.order[0]) || Object.keys(deployWorkspaces.items)[0];
+                }
+                applyDeployState(deployWorkspaces.items[deployWorkspaces.activeId]);
+            } else if (localLegacyState) {
+                deployWorkspaces = {
+                    activeId: 'ws_1',
+                    order: ['ws_1'],
+                    items: { ws_1: localLegacyState },
+                    lastModified: localLegacyState.lastModified || Date.now()
+                };
+                applyDeployState(localLegacyState);
             } else {
+                const initialBlank = createBlankWorkspaceState();
+                deployWorkspaces = {
+                    activeId: 'ws_1',
+                    order: ['ws_1'],
+                    items: { ws_1: initialBlank },
+                    lastModified: 0
+                };
                 updatePackageId();
                 renderChecklist();
                 populateFeaturesList();
             }
+            renderFaceWorkspaceTabs();
 
             setupImageDragAndDrop();
             try {
@@ -2567,48 +2925,71 @@ Don't second-guess yourself! 200 free coupons = €0 revenue and zero algorithm 
             const outStrategy = document.getElementById('out-launch-strategy');
             if (outStrategy) outStrategy.addEventListener('input', saveDeployState);
 
-            // 2. Universal Sync: Connect to Firebase Realtime Database
+            // 2. Universal Sync: Connect to Firebase Realtime Database (play_deploy_workspaces with legacy fallback)
             if (currentUser && typeof firebase !== 'undefined' && firebase.database) {
                 setSyncStatus('saving', 'Syncing cloud...');
-                const deployRef = firebase.database().ref('play_deploy_state');
+                const wsRef = firebase.database().ref('play_deploy_workspaces');
+                const legacyRef = firebase.database().ref('play_deploy_state');
 
-                // Initial fetch to load from cloud if available
-                deployRef.once('value').then(snapshot => {
-                    const cloudData = snapshot.val();
-                    if (cloudData) {
-                        // If cloud data exists, compare timestamps or apply cloud data
-                        const localTime = (localState && localState.lastModified) ? localState.lastModified : 0;
-                        const cloudTime = cloudData.lastModified || 0;
-                        if (cloudTime >= localTime || !localState) {
-                            applyDeployState(cloudData);
-                            try { localStorage.setItem('cc_deploy_state', JSON.stringify(cloudData)); } catch(_) {}
+                wsRef.once('value').then(snapshot => {
+                    const cloudWs = snapshot.val();
+                    if (cloudWs && cloudWs.items && Object.keys(cloudWs.items).length > 0) {
+                        const localTime = deployWorkspaces.lastModified || 0;
+                        const cloudTime = cloudWs.lastModified || 0;
+                        if (cloudTime >= localTime || !localWorkspaces) {
+                            deployWorkspaces = cloudWs;
+                            if (!deployWorkspaces.activeId || !deployWorkspaces.items[deployWorkspaces.activeId]) {
+                                deployWorkspaces.activeId = (deployWorkspaces.order && deployWorkspaces.order[0]) || Object.keys(deployWorkspaces.items)[0];
+                            }
+                            applyDeployState(deployWorkspaces.items[deployWorkspaces.activeId]);
+                            renderFaceWorkspaceTabs();
+                            try { localStorage.setItem('cc_deploy_workspaces', JSON.stringify(deployWorkspaces)); } catch(_) {}
                         } else {
-                            // Local changes were made while offline or newer, push local to cloud
-                            pushStateToFirebase(localState);
+                            pushWorkspacesToFirebase(deployWorkspaces);
                         }
                         setSyncStatus('synced');
-                    } else if (localState) {
-                        // First time seeding Firebase from existing local data
-                        pushStateToFirebase(localState);
                     } else {
-                        setSyncStatus('synced');
+                        // First time migrating from legacy single-face play_deploy_state
+                        legacyRef.once('value').then(legacySnap => {
+                            const cloudLegacy = legacySnap.val();
+                            if (cloudLegacy) {
+                                const localTime = deployWorkspaces.lastModified || 0;
+                                const cloudTime = cloudLegacy.lastModified || 0;
+                                if (cloudTime >= localTime || !localLegacyState) {
+                                    deployWorkspaces = {
+                                        activeId: 'ws_1',
+                                        order: ['ws_1'],
+                                        items: { ws_1: cloudLegacy },
+                                        lastModified: cloudTime || Date.now()
+                                    };
+                                    applyDeployState(cloudLegacy);
+                                    renderFaceWorkspaceTabs();
+                                    try { localStorage.setItem('cc_deploy_workspaces', JSON.stringify(deployWorkspaces)); } catch(_) {}
+                                }
+                                pushWorkspacesToFirebase(deployWorkspaces);
+                            } else if (localLegacyState) {
+                                pushWorkspacesToFirebase(deployWorkspaces);
+                            }
+                            setSyncStatus('synced');
+                        }).catch(() => setSyncStatus('synced'));
                     }
                 }).catch(err => {
-                    console.error("Failed to fetch cloud deploy state:", err);
+                    console.error("Failed to fetch cloud workspaces:", err);
                     setSyncStatus('error', 'Cloud sync error');
                 });
 
-                // Real-time listener: if edited on another computer or tab, auto-update this screen!
-                deployRef.on('value', snapshot => {
-                    const cloudData = snapshot.val();
-                    if (!cloudData) return;
-                    
-                    // Only apply if it's newer than our current state
-                    const cur = collectCurrentDeployState();
-                    if (cloudData.lastModified && cur.lastModified && cloudData.lastModified > cur.lastModified) {
-                        console.log("Universal sync: Received newer update from another device.");
-                        applyDeployState(cloudData);
-                        try { localStorage.setItem('cc_deploy_state', JSON.stringify(cloudData)); } catch(_) {}
+                // Real-time listener for multi-device sync
+                wsRef.on('value', snapshot => {
+                    const cloudWs = snapshot.val();
+                    if (!cloudWs || !cloudWs.items) return;
+                    if (cloudWs.lastModified && deployWorkspaces.lastModified && cloudWs.lastModified > deployWorkspaces.lastModified) {
+                        deployWorkspaces = cloudWs;
+                        if (!deployWorkspaces.activeId || !deployWorkspaces.items[deployWorkspaces.activeId]) {
+                            deployWorkspaces.activeId = (deployWorkspaces.order && deployWorkspaces.order[0]) || Object.keys(deployWorkspaces.items)[0];
+                        }
+                        applyDeployState(deployWorkspaces.items[deployWorkspaces.activeId]);
+                        renderFaceWorkspaceTabs();
+                        try { localStorage.setItem('cc_deploy_workspaces', JSON.stringify(deployWorkspaces)); } catch(_) {}
                         setSyncStatus('synced', 'Synced (Live)');
                     }
                 });
