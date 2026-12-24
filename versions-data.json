@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-24T10:21:37.911Z",
+  "lastUpdated": "2026-12-24T10:26:37.463Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -563,7 +563,7 @@
     },
     {
       "date": "2026-12-24",
-      "timestamp": "2026-12-24T10:21:37.911Z",
+      "timestamp": "2026-12-24T10:26:37.463Z",
       "avgRating": 4.5,
       "weightedAvg": 4.49,
       "ratedCount": 32,
@@ -5516,6 +5516,43 @@
       "latestBundleVersionCode": 10000003,
       "lastUpdatedDate": "Dec 18, 2026",
       "downloads": "10+",
+      "rating": null,
+      "ratingCount": null,
+      "ratingsByCountry": {},
+      "vitals": {
+        "crashRate": 0,
+        "anrRate": 0,
+        "anomaliesCount": 0,
+        "status": "healthy"
+      }
+    },
+    {
+      "id": "cue183",
+      "title": "CUE183",
+      "playStoreTitle": "Digital Watch Face CUE183",
+      "packageName": "com.creation.cue183watchface",
+      "companionVersion": "2 (6.0.0)",
+      "companionStatus": "completed",
+      "companionRollout": "100%",
+      "companionNotes": "None",
+      "wearVersion": "10000001 (1.0.0)",
+      "wearStatus": "completed",
+      "wearRollout": "100%",
+      "wearNotes": "None",
+      "storeLanguages": [
+        "en-US",
+        "en-GB",
+        "it-IT",
+        "ko-KR",
+        "pt-BR",
+        "de-DE",
+        "pl-PL"
+      ],
+      "testingTracks": [],
+      "bundleCount": 2,
+      "latestBundleVersionCode": 10000001,
+      "lastUpdatedDate": "Dec 22, 2026",
+      "downloads": "0+",
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {},
