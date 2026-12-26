@@ -4822,6 +4822,7 @@
       if (badge.includes(filterUpper)) return true;
       if (type === filterUpper) return true;
       if (tags.includes(filterUpper)) return true;
+      if (filterUpper === 'ANALOG' && (type === 'HYBRID' || tags.includes('HYBRID'))) return true;
 
       if (filterUpper === 'FREE' && isFree) return true;
       if (filterUpper === 'NEW' && isNew) return true;
