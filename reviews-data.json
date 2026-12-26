@@ -1,6 +1,58 @@
 {
-  "lastUpdated": "2026-12-25T10:29:53.520Z",
+  "lastUpdated": "2026-12-26T03:18:38.913Z",
   "reviews": [
+    {
+      "reviewId": "58ddd722-9a4d-44a6-b916-8878ccfe557c",
+      "packageName": "com.creation.cue181watchface",
+      "title": "Hybrid Watch Face CUE181",
+      "wfId": "cue181",
+      "authorName": "A m",
+      "starRating": 5,
+      "reviewerLanguage": "de",
+      "deviceMetadata": "rodin (POCO X7 Pro)",
+      "topics": [
+        "Loved it"
+      ],
+      "text": "\tVery very nice",
+      "hasDeveloperReply": false,
+      "developerReplyText": null,
+      "developerReplyTime": null,
+      "lastModified": "2026-12-26T02:30:34.000Z"
+    },
+    {
+      "reviewId": "52d4eca6-cf86-4401-a486-72bb15fe4f51",
+      "packageName": "com.creationcue.crc082watchface",
+      "title": "Analogue Watch Face CRC082",
+      "wfId": "crc082",
+      "authorName": "Stelios P",
+      "starRating": 1,
+      "reviewerLanguage": "en",
+      "deviceMetadata": "husky (Pixel 8 Pro)",
+      "topics": [
+        "Battery"
+      ],
+      "text": "\tTrash face. Destroyed my watch's battery",
+      "hasDeveloperReply": true,
+      "developerReplyText": "Hi! This watch face uses no animations and is built with Google's Watch Face Format (WFF), so it typically has minimal battery impact on its own. Heavy drain after installing usually comes from a background Wear OS update or a stuck sync. A quick watch restart generally clears it up—happy to help via support@creationcue.com if it continues.",
+      "developerReplyTime": "2026-12-25T13:33:27.000Z",
+      "lastModified": "2026-12-25T18:24:19.000Z"
+    },
+    {
+      "reviewId": "f3b5212e-bf88-413a-b9d8-54cb0e42245a",
+      "packageName": "com.creation.cue180watchface",
+      "title": "Digital Watch Face CUE180",
+      "wfId": "cue180",
+      "authorName": "Ivan Roa Orti",
+      "starRating": 5,
+      "reviewerLanguage": "es",
+      "deviceMetadata": "projectx2ul (Galaxy Watch Ultra)",
+      "topics": [],
+      "text": "\tGood",
+      "hasDeveloperReply": false,
+      "developerReplyText": null,
+      "developerReplyTime": null,
+      "lastModified": "2026-12-25T14:47:04.000Z"
+    },
     {
       "reviewId": "01ba1b24-3d93-4de1-b44c-87575d2494d7",
       "packageName": "com.creation.cue183watchface",
