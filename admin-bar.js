@@ -58,6 +58,19 @@
       slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
     },
     {
+      id: 'hub-push',
+      label: 'Hub Push',
+      href: 'https://cue-earnings.sotsor.workers.dev/push',
+      target: '_blank',
+      color: '#f5c518',
+      bg: 'rgba(245, 197, 24, 0.14)',
+      border: 'rgba(245, 197, 24, 0.32)',
+      hoverBg: 'rgba(245, 197, 24, 0.25)',
+      activeBg: 'rgba(245, 197, 24, 0.35)',
+      icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
+      slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>'
+    },
+    {
       id: 'planner',
       label: 'Planner',
       href: 'https://creationcue.web.app/month-planner.html',
