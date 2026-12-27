@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <script>if(location.hostname.includes("firebaseapp.com")){location.replace(location.href.replace(location.hostname,"creationcue.web.app"));}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#141414">
+  <title>Sales Pulse — Creation Cue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+  <style>
+    :root {
+      --red: #e8281e;
+      --blue: #1a3a6b;
+      --yellow: #f5c518;
+      --black: #121214;
+      --dark: #1b1b1f;
+      --mid: #25252b;
+      --border: #34343d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    .header {
+      background: var(--dark);
+      border-bottom: 2px solid var(--yellow);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .logo-mark { display: flex; gap: 3px; }
+    .logo-mark span { width: 6px; height: 22px; border-radius: 1px; display: block; }
+    .logo-mark .r { background: var(--red); }
+    .logo-mark .b { background: var(--blue); }
+    .logo-mark .y { background: var(--yellow); }
+    .header-title { font-family: 'Teko', sans-serif; font-size: 26px; letter-spacing: 1.5px; text-transform: uppercase; line-height: 1; }
+    .header-title span { color: var(--yellow); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .select-date {
+      background: var(--mid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+    }
+    .btn {
+      background: var(--yellow);
+      color: #111;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn.ghost:hover { color: #fff; border-color: var(--muted); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 13px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kpi {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-family: 'Teko', sans-serif; font-size: 38px; line-height: 1.05; color: #fff; margin-top: 4px; }
+    .kpi-val.gold { color: var(--yellow); }
+    .kpi-val.green { color: var(--green); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card-title {
+      font-family: 'Teko', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .pace-list { display: flex; flex-direction: column; gap: 10px; }
+    .pace-row { display: grid; grid-template-columns: 110px 1fr 120px; align-items: center; gap: 12px; font-size: 13px; }
+    .pace-bar-bg { background: var(--mid); height: 12px; border-radius: 99px; overflow: hidden; }
+    .pace-bar-fill { background: linear-gradient(90deg, #f5c518, #22c55e); height: 100%; border-radius: 99px; }
+    .faces-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .face-card {
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .face-card:hover { transform: translateY(-2px); border-color: var(--yellow); }
+    .face-card img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); background: #000; }
+    .face-name { font-weight: 700; font-size: 14px; color: #fff; }
+    .face-stats { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .pill { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+    .pill.paid { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .pill.ref { background: rgba(232, 40, 30, 0.16); color: #f87171; border: 1px solid rgba(232, 40, 30, 0.35); }
+    .pill.curr { background: var(--mid); color: #e5e7eb; border: 1px solid var(--border); font-size: 12px; padding: 5px 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .notes-list { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+    .notes-list li {
+      background: var(--mid);
+      border-left: 3px solid var(--yellow);
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e5e7eb;
+    }
+    .notes-list.tips li { border-left-color: var(--green); }
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      z-index: 100;
+      padding: 20px;
+      text-align: center;
+    }
+    .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 24px 0; }
+  </style>
+</head>
+<body>
+  <div id="login-screen">
+    <div class="header-title" style="font-size:36px;">Creation <span>Cue</span> Sales Pulse</div>
+    <p style="color:var(--muted); max-width:360px; font-size:14px;">Sign in with your admin Google account to view your daily Sales Pulse reports.</p>
+    <button class="btn" onclick="signIn()">Sign in with Google</button>
+  </div>
+
+  <header class="header">
+    <a href="/" class="header-left">
+      <div class="logo-mark"><span class="r"></span><span class="b"></span><span class="y"></span></div>
+      <div class="header-title">Sales <span>Pulse</span></div>
+    </a>
+    <div class="header-actions">
+      <select id="date-select" class="select-date" onchange="renderSelectedReport()"></select>
+      <button class="btn ghost" onclick="signOut()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="app" style="display:none;">
+    <div class="meta-bar">
+      <span id="report-window">Loading...</span>
+      <span id="report-updated"></span>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid"></div>
+
+    <div class="card">
+      <div class="card-title">3-Day Daily Pace</div>
+      <div class="pace-list" id="pace-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Top Selling Watch Faces</div>
+      <div class="faces-grid" id="faces-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What Stands Out &amp; Why</div>
+      <ul class="notes-list" id="standouts-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Actionable Suggestions</div>
+      <ul class="notes-list tips" id="tips-list"></ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Currencies &amp; Markets</div>
+      <div class="pill-row" id="currencies-row"></div>
+    </div>
+  </main>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyChVB2KnOSbOjC4DbFT9427n6F5CQIbY1A",
+      authDomain: "creation-cue-manage.firebaseapp.com",
+      databaseURL: "https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "creation-cue-manage",
+      storageBucket: "creation-cue-manage.firebasestorage.app",
+      messagingSenderId: "186324516022",
+      appId: "1:186324516022:web:ac18f988659a18e5ad3a17"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const auth = firebase.auth();
+
+    let catalogMap = {};
+    let reportsMap = {};
+
+    function signIn() {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      auth.signInWithPopup(provider).catch(err => alert(err.message));
+    }
+    function signOut() { auth.signOut(); }
+
+    auth.onAuthStateChanged(async user => {
+      if (!user) {
+        document.getElementById('login-screen').style.display = 'flex';
+        document.getElementById('app').style.display = 'none';
+        return;
+      }
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'flex';
+      await loadData();
+    });
+
+    async function loadData() {
+      try {
+        const res = await fetch('/manager.json?v=' + Date.now());
+        const m = await res.json();
+        (m.watch_faces || []).forEach(wf => {
+          if (wf.id) catalogMap[wf.id.toLowerCase()] = wf;
+        });
+      } catch (e) {}
+
+      db.ref('sales_pulse').on('value', snap => {
+        const val = snap.val() || {};
+        reportsMap = {};
+        if (val.history) {
+          Object.entries(val.history).forEach(([k, v]) => { reportsMap[k] = v; });
+        }
+        if (val.latest && val.latest.date) {
+          reportsMap[val.latest.date] = val.latest;
+        }
+        const dates = Object.keys(reportsMap).sort().reverse();
+        const sel = document.getElementById('date-select');
+        sel.innerHTML = dates.length
+          ? dates.map(d => `<option value="${d}">${d}</option>`).join('')
+          : '<option value="">No reports yet</option>';
+        renderSelectedReport();
+      }, err => {
+        document.getElementById('report-window').textContent = 'Access denied or error: ' + err.message;
+      });
+    }
+
+    function renderSelectedReport() {
+      const dateKey = document.getElementById('date-select').value;
+      const r = reportsMap[dateKey];
+      if (!r) return;
+
+      document.getElementById('report-window').textContent = 'Window: ' + (r.window || dateKey);
+      document.getElementById('report-updated').textContent = r.generatedAt ? ('Updated: ' + r.generatedAt) : '';
+
+      const kpis = r.kpis || [];
+      document.getElementById('kpi-grid').innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="kpi-label">${k.label}</div>
+          <div class="kpi-val ${k.tone || ''}">${k.value}</div>
+          ${k.sub ? `<div class="kpi-sub">${k.sub}</div>` : ''}
+        </div>
+      `).join('');
+
+      const days = r.dailyPace || [];
+      const maxPaid = Math.max(1, ...days.map(d => d.paid || 0));
+      document.getElementById('pace-list').innerHTML = days.map(d => {
+        const pct = Math.round(((d.paid || 0) / maxPaid) * 100);
+        return `
+          <div class="pace-row">
+            <strong>${d.label}</strong>
+            <div class="pace-bar-bg"><div class="pace-bar-fill" style="width:${pct}%"></div></div>
+            <div style="text-align:right;"><strong>${d.paid}</strong> paid <span style="color:var(--muted);">(${d.refunded || 0} ref)</span></div>
+          </div>
+        `;
+      }).join('');
+
+      const faces = r.topFaces || [];
+      document.getElementById('faces-grid').innerHTML = faces.map(f => {
+        const id = (f.id || '').toLowerCase();
+        const cat = catalogMap[id] || {};
+        const img = f.image || cat.image_url || `images/${id}.png`;
+        const link = cat.play_store_url
+          ? cat.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0]
+          : `https://play.google.com/store/apps/details?id=com.creation.${id}watchface`;
+        return `
+          <a class="face-card" href="${link}" target="_blank">
+            <img src="${img}" alt="${f.name}" onerror="this.style.opacity='0.2'">
+            <div class="face-name">${f.name}</div>
+            <div class="face-stats">
+              <span class="pill paid">${f.paid} paid</span>
+              ${f.refunded ? `<span class="pill ref">${f.refunded} ref</span>` : ''}
+            </div>
+            ${f.note ? `<div style="font-size:11px;color:var(--muted);">${f.note}</div>` : ''}
+          </a>
+        `;
+      }).join('');
+
+      document.getElementById('standouts-list').innerHTML = (r.standouts || []).map(s => `<li>${s}</li>`).join('') || '<li class="empty">No notes yet.</li>';
+      document.getElementById('tips-list').innerHTML = (r.suggestions || []).map(s => `<li>${s}</li>`).join('') || '<li class="empty">No suggestions yet.</li>';
+      document.getElementById('currencies-row').innerHTML = (r.currencies || []).map(c => `<span class="pill curr"><strong>${c.code}</strong>: ${c.count}</span>`).join('');
+    }
+  </script>
+</body>
+</html>
