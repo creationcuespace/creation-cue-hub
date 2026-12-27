@@ -190,6 +190,12 @@
 
     <div class="kpi-grid" id="kpi-grid"></div>
 
+    <div class="card" id="card-24h" style="display:none;">
+      <div class="card-title">Last 24 Hours</div>
+      <div id="summary-24h" style="font-size:14px; color:#e5e7eb; margin-bottom:12px;"></div>
+      <div class="faces-grid" id="faces-24h-grid"></div>
+    </div>
+
     <div class="card">
       <div class="card-title">3-Day Daily Pace</div>
       <div class="pace-list" id="pace-list"></div>
@@ -295,6 +301,34 @@
           ${k.sub ? `<div class="kpi-sub">${k.sub}</div>` : ''}
         </div>
       `).join('');
+
+      const card24 = document.getElementById('card-24h');
+      if (r.last24h) {
+        card24.style.display = 'block';
+        document.getElementById('summary-24h').innerHTML = r.last24h.summary || '';
+        const f24 = r.last24h.topFaces || [];
+        document.getElementById('faces-24h-grid').innerHTML = f24.map(f => {
+          const id = (f.id || '').toLowerCase();
+          const cat = catalogMap[id] || {};
+          const img = f.image || cat.image_url || `images/${id}.png`;
+          const link = cat.play_store_url
+            ? cat.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0]
+            : `https://play.google.com/store/apps/details?id=com.creation.${id}watchface`;
+          return `
+            <a class="face-card" href="${link}" target="_blank">
+              <img src="${img}" alt="${f.name}" onerror="this.style.opacity='0.2'">
+              <div class="face-name">${f.name}</div>
+              <div class="face-stats">
+                <span class="pill paid">${f.paid} paid</span>
+                ${f.refunded ? `<span class="pill ref">${f.refunded} ref</span>` : ''}
+              </div>
+              ${f.note ? `<div style="font-size:11px;color:var(--muted);">${f.note}</div>` : ''}
+            </a>
+          `;
+        }).join('');
+      } else {
+        card24.style.display = 'none';
+      }
 
       const days = r.dailyPace || [];
       const maxPaid = Math.max(1, ...days.map(d => d.paid || 0));
