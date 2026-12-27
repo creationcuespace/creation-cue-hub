@@ -144,7 +144,10 @@
       line-height: 1.5;
       color: #e5e7eb;
     }
-    .notes-list.tips li { border-left-color: var(--green); }
+    .notes-list.tips li { border-left-color: var(--green); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-plan { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-plan:hover { background: #22c55e; color: #111; }
+    .btn-plan.added { background: #22c55e; color: #111; border-color: #22c55e; cursor: default; }
     #login-screen {
       position: fixed;
       inset: 0;
@@ -328,8 +331,65 @@
       }).join('');
 
       document.getElementById('standouts-list').innerHTML = (r.standouts || []).map(s => `<li>${s}</li>`).join('') || '<li class="empty">No notes yet.</li>';
-      document.getElementById('tips-list').innerHTML = (r.suggestions || []).map(s => `<li>${s}</li>`).join('') || '<li class="empty">No suggestions yet.</li>';
+      document.getElementById('tips-list').innerHTML = (r.suggestions || []).map((s, idx) => `
+        <li>
+          <span style="flex:1; min-width:220px;">${s}</span>
+          <button class="btn-plan" onclick="addSuggestionToPlanner(${idx}, this)">+ Add to Planner</button>
+        </li>
+      `).join('') || '<li class="empty">No suggestions yet.</li>';
       document.getElementById('currencies-row').innerHTML = (r.currencies || []).map(c => `<span class="pill curr"><strong>${c.code}</strong>: ${c.count}</span>`).join('');
+    }
+
+    async function addSuggestionToPlanner(idx, btn) {
+      const dateKey = document.getElementById('date-select').value;
+      const r = reportsMap[dateKey];
+      const text = r && r.suggestions && r.suggestions[idx];
+      if (!text || !auth.currentUser) return;
+
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      const targetDate = prompt('Schedule in Month Planner for date (YYYY-MM-DD):', tomorrow);
+      if (!targetDate || !/^\d{4}-\d{2}-\d{2}$/.test(targetDate.trim())) return;
+      const d = targetDate.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+      try {
+        const uid = auth.currentUser.uid;
+        const ref = db.ref('work_planner/' + uid);
+        const snap = await ref.once('value');
+        const userData = snap.val() || {};
+        if (!Array.isArray(userData.customTasks)) userData.customTasks = [];
+        if (!userData.dayStates) userData.dayStates = {};
+        if (!Array.isArray(userData.dayStates[d])) userData.dayStates[d] = [];
+
+        const taskId = 'task_' + Date.now() + '_pulse_' + idx;
+        const title = '📈 Sales Pulse: ' + text;
+        userData.customTasks.push({
+          id: taskId,
+          title: title,
+          priority: 'high',
+          duration: 0.25,
+          isFixedDay: true,
+          startDate: d,
+          createdAt: Date.now()
+        });
+        userData.dayStates[d].push({
+          taskId: taskId,
+          title: title,
+          priority: 'high',
+          isFallback: false,
+          isOverridden: true,
+          completed: false
+        });
+        userData._writtenBy = 'sales_pulse_' + Date.now();
+        await ref.set(userData);
+        btn.textContent = 'Added (' + d + ') ✓';
+        btn.classList.add('added');
+      } catch (err) {
+        alert('Could not add to planner: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = '+ Add to Planner';
+      }
     }
   </script>
 </body>
