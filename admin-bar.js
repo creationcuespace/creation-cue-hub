@@ -72,6 +72,19 @@
       slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
     },
     {
+      id: 'tax',
+      label: 'Tax',
+      href: 'https://creationcue.com/tax',
+      target: '_blank',
+      color: '#818cf8',
+      bg: 'rgba(129, 140, 248, 0.14)',
+      border: 'rgba(129, 140, 248, 0.32)',
+      hoverBg: 'rgba(129, 140, 248, 0.25)',
+      activeBg: 'rgba(129, 140, 248, 0.35)',
+      icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line><line x1="8" y1="18" x2="12" y2="18"></line></svg>',
+      slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="12" y2="14"></line><line x1="8" y1="18" x2="12" y2="18"></line></svg>'
+    },
+    {
       id: 'hub-push',
       label: 'Hub Push',
       href: 'https://cue-earnings.sotsor.workers.dev/push',
@@ -1532,7 +1545,7 @@
     renderPromoPlaybook();
     setupAuth();
     handleUrlParams();
-    console.log('[Creation Cue] Admin Bar v2.9 loaded');
+    console.log('[Creation Cue] Admin Bar v3.0 loaded');
   }
 
   if (document.readyState === 'loading') {
