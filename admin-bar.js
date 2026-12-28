@@ -24,7 +24,8 @@
     '/live', '/live.html',
     '/promo-details', '/promo-details.html',
     '/tax', '/tax.html',
-    '/watchface-explainer', '/watchface-explainer/', '/watchface-explainer/index.html'
+    '/watchface-explainer', '/watchface-explainer/', '/watchface-explainer/index.html',
+    '/sales-pulse', '/sales-pulse.html'
   ];
 
   const MAIN_ORIGIN = 'https://creationcue.web.app';
@@ -55,6 +56,19 @@
       hoverBg: 'rgba(56, 189, 248, 0.25)',
       activeBg: 'rgba(56, 189, 248, 0.35)',
       icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>',
+      slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
+    },
+    {
+      id: 'sales-pulse',
+      label: 'Sales Pulse',
+      href: 'https://creationcue.web.app/sales-pulse',
+      target: '_blank',
+      color: '#fb923c',
+      bg: 'rgba(251, 146, 60, 0.14)',
+      border: 'rgba(251, 146, 60, 0.32)',
+      hoverBg: 'rgba(251, 146, 60, 0.25)',
+      activeBg: 'rgba(251, 146, 60, 0.35)',
+      icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>',
       slideIcon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>'
     },
     {
@@ -1518,7 +1532,7 @@
     renderPromoPlaybook();
     setupAuth();
     handleUrlParams();
-    console.log('[Creation Cue] Admin Bar v2.7 loaded');
+    console.log('[Creation Cue] Admin Bar v2.9 loaded');
   }
 
   if (document.readyState === 'loading') {
