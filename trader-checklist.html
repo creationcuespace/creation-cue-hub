@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trader Status Checklist — Creation Cue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <script defer src="/admin-bar.js?v=3.0"></script>
+  <style>
+    :root {
+      --bg: #121214;
+      --card: #1b1b1f;
+      --mid: #25252b;
+      --border: #34343d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --yellow: #f5c518;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --orange: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    .header {
+      background: var(--card);
+      border-bottom: 2px solid var(--yellow);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .title {
+      font-family: 'Teko', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .title span { color: var(--yellow); }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .top-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-group { display: flex; gap: 18px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-label { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .stat-val { font-family: 'Teko', sans-serif; font-size: 32px; line-height: 1; }
+    .stat-val.green { color: var(--green); }
+    .stat-val.gold { color: var(--yellow); }
+    .progress-bg { background: var(--mid); height: 10px; border-radius: 99px; overflow: hidden; }
+    .progress-fill { background: linear-gradient(90deg, var(--yellow), var(--green)); height: 100%; width: 0%; transition: width 0.25s; }
+    .tos-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--mid);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .tos-url { font-family: monospace; color: var(--yellow); font-weight: 600; }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--mid);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--yellow); color: #111; border-color: var(--yellow); }
+    .search-input {
+      background: var(--mid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--yellow); }
+    .btn {
+      background: var(--yellow);
+      color: #111;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.secondary { background: var(--mid); color: var(--text); border: 1px solid var(--border); }
+    .btn.secondary:hover { border-color: var(--yellow); }
+    .btn.done-btn { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .btn.done-btn.checked { background: var(--green); color: #111; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      transition: border-color 0.15s, opacity 0.15s;
+    }
+    .row.done { opacity: 0.55; border-color: rgba(34, 197, 94, 0.35); }
+    .row.opened { border-color: var(--yellow); }
+    .row-left { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+    .row-num { font-size: 12px; color: var(--muted); width: 26px; text-align: right; font-weight: 600; }
+    .face-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); background: #000; }
+    .face-meta { display: flex; flex-direction: column; gap: 2px; }
+    .face-id { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .face-pkg { font-size: 11.5px; color: var(--muted); font-family: monospace; }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+    .badge.review { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge.today { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111;
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="title">Creation <span>Cue</span> — Trader Status Checklist</div>
+    <div style="font-size:12.5px; color:var(--muted);">Deadline: <strong style="color:#fff;">Feb 1, 2027</strong> · Recommended pace: 15–20/day</div>
+  </header>
+
+  <main class="wrap">
+    <div class="top-card">
+      <div class="stats-row">
+        <div class="stat-group">
+          <div class="stat">
+            <span class="stat-label">Completed</span>
+            <span class="stat-val green" id="stat-done">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Remaining</span>
+            <span class="stat-val gold" id="stat-rem">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Done Today</span>
+            <span class="stat-val" id="stat-today">0</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted); max-width:440px;">
+          Clicking <strong>Copy &amp; Open App Content</strong> copies your Terms URL and opens that app's exact Play Console page. Just paste (<code>Ctrl+V</code>) → <strong>Save</strong> → <strong>Send for review</strong> → click <strong>Mark Done</strong>.
+        </div>
+      </div>
+
+      <div class="progress-bg"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <div class="tos-bar">
+        <div>Terms of Service URL: <span class="tos-url">https://creationcue.com/terms</span></div>
+        <button class="btn secondary" onclick="copyTos()">Copy Terms URL</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="pills">
+        <button class="pill-btn active" data-filter="pending" onclick="setFilter('pending', this)">Pending Only</button>
+        <button class="pill-btn" data-filter="batch15" onclick="setFilter('batch15', this)">Next 15 (Skip In-Review)</button>
+        <button class="pill-btn" data-filter="all" onclick="setFilter('all', this)">All</button>
+        <button class="pill-btn" data-filter="done" onclick="setFilter('done', this)">Completed</button>
+      </div>
+      <input type="text" id="search" class="search-input" placeholder="Search CUE180, CRC034..." oninput="render()">
+    </div>
+
+    <div class="list" id="list">Loading apps...</div>
+  </main>
+
+  <div class="toast" id="toast">Copied https://creationcue.com/terms</div>
+
+  <script>
+    const DEV_ID = '7609098870161748513';
+    const TOS_URL = 'https://creationcue.com/terms';
+    const STORAGE_KEY = 'cc_trader_status_done_v1';
+    const PRESEED_DONE = { cue177: '2027-01-01', cue183: '2027-01-01' };
+    const IN_REVIEW_COMPANIONS = new Set([
+      'cue170','cue169','cue167','cue165','cue163','cue162','cue160','cue159','cue158','cue157'
+    ]);
+
+    let apps = [];
+    let doneMap = {};
+    let openedSet = new Set();
+    let currentFilter = 'pending';
+
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function loadDoneMap() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        doneMap = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        doneMap = {};
+      }
+      let changed = false;
+      for (const [k, v] of Object.entries(PRESEED_DONE)) {
+        if (!doneMap[k]) { doneMap[k] = v; changed = true; }
+      }
+      if (changed) saveDoneMap();
+    }
+
+    function saveDoneMap() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyTos() {
+      navigator.clipboard.writeText(TOS_URL).then(() => {
+        showToast('Copied ' + TOS_URL);
+      }).catch(() => {
+        showToast('Copy manually: ' + TOS_URL);
+      });
+    }
+
+    function openAppContent(id, appId) {
+      copyTos();
+      openedSet.add(id);
+      window.open(`https://play.google.com/console/u/0/developers/${DEV_ID}/app/${appId}/app-content/summary`, '_blank');
+      render();
+    }
+
+    function openPublishing(appId) {
+      window.open(`https://play.google.com/console/u/0/developers/${DEV_ID}/app/${appId}/publishing`, '_blank');
+    }
+
+    function toggleDone(id) {
+      if (doneMap[id]) {
+        delete doneMap[id];
+      } else {
+        doneMap[id] = todayKey();
+      }
+      saveDoneMap();
+      render();
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const q = (document.getElementById('search').value || '').trim().toLowerCase();
+      const today = todayKey();
+
+      const doneCount = apps.filter(a => !!doneMap[a.id]).length;
+      const remCount = apps.length - doneCount;
+      const todayCount = apps.filter(a => doneMap[a.id] === today).length;
+
+      document.getElementById('stat-done').textContent = doneCount;
+      document.getElementById('stat-rem').textContent = remCount;
+      document.getElementById('stat-today').textContent = todayCount;
+      document.getElementById('progress-fill').style.width = apps.length ? Math.round((doneCount / apps.length) * 100) + '%' : '0%';
+
+      let filtered = apps.filter(a => {
+        if (q && !a.id.includes(q) && !a.title.toLowerCase().includes(q) && !a.pkg.toLowerCase().includes(q)) return false;
+        const isDone = !!doneMap[a.id];
+        if (currentFilter === 'pending') return !isDone;
+        if (currentFilter === 'done') return isDone;
+        if (currentFilter === 'batch15') return !isDone && !IN_REVIEW_COMPANIONS.has(a.id);
+        return true;
+      });
+
+      if (currentFilter === 'batch15') filtered = filtered.slice(0, 15);
+
+      const listEl = document.getElementById('list');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px;">No apps in this view.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((a, i) => {
+        const isDone = !!doneMap[a.id];
+        const isInRev = IN_REVIEW_COMPANIONS.has(a.id);
+        const isOpened = openedSet.has(a.id);
+        return `
+          <div class="row ${isDone ? 'done' : ''} ${isOpened && !isDone ? 'opened' : ''}">
+            <div class="row-left">
+              <div class="row-num">${i + 1}</div>
+              <img class="face-img" src="${a.img}" alt="${a.title}" loading="lazy" onerror="this.style.opacity='0.2'">
+              <div class="face-meta">
+                <div class="face-id">
+                  ${a.title}
+                  ${isInRev ? '<span class="badge review">Companion In Review</span>' : ''}
+                  ${isDone ? `<span class="badge today">Done ${doneMap[a.id]}</span>` : ''}
+                </div>
+                <div class="face-pkg">${a.pkg}</div>
+              </div>
+            </div>
+            <div class="row-actions">
+              <button class="btn" onclick="openAppContent('${a.id}', '${a.appId}')">1. Copy &amp; Open App Content</button>
+              <button class="btn secondary" onclick="openPublishing('${a.appId}')">2. Overview</button>
+              <button class="btn done-btn ${isDone ? 'checked' : ''}" onclick="toggleDone('${a.id}')">${isDone ? '✓ Done' : 'Mark Done'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function init() {
+      loadDoneMap();
+      const [mRes, idRes] = await Promise.all([
+        fetch('/manager.json?v=' + Date.now()),
+        fetch('/console-app-ids.json?v=' + Date.now())
+      ]);
+      const m = await mRes.json();
+      const ids = await idRes.json();
+      const seen = new Set();
+      apps = [];
+      for (const wf of (m.watch_faces || [])) {
+        const id = (wf.id || '').toLowerCase();
+        const pm = (wf.play_store_url || '').match(/id=([^&]+)/);
+        const pkg = pm ? pm[1] : '';
+        const appId = ids[pkg] || ids[id];
+        if (!appId || seen.has(appId)) continue;
+        seen.add(appId);
+        apps.push({
+          id,
+          title: wf.title || id.toUpperCase(),
+          pkg,
+          appId,
+          img: wf.image_url || `images/${id}.png`
+        });
+      }
+      render();
+    }
+
+    init().catch(err => {
+      document.getElementById('list').textContent = 'Error loading catalog: ' + err.message;
+    });
+  </script>
+</body>
+</html>
