@@ -257,12 +257,61 @@
       await loadData();
     });
 
+    function normKey(v) {
+      return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function findCatalogFace(f) {
+      const candidates = [
+        (f.id || '').toLowerCase(),
+        normKey(f.id),
+        (f.name || '').toLowerCase(),
+        normKey(f.name),
+        (f.pkg || '').toLowerCase()
+      ].filter(Boolean);
+      for (const k of candidates) {
+        if (catalogMap[k]) return catalogMap[k];
+      }
+      return {};
+    }
+
+    function renderFaceCard(f) {
+      const id = (f.id || '').toLowerCase();
+      const cat = findCatalogFace(f);
+      const img = f.image || cat.image_url || `images/${cat.id || id}.png`;
+      const link = cat.play_store_url
+        ? cat.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0]
+        : `https://play.google.com/store/apps/details?id=com.creation.${id}watchface`;
+      return `
+        <a class="face-card" href="${link}" target="_blank">
+          <img src="${img}" alt="${f.name}" onerror="this.style.opacity='0.2'">
+          <div class="face-name">${f.name}</div>
+          <div class="face-stats">
+            <span class="pill paid">${f.paid} paid</span>
+            ${f.refunded ? `<span class="pill ref">${f.refunded} ref</span>` : ''}
+          </div>
+          ${f.note ? `<div style="font-size:11px;color:var(--muted);">${f.note}</div>` : ''}
+        </a>
+      `;
+    }
+
     async function loadData() {
       try {
         const res = await fetch('/manager.json?v=' + Date.now());
         const m = await res.json();
         (m.watch_faces || []).forEach(wf => {
-          if (wf.id) catalogMap[wf.id.toLowerCase()] = wf;
+          if (wf.id) {
+            catalogMap[wf.id.toLowerCase()] = wf;
+            catalogMap[normKey(wf.id)] = wf;
+          }
+          if (wf.title) {
+            catalogMap[wf.title.toLowerCase()] = wf;
+            catalogMap[normKey(wf.title)] = wf;
+          }
+          const pkgMatch = (wf.play_store_url || '').match(/id=([^&]+)/i);
+          if (pkgMatch) {
+            catalogMap[pkgMatch[1].toLowerCase()] = wf;
+          }
         });
       } catch (e) {}
 
@@ -308,25 +357,7 @@
         card24.style.display = 'block';
         document.getElementById('summary-24h').innerHTML = r.last24h.summary || '';
         const f24 = r.last24h.topFaces || [];
-        document.getElementById('faces-24h-grid').innerHTML = f24.map(f => {
-          const id = (f.id || '').toLowerCase();
-          const cat = catalogMap[id] || {};
-          const img = f.image || cat.image_url || `images/${id}.png`;
-          const link = cat.play_store_url
-            ? cat.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0]
-            : `https://play.google.com/store/apps/details?id=com.creation.${id}watchface`;
-          return `
-            <a class="face-card" href="${link}" target="_blank">
-              <img src="${img}" alt="${f.name}" onerror="this.style.opacity='0.2'">
-              <div class="face-name">${f.name}</div>
-              <div class="face-stats">
-                <span class="pill paid">${f.paid} paid</span>
-                ${f.refunded ? `<span class="pill ref">${f.refunded} ref</span>` : ''}
-              </div>
-              ${f.note ? `<div style="font-size:11px;color:var(--muted);">${f.note}</div>` : ''}
-            </a>
-          `;
-        }).join('');
+        document.getElementById('faces-24h-grid').innerHTML = f24.map(renderFaceCard).join('');
       } else {
         card24.style.display = 'none';
       }
@@ -345,25 +376,7 @@
       }).join('');
 
       const faces = r.topFaces || [];
-      document.getElementById('faces-grid').innerHTML = faces.map(f => {
-        const id = (f.id || '').toLowerCase();
-        const cat = catalogMap[id] || {};
-        const img = f.image || cat.image_url || `images/${id}.png`;
-        const link = cat.play_store_url
-          ? cat.play_store_url.replace('market://details?id=', 'https://play.google.com/store/apps/details?id=').split('&')[0]
-          : `https://play.google.com/store/apps/details?id=com.creation.${id}watchface`;
-        return `
-          <a class="face-card" href="${link}" target="_blank">
-            <img src="${img}" alt="${f.name}" onerror="this.style.opacity='0.2'">
-            <div class="face-name">${f.name}</div>
-            <div class="face-stats">
-              <span class="pill paid">${f.paid} paid</span>
-              ${f.refunded ? `<span class="pill ref">${f.refunded} ref</span>` : ''}
-            </div>
-            ${f.note ? `<div style="font-size:11px;color:var(--muted);">${f.note}</div>` : ''}
-          </a>
-        `;
-      }).join('');
+      document.getElementById('faces-grid').innerHTML = faces.map(renderFaceCard).join('');
 
       document.getElementById('standouts-list').innerHTML = (r.standouts || []).map(s => `<li>${s}</li>`).join('') || '<li class="empty">No notes yet.</li>';
       document.getElementById('tips-list').innerHTML = (r.suggestions || []).map((s, idx) => `
