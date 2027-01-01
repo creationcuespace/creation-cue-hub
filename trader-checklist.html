@@ -213,7 +213,7 @@
           </div>
         </div>
         <div style="font-size:12.5px; color:var(--muted); max-width:440px;">
-          Clicking <strong>Copy &amp; Open App Content</strong> copies your Terms URL and opens that app's exact Play Console page. Just paste (<code>Ctrl+V</code>) → <strong>Save</strong> → <strong>Send for review</strong> → click <strong>Mark Done</strong>.
+          Clicking <strong>Copy &amp; Open Trader Status</strong> copies your Terms URL and opens that app's exact Play Console Trader Status page. Just paste (<code>Ctrl+V</code>) → <strong>Save</strong> → <strong>Send for review</strong> → click <strong>Mark Done</strong>.
         </div>
       </div>
 
@@ -295,7 +295,7 @@
     function openAppContent(id, appId) {
       copyTos();
       openedSet.add(id);
-      window.open(`https://play.google.com/console/u/0/developers/${DEV_ID}/app/${appId}/app-content/summary`, '_blank');
+      window.open(`https://play.google.com/console/u/0/developers/${DEV_ID}/app/${appId}/app-content/trader-status`, '_blank');
       render();
     }
 
@@ -369,7 +369,7 @@
               </div>
             </div>
             <div class="row-actions">
-              <button class="btn" onclick="openAppContent('${a.id}', '${a.appId}')">1. Copy &amp; Open App Content</button>
+              <button class="btn" onclick="openAppContent('${a.id}', '${a.appId}')">1. Copy &amp; Open Trader Status</button>
               <button class="btn secondary" onclick="openPublishing('${a.appId}')">2. Overview</button>
               <button class="btn done-btn ${isDone ? 'checked' : ''}" onclick="toggleDone('${a.id}')">${isDone ? '✓ Done' : 'Mark Done'}</button>
             </div>
