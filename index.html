@@ -72,6 +72,34 @@
   <script src="js/navbar.js" defer></script>
 
   <style>
+    /* Accessibility: Skip Link & Keyboard Focus-Visible */
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 10000;
+      background: #121214;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent, #f59e0b);
+      outline-offset: 2px;
+    }
+
     :root {
       --bg: #ffffff;
       --bg-alt: #f8f9fa;
@@ -3478,6 +3506,7 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- UNIVERSAL STICKY HEADER -->
   <site-header active="faces"></site-header>
@@ -3890,7 +3919,7 @@
   </section>
 
   <!-- DETAILS MODAL -->
-  <div class="modal-backdrop" id="details-modal" onclick="closeModal(event)">
+  <div class="modal-backdrop" id="details-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="closeModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
       <div class="modal-media">
@@ -4903,7 +4932,7 @@
       card.style.animationDelay = `${staggerIndex * 40}ms`;
 
       card.innerHTML = `
-        <div class="watch-card-media" onclick="openModal('${f.id}')">
+        <div class="watch-card-media" role="button" tabindex="0" aria-label="View details for ${f.title}" onclick="openModal('${f.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${f.id}');}">
           ${displayBadge ? `<span class="${badgeClass}">${displayBadge}</span>` : ''}
           ${priceBadgeHtml}
           <img src="${optimizedImg}" loading="lazy" decoding="async" width="340" height="340" alt="${f.title}" onerror="this.src='${rawImg}'">
