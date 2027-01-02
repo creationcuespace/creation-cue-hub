@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T11:02:26.345Z",
+  "lastUpdated": "2027-01-02T03:18:39.402Z",
   "ratingHistory": [
     {
       "date": "2026-10-15",
@@ -632,6 +632,14 @@
       "weightedAvg": 4.49,
       "ratedCount": 32,
       "totalWeight": 4267
+    },
+    {
+      "date": "2027-01-02",
+      "timestamp": "2027-01-02T03:18:39.402Z",
+      "avgRating": 4.52,
+      "weightedAvg": 4.49,
+      "ratedCount": 33,
+      "totalWeight": 4282
     }
   ],
   "results": [
@@ -2480,7 +2488,7 @@
       "rating": null,
       "ratingCount": null,
       "ratingsByCountry": {
-        "KR": 4.7
+        "KR": 4.6
       },
       "vitals": {
         "crashRate": 0,
@@ -5389,7 +5397,7 @@
       "ratingsByCountry": {
         "US": 4.5,
         "KR": 4.6,
-        "GB": 4.4,
+        "GB": 4.3,
         "PL": 4.9,
         "DE": 4.1
       },
@@ -5548,9 +5556,11 @@
       "latestBundleVersionCode": 10000004,
       "lastUpdatedDate": "Dec 2, 2026",
       "downloads": "500+",
-      "rating": null,
-      "ratingCount": null,
-      "ratingsByCountry": {},
+      "rating": 5,
+      "ratingCount": "15",
+      "ratingsByCountry": {
+        "US": 5
+      },
       "vitals": {
         "crashRate": 0,
         "anrRate": 0,
