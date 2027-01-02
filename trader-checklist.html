@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
   <script defer src="/admin-bar.js?v=3.0"></script>
   <style>
     :root {
@@ -192,7 +195,11 @@
 <body>
   <header class="header">
     <div class="title">Creation <span>Cue</span> — Trader Status Checklist</div>
-    <div style="font-size:12.5px; color:var(--muted);">Deadline: <strong style="color:#fff;">Feb 1, 2027</strong> · Recommended pace: 15–20/day</div>
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span id="sync-status" style="font-size:12px; color:var(--muted);">Local mode</span>
+      <button id="auth-btn" class="btn secondary" onclick="toggleAuth()">Sign in for Cloud Sync</button>
+      <div style="font-size:12.5px; color:var(--muted);">Deadline: <strong style="color:#fff;">Feb 1, 2027</strong></div>
+    </div>
   </header>
 
   <main class="wrap">
@@ -241,18 +248,77 @@
   <div class="toast" id="toast">Copied https://creationcue.com/terms</div>
 
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyChVB2KnOSbOjC4DbFT9427n6F5CQIbY1A",
+      authDomain: "creation-cue-manage.firebaseapp.com",
+      databaseURL: "https://creation-cue-manage-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "creation-cue-manage",
+      storageBucket: "creation-cue-manage.firebasestorage.app",
+      messagingSenderId: "186324516022",
+      appId: "1:186324516022:web:ac18f988659a18e5ad3a17"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const auth = firebase.auth();
+
     const DEV_ID = '7609098870161748513';
     const TOS_URL = 'https://creationcue.com/terms';
     const STORAGE_KEY = 'cc_trader_status_done_v1';
-    const PRESEED_DONE = { cue177: '2027-01-01', cue183: '2027-01-01' };
-    const IN_REVIEW_COMPANIONS = new Set([
-      'cue170','cue169','cue167','cue165','cue163','cue162','cue160','cue159','cue158','cue157'
-    ]);
+    const RECOVERED_IDS = [
+      "cue132","cue116","cue115","cue114","cue109","cue107","cue105","cue102","cue103",
+      "cue099","cue098","crc094","crc092","crc090","crc091","crc087","crc082","crc081",
+      "crc080","crc079","crc072","crc069","crc068","crc066","crc065","crc046","crc050",
+      "crc043","crc042","crc039","crc041","crc036","cue097","crc035","crc034","crc032",
+      "crc031","crc057","crc030","crc028","crc027","crc023","ccwf022","cue130","cue131",
+      "cue133","cue134","cue135","cue136_plus","cue136","cue139","cue141","cue142","cue143",
+      "cue144","cue024","cue145","cue147","cue146","cue148","cue149","cue150","cue151",
+      "cue153","cue154","cue156","cue161","cue164","cc014","cc010","cueindus_pro","cue168",
+      "cue173","cue171","cue172","cue152","cue174","cue175","cue176","cue178","cue179",
+      "cue181","cue182","cue166","cue183","cue003","cue180","cue177"
+    ];
+    const PRESEED_DONE = Object.fromEntries(RECOVERED_IDS.map(id => [id, '2027-01-01']));
+    const IN_REVIEW_COMPANIONS = new Set(['cue169','cue167']);
 
     let apps = [];
     let doneMap = {};
     let openedSet = new Set();
     let currentFilter = 'pending';
+    let cloudConnected = false;
+
+    function toggleAuth() {
+      if (auth.currentUser) {
+        auth.signOut();
+      } else {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        auth.signInWithPopup(provider).catch(err => alert(err.message));
+      }
+    }
+
+    auth.onAuthStateChanged(user => {
+      const btn = document.getElementById('auth-btn');
+      const status = document.getElementById('sync-status');
+      if (user) {
+        btn.textContent = 'Sign Out';
+        status.textContent = 'Cloud Syncing...';
+        db.ref('trader_status_checklist').on('value', snap => {
+          const remote = snap.val() || {};
+          doneMap = Object.assign({}, PRESEED_DONE, doneMap, remote);
+          saveDoneMap(false);
+          cloudConnected = true;
+          status.textContent = '☁️ Cloud Synced';
+          status.style.color = '#4ade80';
+          render();
+        }, err => {
+          status.textContent = 'Sync error: ' + err.message;
+          status.style.color = '#f87171';
+        });
+      } else {
+        cloudConnected = false;
+        btn.textContent = 'Sign in for Cloud Sync';
+        status.textContent = 'Local mode (88 pre-synced)';
+        status.style.color = 'var(--muted)';
+      }
+    });
 
     function todayKey() {
       return new Date().toISOString().slice(0, 10);
@@ -269,11 +335,14 @@
       for (const [k, v] of Object.entries(PRESEED_DONE)) {
         if (!doneMap[k]) { doneMap[k] = v; changed = true; }
       }
-      if (changed) saveDoneMap();
+      if (changed) saveDoneMap(false);
     }
 
-    function saveDoneMap() {
+    function saveDoneMap(pushCloud = true) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+      if (pushCloud && cloudConnected && auth.currentUser) {
+        db.ref('trader_status_checklist').set(doneMap).catch(() => {});
+      }
     }
 
     function showToast(msg) {
